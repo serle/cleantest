@@ -49,6 +49,8 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v5
+      # The least version the manifest names, which is another toolchain than the pinned one.
+      - run: rustup toolchain install 1.100 --profile minimal
       - run: cargo fetch --locked
       - run: cargo xtask msrv
 
