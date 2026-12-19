@@ -47,9 +47,9 @@ cleantest's own file shows two more habits. A *tag* is a module: the tests in `m
 `/dev/shm`, and run one at a time. A test that is slow by design sits in `mod slow`, which gets four
 120 s periods.
 
-<!-- file: .config/nextest.toml -->
+<!-- file: .config/nextest.toml lines 1-24 -->
 ```toml
-# The snippet the README ships: tags are name segments, so filters match real names.
+# Tags are name segments, so filters match real names.
 [test-groups]
 shm = { max-threads = 1 }
 
