@@ -1,0 +1,48 @@
+pub mod cleantest_sim_vulkan
+pub mod cleantest_sim_vulkan::conformance
+pub struct cleantest_sim_vulkan::conformance::Rig
+pub cleantest_sim_vulkan::conformance::Rig::device: u32
+pub cleantest_sim_vulkan::conformance::Rig::driver: alloc::string::String
+pub cleantest_sim_vulkan::conformance::Rig::name: alloc::string::String
+impl cleantest_sim_vulkan::conformance::Rig
+pub fn cleantest_sim_vulkan::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_vulkan::conformance::Suite
+impl cleantest_sim_vulkan::conformance::Suite
+pub fn cleantest_sim_vulkan::conformance::Suite::borrow_memory<A: cleantest_conformance::armed::Armed<Worldworldports::world::crossing::ShareFds>>(&self, &A, &std::path::Path) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_vulkan::conformance::Suite::lend_memory<A: cleantest_conformance::armed::Armed<Worldworldports::world::crossing::ShareFds>>(&self, &A, &std::path::Path) -> cleantest_conformance::report::SuiteReport
+pub const fn cleantest_sim_vulkan::conformance::Suite::new(cleantest_sim_vulkan::conformance::Rig) -> Self
+pub fn cleantest_sim_vulkan::conformance::Suite::run<A: cleantest_conformance::armed::Armed<Worldworldports::world::crossing::ShareFds>>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub const cleantest_sim_vulkan::conformance::DEVICE_LOST: &str
+pub const fn cleantest_sim_vulkan::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub enum cleantest_sim_vulkan::Allocation
+pub cleantest_sim_vulkan::Allocation::Full
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_vulkan::Allocation
+pub const cleantest_sim_vulkan::Allocation::NAME: &'static str
+pub const cleantest_sim_vulkan::Allocation::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_vulkan::Allocation::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_vulkan::Submission
+pub cleantest_sim_vulkan::Submission::Delay(core::time::Duration)
+pub cleantest_sim_vulkan::Submission::Hang
+pub cleantest_sim_vulkan::Submission::Lost
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_vulkan::Submission
+pub const cleantest_sim_vulkan::Submission::NAME: &'static str
+pub const cleantest_sim_vulkan::Submission::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_vulkan::Submission::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_vulkan::Gpu
+impl cleantest_sim_vulkan::Gpu
+pub fn cleantest_sim_vulkan::Gpu::lose_all(&mut self)
+impl cleantest_sim::device::engine::Engine for cleantest_sim_vulkan::Gpu
+pub type cleantest_sim_vulkan::Gpu::Keys = cleantest_sim_vulkan::Keys
+pub type cleantest_sim_vulkan::Gpu::Work = cleantest_sim_vulkan::Work
+pub const cleantest_sim_vulkan::Gpu::DRIVERS: &'static [&'static str]
+pub const cleantest_sim_vulkan::Gpu::EACH_PROCESS: bool
+pub const cleantest_sim_vulkan::Gpu::KIND: &'static str
+pub const cleantest_sim_vulkan::Gpu::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub fn cleantest_sim_vulkan::Gpu::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_vulkan::Gpu::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_vulkan::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_vulkan::Gpu::run(&mut self, cleantest_sim_vulkan::Work, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl core::fmt::Debug for cleantest_sim_vulkan::Gpu
+pub fn cleantest_sim_vulkan::Gpu::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_vulkan::Keys
+pub struct cleantest_sim_vulkan::Work(_)
+pub static cleantest_sim_vulkan::PROVIDERS: cleantest_sim::provider::rows::Providers

@@ -1,0 +1,18 @@
+error[E0277]: `Nic` is no card's engine
+  --> tests/compile_fail/fakes_card_not_an_engine.rs:15:64
+   |
+15 | library_fakes! { name: P, "libt.so.1": { fakes: [a] }, cards: [Nic], }
+   |                                                                ^^^ implement `cleantest_sim::device::Engine` for it: `plug`, `look` and `run`
+   |
+help: the trait `Engine` is not implemented for `Nic`
+  --> tests/compile_fail/fakes_card_not_an_engine.rs:14:1
+   |
+14 | struct Nic;
+   | ^^^^^^^^^^
+note: required by a bound in `CardRow::__of`
+  --> $WORKSPACE/crates/cleantest-sim/src/device/row.rs
+   |
+   | impl CardRow {
+...
+   |     pub const fn __of<E: Engine>() -> Self {
+   |                          ^^^^^^ required by this bound in `CardRow::__of`

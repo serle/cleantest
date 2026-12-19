@@ -1,0 +1,29 @@
+# manpages-dev 6.17-1; sources: link.2
+# calls: link.2: link linkat
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	link.2	Write access to the directory containing newpath is denied, or search permission is denied for one of the directories in the path prefix of oldpath or newpath . (See also path_resolution (7).)
+EDQUOT/1	link.2	The user's quota of disk blocks on the filesystem has been exhausted.
+EEXIST/1	link.2	newpath already exists.
+EFAULT/1	link.2	oldpath or newpath points outside your accessible address space.
+EIO/1	link.2	An I/O error occurred.
+ELOOP/1	link.2	Too many symbolic links were encountered in resolving oldpath or newpath .
+EMLINK/1	link.2	The file referred to by oldpath already has the maximum number of links to it. For example, on an ext4 (5) filesystem that does not employ the dir_index feature, the limit on the number of hard links to a file is 65,000; on btrfs (5), the limit is 65,535 links.
+ENAMETOOLONG/1	link.2	oldpath or newpath was too long.
+ENOENT/1	link.2	A directory component in oldpath or newpath does not exist or is a dangling symbolic link.
+ENOMEM/1	link.2	Insufficient kernel memory was available.
+ENOSPC/1	link.2	The device containing the file has no room for the new directory entry.
+ENOTDIR/1	link.2	A component used as a directory in oldpath or newpath is not, in fact, a directory.
+EPERM/1	link.2	oldpath is a directory.
+EPERM/2	link.2	The filesystem containing oldpath and newpath does not support the creation of hard links.
+EPERM/3	link.2	The caller does not have permission to create a hard link to this file (see the description of /proc/sys/fs/protected_hardlinks in proc_sys_fs (5)).
+EPERM/4	link.2	oldpath is marked immutable or append-only. (See FS_IOC_SETFLAGS (2const).)
+EROFS/1	link.2	The file is on a read-only filesystem.
+EXDEV/1	link.2	oldpath and newpath are not on the same mounted filesystem. (Linux permits a filesystem to be mounted at multiple points, but link () does not work across different mounts, even if the same filesystem is mounted on both.)
+EBADF/1	link.2	oldpath ( newpath ) is relative but olddirfd ( newdirfd ) is neither AT_FDCWD nor a valid file descriptor.
+EINVAL/1	link.2	An invalid flag value was specified in flags .
+ENOENT/2	link.2	AT_EMPTY_PATH was specified in flags , but the caller did not have the CAP_DAC_READ_SEARCH capability.
+ENOENT/3	link.2	An attempt was made to link to the /proc/self/fd/NN file corresponding to a file descriptor created with +4n open(path, O_TMPFILE | O_EXCL, mode); See open (2).
+ENOENT/4	link.2	An attempt was made to link to a /proc/self/fd/NN file corresponding to a file that has been deleted.
+ENOENT/5	link.2	oldpath is a relative pathname and olddirfd refers to a directory that has been deleted, or newpath is a relative pathname and newdirfd refers to a directory that has been deleted.
+ENOTDIR/2	link.2	oldpath is relative and olddirfd is a file descriptor referring to a file other than a directory; or similar for newpath and newdirfd
+EPERM/5	link.2	AT_EMPTY_PATH was specified in flags , oldpath is an empty string, and olddirfd refers to a directory.

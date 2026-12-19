@@ -1,0 +1,12 @@
+thread 'goldens::typestate_left_path' failed at tests/runner/runner-tests/tests/goldens.rs:277:6:
+---- goldens::typestate_left_path (tests/runner/runner-tests/tests/goldens.rs:271 (inline)) ----
+failed: a step was refused (and 1 more)
+  at steps[2] `reach`: refused with Os { call: ibv_reg_mr, errno: 12 }, and no `expect_error:` expected it
+  at steps[3] `prime_zeroed`: `prime_zeroed` is not a verb of state Populated, where the run left the value (an earlier step's outcome differed from the script); it is a verb of Reachable
+--- sut after steps[2]
+  state: Populated
+  kind: Anon
+  len: 4096
+  name: null
+  head: ''
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::typestate_left_path)'

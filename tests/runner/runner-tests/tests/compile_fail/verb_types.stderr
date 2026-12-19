@@ -1,0 +1,192 @@
+error[E0277]: `Opaque` has no `Deserialize`, so a step cannot hold this `#[verb]`'s argument
+  --> tests/compile_fail/verb_types.rs:64:33
+   |
+64 |     pub fn no_de(&mut self, _o: Opaque) {} //~ `Opaque` has no `Deserialize`, so a step cannot hold this `#[verb]`'s argument
+   |                                 ^^^^^^ a step reads this argument from YAML
+   |
+help: the trait `for<'de> Deserialize<'de>` is not implemented for `Opaque`
+  --> tests/compile_fail/verb_types.rs:26:1
+   |
+26 | pub struct Opaque;
+   | ^^^^^^^^^^^^^^^^^
+   = note: derive `Deserialize` for it, take the argument as a type that has one, or remove `#[verb]`
+   = help: the following other types implement trait `Deserialize<'de>`:
+             &'a [u8]
+             &'a std::path::Path
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+             (T0, T1, T2, T3)
+           and $N others
+   = note: required for `Opaque` to implement `DeserializeOwned`
+   = note: required for `Opaque` to implement `cleantest_contract::__private::step_args::StepArg`
+note: required by a bound in `cleantest_contract::__private::step_args::need_arg`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_arg<T: StepArg>() {}
+   |                          ^^^^^^^ required by this bound in `need_arg`
+
+error[E0277]: `Unique` is not `Clone`, so a step cannot lend this `#[verb]` its argument
+  --> tests/compile_fail/verb_types.rs:66:35
+   |
+66 |     pub fn no_clone(&mut self, u: Unique) { //~ `Unique` is not `Clone`, so a step cannot lend this `#[verb]` its argument
+   |                                   ^^^^^^ taken by value or by `&mut`: the verb gets a copy of the step's value
+   |
+   = help: the trait `Clone` is not implemented for `Unique`
+   = note: a step keeps its arguments (`Sut::apply` takes `&Step`, so a model or a forwarding adapter reads the same step): derive `Clone`, take `&T`, or remove `#[verb]`
+   = note: required for `Unique` to implement `cleantest_contract::__private::step_args::StepLent`
+note: required by a bound in `cleantest_contract::__private::step_args::need_lent`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_lent<T: StepLent>() {}
+   |                           ^^^^^^^^ required by this bound in `need_lent`
+help: consider annotating `Unique` with `#[derive(Clone)]`
+   |
+20 + #[derive(Clone)]
+21 | pub struct Unique {
+   |
+
+error[E0277]: `Leg` has no `Report`, so cleantest cannot check it
+  --> tests/compile_fail/verb_types.rs:70:26
+   |
+70 |     pub fn leg(&self) -> Option<&Leg> { //~ `Leg` has no `Report`
+   |                          ^^^^^^^^^^^^ needs `Report`
+   |
+help: the trait `cleantest::Report` is not implemented for `Leg`
+  --> tests/compile_fail/verb_types.rs:29:1
+   |
+29 | pub struct Leg;
+   | ^^^^^^^^^^^^^^
+   = note: derive it: `#[derive(Report)]` (a type that derives `Serialize` adds `#[report(serde)]`), or implement `Report` by hand
+   = note: a type of another crate cannot be given `Report` in yours: check what it shows (`expect(&x.to_string())`), or compare it with `assert_eq!`
+   = note: a type that derives `Report` and still has none derives another version's: the build holds two versions of `cleantest-contract` (`cargo tree -d` lists them), and every crate must depend on one
+   = help: the following other types implement trait `cleantest::Report`:
+             !
+             &T
+             &mut T
+             ()
+             (A, B)
+             (A, B, C)
+             (A, B, C, D)
+             (A, B, C, D, E)
+           and $N others
+   = note: required for `&Leg` to implement `cleantest::Report`
+   = note: 1 redundant requirement hidden
+   = note: required for `std::option::Option<&Leg>` to implement `cleantest::Report`
+   = note: required for `std::option::Option<&Leg>` to implement `cleantest_contract::__private::step_args::StepShow`
+note: required by a bound in `cleantest_contract::__private::step_args::need_show`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_show<T: ?Sized + StepShow>() {}
+   |                                    ^^^^^^^^ required by this bound in `need_show`
+
+error[E0277]: `*const u8` has no `Report`, so a step cannot show this `#[verb]`'s output
+  --> tests/compile_fail/verb_types.rs:74:26
+   |
+74 |     pub fn ptr(&self) -> *const u8 { //~ `*const u8` has no `Report`, so a step cannot show this `#[verb]`'s output
+   |                          ^^^^^^^^^ the step's `out:` is compared with this
+   |
+   = help: the trait `cleantest::Report` is not implemented for `*const u8`
+   = note: derive `Report` for it, return a type that has one, or remove `#[verb]`
+help: the trait `cleantest::Report` is implemented for `u8`
+  --> $WORKSPACE/crates/cleantest-report/src/report/impls/core.rs
+   |
+   | macro_rules! uints { ($($t:ty)*) => { $(impl Report for $t { fn report(&self, out: Sink<'_>) { out.uint(u128::from(*self)); } })* } }
+   |                                         ^^^^^^^^^^^^^^^^^^
+   | macro_rules! ints { ($($t:ty)*) => { $(impl Report for $t { fn report(&self, out: Sink<'_>) { out.int(i128::from(*self)); } })* } }
+   | uints!(u8 u16 u32 u64 u128);
+   | --------------------------- in this macro invocation
+   = note: required for `*const u8` to implement `cleantest_contract::__private::step_args::StepShow`
+note: required by a bound in `cleantest_contract::__private::step_args::need_show`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_show<T: ?Sized + StepShow>() {}
+   |                                    ^^^^^^^^ required by this bound in `need_show`
+   = note: this error originates in the macro `uints` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: this `#[verb]` refuses with `Other`, and the SUT's refusal is `Refused`
+  --> tests/compile_fail/verb_types.rs:78:54
+   |
+78 | ...tring) -> Result<(), Other> { //~ this `#[verb]` refuses with `Other`, and the SUT's refusal is `Refused`
+   |                         ^^^^^ a SUT refuses with one type: the first `#[verb]` that returns `Result` names it
+   |
+help: the trait `cleantest_contract::__private::step_args::StepRefusal<Refused>` is not implemented for `Other`
+  --> tests/compile_fail/verb_types.rs:38:1
+   |
+38 | pub enum Other {
+   | ^^^^^^^^^^^^^^
+   = note: refuse with `Refused`, or remove `#[verb]`
+note: required by a bound in `cleantest_contract::__private::step_args::need_same`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_same<E: ?Sized + StepRefusal<P>, P: ?Sized>() {}
+   |                                    ^^^^^^^^^^^^^^ required by this bound in `need_same`
+
+error[E0277]: this `#[verb]` refuses with `Opaque`, and the SUT's refusal is `Refused`
+  --> tests/compile_fail/verb_types.rs:82:48
+   |
+82 |     pub fn opaque_err(&mut self) -> Result<(), Opaque> { //~ this `#[verb]` refuses with `Opaque`, and the SUT's refusal is `Refused`
+   |                                                ^^^^^^ a SUT refuses with one type: the first `#[verb]` that returns `Result` names it
+   |
+help: the trait `cleantest_contract::__private::step_args::StepRefusal<Refused>` is not implemented for `Opaque`
+  --> tests/compile_fail/verb_types.rs:26:1
+   |
+26 | pub struct Opaque;
+   | ^^^^^^^^^^^^^^^^^
+   = note: refuse with `Refused`, or remove `#[verb]`
+note: required by a bound in `cleantest_contract::__private::step_args::need_same`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_same<E: ?Sized + StepRefusal<P>, P: ?Sized>() {}
+   |                                    ^^^^^^^^^^^^^^ required by this bound in `need_same`
+
+error[E0277]: `dyn Fn()` has no `Report`, so cleantest cannot check it
+  --> tests/compile_fail/verb_types.rs:90:28
+   |
+90 |     pub fn boxed(&self) -> Box<dyn Fn()> { //~ `dyn Fn()` has no `Report`
+   |                            ^^^^^^^^^^^^^ needs `Report`
+   |
+   = help: the trait `cleantest::Report` is not implemented for `dyn Fn()`
+   = note: derive it: `#[derive(Report)]` (a type that derives `Serialize` adds `#[report(serde)]`), or implement `Report` by hand
+   = note: a type of another crate cannot be given `Report` in yours: check what it shows (`expect(&x.to_string())`), or compare it with `assert_eq!`
+   = note: a type that derives `Report` and still has none derives another version's: the build holds two versions of `cleantest-contract` (`cargo tree -d` lists them), and every crate must depend on one
+   = note: required for `Box<dyn Fn()>` to implement `cleantest::Report`
+   = note: required for `Box<dyn Fn()>` to implement `cleantest_contract::__private::step_args::StepShow`
+note: required by a bound in `cleantest_contract::__private::step_args::need_show`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_show<T: ?Sized + StepShow>() {}
+   |                                    ^^^^^^^^ required by this bound in `need_show`
+
+error[E0277]: `Pin<Box<dyn Future<Output = ()>>>` has no `Report`, so a step cannot show this `#[verb]`'s output
+  --> tests/compile_fail/verb_types.rs:94:26
+   |
+94 |     pub fn fut(&self) -> Pin<Box<dyn Future<Output = ()> + '_>> { //~ `Pin<Box<dyn Future<Output = ()>>>` has no `Report`, so a ste...
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the step's `out:` is compared with this
+   |
+   = help: the trait `cleantest::Report` is not implemented for `Pin<Box<dyn Future<Output = ()>>>`
+   = note: derive `Report` for it, return a type that has one, or remove `#[verb]`
+   = help: the following other types implement trait `cleantest::Report`:
+             !
+             &T
+             &mut T
+             ()
+             (A, B)
+             (A, B, C)
+             (A, B, C, D)
+             (A, B, C, D, E)
+           and $N others
+   = note: required for `Pin<Box<dyn Future<Output = ()>>>` to implement `cleantest_contract::__private::step_args::StepShow`
+note: required by a bound in `cleantest_contract::__private::step_args::need_show`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/step_args.rs
+   |
+   | pub const fn need_show<T: ?Sized + StepShow>() {}
+   |                                    ^^^^^^^^ required by this bound in `need_show`
+
+error[E0080]: evaluation panicked: `#[verb]` `outcome` cannot be a step of `Shapes`: its output `Outcome<u32>` is a `Result` under another name, which hides the refusal type: write `Result<T, E>` in full; change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_types.rs:86:34
+   |
+86 |     pub fn outcome(&mut self) -> Outcome<u32> { //~ its output `Outcome<u32>` is a `Result` under another name
+   |                                  ^^^^^^^ evaluation of `_` failed here

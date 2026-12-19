@@ -1,0 +1,5 @@
+error: a free `#[verb]` is a child's entry: it takes the child's world and returns what the child reports, `fn name(w: SimWorld) -> R` with `R: Report`, neither `async`, `unsafe` nor generic (a free function is never a step)
+ --> tests/compile_fail/verb_free_fn.rs:8:8
+  |
+8 | pub fn reprice(strike: u32) -> u32 { //~ a free `#[verb]` is a child's entry
+  |        ^^^^^^^

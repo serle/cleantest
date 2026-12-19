@@ -1,0 +1,13 @@
+# manpages-dev 6.17-1; sources: statx.2
+# calls: statx.2: statx
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	statx.2	Search permission is denied for one of the directories in the path prefix of path . (See also path_resolution (7).)
+EBADF/1	statx.2	path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EFAULT/1	statx.2	path or statxbuf points to a location outside the process's accessible address space or is NULL (except since Linux 6.11 if AT_EMPTY_PATH is specified in flags , path is allowed to be NULL).
+EINVAL/1	statx.2	Invalid flag specified in flags .
+EINVAL/2	statx.2	Reserved flag specified in mask . (Currently, there is one such flag, designated by the constant STATX__RESERVED , with the value 0x80000000U.)
+ELOOP/1	statx.2	Too many symbolic links encountered while traversing the pathname.
+ENAMETOOLONG/1	statx.2	path is too long.
+ENOENT/1	statx.2	A component of path does not exist, or path is an empty string and AT_EMPTY_PATH was not specified in flags .
+ENOMEM/1	statx.2	Out of memory (i.e., kernel memory).
+ENOTDIR/1	statx.2	A component of the path prefix of path is not a directory or path is relative and dirfd is a file descriptor referring to a file other than a directory.

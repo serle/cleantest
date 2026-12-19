@@ -1,0 +1,163 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tests/*/*-tests", "tests/*/fixtures/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+
+# The tiers, bottom first. `cargo xtask layercheck` reads this list and each member's
+# `[package.metadata.cleantest]` (`tier`, `role`, and `leaf` for a crate with no workspace
+# dependency), and refuses an upward edge. `prefix` is the shipping crates' name prefix, which no
+# package under `tests/` may carry. The pinned crates
+# (the world's and forktools') are derived by layercheck from the exact requirements below and from
+# the world crates' own dependencies.
+[workspace.metadata.cleantest]
+prefix = "cleantest"
+tiers = [
+    { name = "macros", cross-cutting = true, owns = "the proc macros: a leaf any tier may use" },
+    { name = "contract", owns = "what a system under test implements and production links, and the simulated machine below it" },
+    { name = "families", owns = "one crate per device family: its simulated card and C library, and the conformance cases both the simulated and the real card pass; the only crates that name a device" },
+    { name = "runner", owns = "the runner, the umbrella crate, declared parts, and the README's programs" },
+    { name = "bins", owns = "installed binaries" },
+    { name = "tooling", owns = "the CI lanes (`cargo xtask`); never a dependency" },
+]
+
+[workspace.dependencies]
+# Features are added where used: cleantest-contract is no_std, so the workspace entries carry none.
+serde = { version = "1", default-features = false }
+serde_json = "1"
+thiserror = "2"
+zerocopy = { version = "0.8", default-features = false }
+tokio = { version = "1", default-features = false }
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "visit", "visit-mut"] }
+trybuild = "1"
+serde_yaml_ng = "0.10"
+serde_ignored = "0.1"
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+fancy-regex = "0.21"
+googletest = ">=0.14, <0.15"
+pollster = "1"
+assert2 = "0.3"
+libc = { version = "0.2", default-features = false }
+linkme = "0.3"
+# The loom models of the world's seqlocks (`cargo xtask loom`); never in a build without `--cfg loom`.
+loom = "0.7"
+# `generate:` draws and shrinks with proptest; std alone (no fork, no timeout, no persistence file).
+proptest = { version = "1.12", default-features = false, features = ["std"] }
+# The fork server isolated tests run on, from forktools, exact, so a later release is taken only
+# by a deliberate bump.
+forkserver = { version = "=0.1.1" }
+# forktools' fork-handler crate, which `forkserver` and `worldports-host` take with a caret
+# requirement: `cleantest` names it so the exact release is fixed here too.
+childsafe = { version = "=0.1.0" }
+# The world contract, its macros and its reference implementation, from worldports. The release
+# this workspace is built on is not published yet, so the three come from its repository, and the
+# lock file names the commit; the pin on a published release returns with it. The macros come
+# through `worldports`'s own `macros` feature; `cleantest` names them so the pin is this
+# workspace's, not only `worldports`' own.
+worldports = { version = "=0.4.0-dev", git = "https://github.com/serle/worldports", default-features = false }
+worldports-host = { version = "=0.4.0-dev", git = "https://github.com/serle/worldports" }
+worldports-macros = { version = "=0.4.0-dev", git = "https://github.com/serle/worldports" }
+# The driver library's families, which the `cleantest-sim-<family>` crates simulate: the real side of
+# each, from its repository for the same reason. It takes the world contract from the same place, so
+# both resolve to one.
+devlib = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-dpdk = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-spdk = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-ibverbs = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-mlx5dv = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-cuda = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-bpf = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-nvml = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-vulkan = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+devlib-wayland = { version = "=0.1.0", git = "https://github.com/serle/devlib" }
+
+[workspace.lints.rust]
+missing_docs = "warn"                       # every public item has a summary line
+unsafe_op_in_unsafe_fn = "deny"             # an unsafe fn body still needs unsafe { } blocks
+unused_qualifications = "warn"              # paths go in the use block, not inline
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)", "cfg(coverage)", 'cfg(cleantest_mutant, values("seqlock_reader_fence", "seqlock_writer_fence", "seqlock_active_again", "gate_no_wake", "commit_no_wait", "commit_no_fence"))'] }
+
+[workspace.lints.clippy]
+# Unsafe: one operation per block, each justified.
+undocumented_unsafe_blocks = "deny"         # the // SAFETY: rule
+multiple_unsafe_ops_per_block = "deny"
+missing_safety_doc = "deny"                 # unsafe fn needs # Safety
+unnecessary_safety_comment = "warn"         # no SAFETY: on code that isn't unsafe
+unnecessary_safety_doc = "warn"
+
+# Casts and pointers: wire and Pod code does many, and `as` truncates silently.
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+cast_lossless = "warn"                      # widening uses From, so narrowing `as` stands out
+checked_conversions = "warn"
+cast_ptr_alignment = "warn"
+ptr_as_ptr = "warn"                         # ptr.cast::<T>() keeps the pointer's constness
+ptr_cast_constness = "warn"
+borrow_as_ptr = "warn"                      # &raw const, not &x as *const _
+transmute_ptr_to_ptr = "warn"
+
+# Overrides carry a reason, and use #[expect] so stale ones are reported.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# Panics and leftovers on externally triggered paths.
+unwrap_used = "warn"                        # expect("invariant: …") states the invariant
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"                       # libraries log through tracing
+print_stderr = "warn"
+
+# Async.
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+
+# Docs (see comments-and-docs.md).
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+too_long_first_doc_paragraph = "warn"
+doc_markdown = "warn"
+
+# The lanes are tools, run on every change, and `world-lint` parses whole crates: xtask is built
+# optimised even under the dev profile.
+[profile.dev.package.xtask]
+opt-level = 3
+
+# A simulated run is the simulator's own work, point after point, and most of the tests are such
+# runs: what makes them is built optimised under the dev profile too. The tests themselves are not,
+# nor the crates that only read declarations.
+[profile.dev.package."*"]
+opt-level = 1
+[profile.dev.package.cleantest-sim]
+opt-level = 1
+[profile.dev.package.cleantest-process]
+opt-level = 1
+[profile.dev.package.cleantest-report]
+opt-level = 1
+[profile.dev.package.cleantest-machine]
+opt-level = 1
+[profile.dev.package.cleantest-sim-bpf]
+opt-level = 1
+[profile.dev.package.cleantest-sim-cuda]
+opt-level = 1
+[profile.dev.package.cleantest-sim-dpdk]
+opt-level = 1
+[profile.dev.package.cleantest-sim-ibverbs]
+opt-level = 1
+[profile.dev.package.cleantest-sim-mlx5dv]
+opt-level = 1
+[profile.dev.package.cleantest-sim-nvml]
+opt-level = 1
+[profile.dev.package.cleantest-sim-spdk]
+opt-level = 1
+[profile.dev.package.cleantest-sim-vulkan]
+opt-level = 1
+[profile.dev.package.cleantest-sim-wayland]
+opt-level = 1

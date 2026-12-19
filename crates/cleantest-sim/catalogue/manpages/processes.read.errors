@@ -1,0 +1,18 @@
+# manpages-dev 6.17-1; sources: readv.2 read.2
+# calls: readv.2: readv writev preadv pwritev preadv2 pwritev2; read.2: read
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	readv.2	The sum of the iov_len values overflows an ssize_t value.
+EINVAL/2	readv.2	If RWF_ATOMIC is specified, the combination of the sum of the iov_len values and the offset value does not comply with the length and offset torn-write protection rules.
+EINVAL/3	readv.2	The vector count, iovcnt , is less than zero or greater than the permitted maximum. If RWF_ATOMIC is specified, this maximum is given by the stx_atomic_write_segments_max value from statx.
+EOPNOTSUPP/1	readv.2	RWF_DONTCACHE was set in flags and the file doesn't support it.
+EOPNOTSUPP/2	readv.2	An unknown flag is specified in flags .
+EAGAIN/1	read.2	The file descriptor fd refers to a file other than a socket and has been marked nonblocking ( O_NONBLOCK ), and the read would block. See open (2) for further details on the O_NONBLOCK flag.
+EAGAIN/2	read.2	The file descriptor fd refers to a socket and has been marked nonblocking ( O_NONBLOCK ), and the read would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EWOULDBLOCK/1	read.2	The file descriptor fd refers to a socket and has been marked nonblocking ( O_NONBLOCK ), and the read would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EBADF/1	read.2	fd is not a valid file descriptor or is not open for reading.
+EFAULT/1	read.2	buf is outside your accessible address space.
+EINTR/1	read.2	The call was interrupted by a signal before any data was read; see signal (7).
+EINVAL/4	read.2	fd is attached to an object which is unsuitable for reading; or the file was opened with the O_DIRECT flag, and either the address specified in buf , the value specified in count , or the file offset is not suitably aligned.
+EINVAL/5	read.2	fd was created via a call to timerfd_create (2) and the wrong size buffer was given to read (); see timerfd_create (2) for further information.
+EIO/1	read.2	I/O error. This will happen for example when the process is in a background process group, tries to read from its controlling terminal, and either it is ignoring or blocking SIGTTIN or its process group is orphaned. It may also occur when there is a low-level I/O error while reading from a disk or tape. A further possible cause of EIO on networked filesystems is when an advisory lock had been taken out on the file descriptor and this lock has been lost. See the Lost locks section of fcntl (2) for further details.
+EISDIR/1	read.2	fd refers to a directory.

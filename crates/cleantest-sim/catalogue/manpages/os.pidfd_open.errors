@@ -1,0 +1,10 @@
+# manpages-dev 6.17-1; sources: pidfd_open.2
+# calls: pidfd_open.2: pidfd_open
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	pidfd_open.2	flags is not valid.
+EINVAL/2	pidfd_open.2	pid is not valid.
+EMFILE/1	pidfd_open.2	The per-process limit on the number of open file descriptors has been reached (see the description of RLIMIT_NOFILE in getrlimit (2)).
+ENFILE/1	pidfd_open.2	The system-wide limit on the total number of open files has been reached.
+ENODEV/1	pidfd_open.2	The anonymous inode filesystem is not available in this kernel.
+ENOMEM/1	pidfd_open.2	Insufficient kernel memory was available.
+ESRCH/1	pidfd_open.2	The process specified by pid does not exist.

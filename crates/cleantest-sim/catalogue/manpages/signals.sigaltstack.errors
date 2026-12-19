@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: sigaltstack.2
+# calls: sigaltstack.2: sigaltstack
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	sigaltstack.2	Either ss or old_ss is not NULL and points to an area outside of the process's address space.
+EINVAL/1	sigaltstack.2	ss is not NULL and the ss_flags field contains an invalid flag.
+ENOMEM/1	sigaltstack.2	The specified size of the new alternate signal stack ss.ss_size was less than MINSIGSTKSZ .
+EPERM/1	sigaltstack.2	An attempt was made to change the alternate signal stack while it was active (i.e., the thread was already executing on the current alternate signal stack).

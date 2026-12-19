@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: epoll_wait.2
+# calls: epoll_wait.2: epoll_wait epoll_pwait epoll_pwait2
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	epoll_wait.2	epfd is not a valid file descriptor.
+EFAULT/1	epoll_wait.2	The memory area pointed to by events is not accessible with write permissions.
+EINTR/1	epoll_wait.2	The call was interrupted by a signal handler before either (1) any of the requested events occurred or (2) the timeout expired; see signal (7).
+EINVAL/1	epoll_wait.2	epfd is not an epoll file descriptor, or n is less than or equal to zero.

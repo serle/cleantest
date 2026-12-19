@@ -1,0 +1,28 @@
+# manpages-dev 6.17-1; sources: socket.2 bind.2
+# calls: socket.2: socket; bind.2: bind
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	socket.2	Permission to create a socket of the specified type and/or protocol is denied.
+EAFNOSUPPORT/1	socket.2	The implementation does not support the specified address family.
+EINVAL/1	socket.2	Unknown protocol, or protocol family not available.
+EINVAL/2	socket.2	Invalid flags in type .
+EMFILE/1	socket.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	socket.2	The system-wide limit on the total number of open files has been reached.
+ENOBUFS/1	socket.2	Insufficient memory is available. The socket cannot be created until sufficient resources are freed.
+ENOMEM/1	socket.2	Insufficient memory is available. The socket cannot be created until sufficient resources are freed.
+EPROTONOSUPPORT/1	socket.2	The protocol type or the specified protocol is not supported within this domain.
+EACCES/2	bind.2	The address is protected, and the user is not the superuser.
+EADDRINUSE/1	bind.2	The given address is already in use.
+EADDRINUSE/2	bind.2	(Internet domain sockets) The port number was specified as zero in the socket address structure, but, upon attempting to bind to an ephemeral port, it was determined that all port numbers in the ephemeral port range are currently in use. See the discussion of /proc/sys/net/ipv4/ip_local_port_range ip (7).
+EBADF/1	bind.2	sockfd is not a valid file descriptor.
+EINVAL/3	bind.2	The socket is already bound to an address.
+EINVAL/4	bind.2	addrlen is wrong, or addr is not a valid address for this socket's domain.
+ENOTSOCK/1	bind.2	The file descriptor sockfd does not refer to a socket.
+EADDRNOTAVAIL/1	bind.2	A nonexistent interface was requested or the requested address was not local.
+EACCES/3	bind.2	Search permission is denied on a component of the path prefix. (See also path_resolution (7).)
+EFAULT/1	bind.2	addr points outside the user's accessible address space.
+ELOOP/1	bind.2	Too many symbolic links were encountered in resolving addr .
+ENAMETOOLONG/1	bind.2	addr is too long.
+ENOENT/1	bind.2	A component in the directory prefix of the socket pathname does not exist.
+ENOMEM/2	bind.2	Insufficient kernel memory was available.
+ENOTDIR/1	bind.2	A component of the path prefix is not a directory.
+EROFS/1	bind.2	The socket inode would reside on a read-only filesystem.

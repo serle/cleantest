@@ -1,0 +1,13 @@
+error: a value is one type: for several state parameters give each its own array, `states(S = [..], A = [..])`, and the states are their combinations
+ --> tests/compile_fail/tuple_value.rs:6:22
+  |
+6 | #[sut(states = [Raw, (Raw, Calibrated)])]
+  |                      ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/tuple_value.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

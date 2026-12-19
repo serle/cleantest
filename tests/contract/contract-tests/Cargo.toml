@@ -1,0 +1,46 @@
+[package]
+name = "contract-tests"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "tests"
+
+[lib]
+doctest = false
+
+[[test]]
+name = "contract"
+path = "tests/main.rs"
+
+[dev-dependencies]
+# A third-party provider: a C library with its own driver catalogue and fakes.
+ctquote = { path = "../fixtures/ctquote", features = ["sim"] }
+# A simulated card in a crate of its own, and a second crate that extends it.
+toycard = { path = "../fixtures/toycard" }
+toycard-more = { path = "../fixtures/toycard-more" }
+# The probes of the host's devices, which `backend: software` and `requires:` ask.
+hostprobes = { path = "../fixtures/hostprobes" }
+cleantest-machine = { path = "../../../crates/cleantest-machine" }
+# `library_fakes!` and `#[fake]` name this crate in what they write.
+cleantest-sim = { path = "../../../crates/cleantest-sim" }
+cleantest-contract = { path = "../../../crates/cleantest-contract", features = ["sim", "sites"] }
+# The world contract the cases call, its sites, and the production world they compare against.
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host = { workspace = true, features = ["tokio"] }
+libc.workspace = true
+regex.workspace = true
+serde_yaml_ng.workspace = true
+serde = { workspace = true, features = ["derive", "std"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "test-util"] }
+trybuild.workspace = true
+zerocopy = { workspace = true, features = ["derive"] }
+
+[lints]
+workspace = true

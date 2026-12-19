@@ -1,0 +1,5 @@
+error[E0080]: evaluation panicked: `Probe<Raw, Host>` has invariants and `Probe<Raw, SimWorld>` has none, so no scenario checks them: write `invariants!(impl<W: World> …)`, with each function generic over `W`
+ --> tests/compile_fail/inv_one_world.rs:6:17
+  |
+6 | #[sut(states = [Raw])]
+  |                 ^^^ evaluation of `_` failed here

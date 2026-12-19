@@ -1,0 +1,9 @@
+# The planted world end: it reaches `shared` first, and the walk skips its subtree.
+[package]
+name = "world-lint-plant-aworld"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+world-lint-plant-shared = { path = "../shared" }

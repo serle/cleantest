@@ -1,0 +1,15 @@
+# manpages-dev 6.17-1; sources: F_OFD_GETLK.2const fcntl.2
+# calls: F_OFD_GETLK.2const: F_GETLK F_SETLK F_SETLKW F_OFD_GETLK F_OFD_SETLK F_OFD_SETLKW; fcntl.2: fcntl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	F_OFD_GETLK.2const	op is F_SETLK or F_SETLKW and the file descriptor open mode doesn't match with the type of lock requested.
+EDEADLK/1	F_OFD_GETLK.2const	It was detected that the specified F_SETLKW operation would cause a deadlock.
+EFAULT/1	F_OFD_GETLK.2const	lock is outside your accessible address space.
+EINTR/1	F_OFD_GETLK.2const	op is F_SETLKW or F_OFD_SETLKW and the operation was interrupted by a signal; see signal (7).
+EINTR/2	F_OFD_GETLK.2const	op is F_GETLK , F_SETLK , F_OFD_GETLK , or F_OFD_SETLK , and the operation was interrupted by a signal before the lock was checked or acquired. Most likely when locking a remote file (e.g., locking over NFS), but can sometimes happen locally.
+EINVAL/1	F_OFD_GETLK.2const	op is F_OFD_SETLK , F_OFD_SETLKW , or F_OFD_GETLK , and l_pid was not specified as zero.
+ENOLCK/1	F_OFD_GETLK.2const	Too many segment locks open, lock table is full, or a remote locking protocol failed (e.g., locking over NFS).
+EACCES/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/2	fcntl.2	The operation is prohibited because the file has been memory-mapped by another process.
+EBADF/2	fcntl.2	fd is not an open file descriptor
+EINVAL/2	fcntl.2	The value specified in op is not recognized by this kernel.

@@ -1,0 +1,47 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+────────────
+ Nextest run ID b8b65952-3815-47d1-969f-09920ee05c8f with nextest profile: default
+    Starting 2 tests across 2 binaries (769 tests skipped)
+        FAIL [   0.003s] (1/2) runner-tests::runner guide_skip::an_spx_price_on_the_fpga
+  stdout ───
+
+    running 1 test
+    test guide_skip::an_spx_price_on_the_fpga ... FAILED
+
+    failures:
+
+    failures:
+        guide_skip::an_spx_price_on_the_fpga
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 770 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'guide_skip::an_spx_price_on_the_fpga' (2216624) panicked at crates/cleantest/src/ledger.rs:68:9:
+    guide_skip::an_spx_price_on_the_fpga: skipped (no FPGA card on this host), and CLEANTEST_SKIPS=fail
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.004s] (2/2) runner-tests::runner guide_skip::a_scenario_that_needs_the_fpga
+  stdout ───
+
+    running 1 test
+    test guide_skip::a_scenario_that_needs_the_fpga ... FAILED
+
+    failures:
+
+    failures:
+        guide_skip::a_scenario_that_needs_the_fpga
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 770 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'guide_skip::a_scenario_that_needs_the_fpga' (2216625) panicked at crates/cleantest/src/ledger.rs:68:9:
+    guide_skip::a_scenario_that_needs_the_fpga: skipped (requires fpga, which this host lacks), and CLEANTEST_SKIPS=fail
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.005s] 2 tests run: 0 passed, 2 failed, 769 skipped
+        FAIL [   0.003s] (1/2) runner-tests::runner guide_skip::an_spx_price_on_the_fpga
+        FAIL [   0.004s] (2/2) runner-tests::runner guide_skip::a_scenario_that_needs_the_fpga
+error: test run failed

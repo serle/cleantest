@@ -1,0 +1,80 @@
+[package]
+name = "families-tests"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[package.metadata.cleantest]
+tier = "families"
+role = "tests"
+
+[lib]
+doctest = false
+
+[[test]]
+name = "families"
+path = "tests/main.rs"
+
+# Opens a window on the desktop of whoever runs it.
+[[example]]
+name = "wayland_window"
+required-features = ["test_hw"]
+
+[[example]]
+name = "grid_window"
+required-features = ["test_hw"]
+
+[features]
+# The conformance cases on a real card: they send traffic, so they run only where asked.
+test_hw = ["devlib/test_util", "dep:cleantest-conformance", "dep:cleantest-sim-wayland", "dep:devlib-wayland", "dep:wayland-vulkan", "dep:worldports", "dep:worldports-host"]
+
+[dependencies]
+# Under `test_hw`: the desktop's compositor, and pictures a GPU draws for it.
+cleantest-conformance = { path = "../../../crates/cleantest-conformance", optional = true }
+cleantest-sim-wayland = { path = "../../../crates/cleantest-sim-wayland", features = ["conformance"], optional = true }
+devlib-wayland = { workspace = true, optional = true }
+wayland-vulkan = { git = "https://github.com/serle/devlib", optional = true }
+worldports = { workspace = true, features = ["std"], optional = true }
+worldports-host = { workspace = true, optional = true }
+
+[dev-dependencies]
+# The programs under test bind the library by it; under `test_hw`, the observer that counts and
+# refuses a real library's calls.
+devlib = { workspace = true }
+cleantest-conformance = { path = "../../../crates/cleantest-conformance" }
+cleantest-contract = { path = "../../../crates/cleantest-contract", features = ["sim", "sites"] }
+cleantest-sim = { path = "../../../crates/cleantest-sim" }
+cleantest-sim-bpf = { path = "../../../crates/cleantest-sim-bpf", features = ["conformance"] }
+cleantest-sim-cuda = { path = "../../../crates/cleantest-sim-cuda", features = ["conformance"] }
+cleantest-sim-ibverbs = { path = "../../../crates/cleantest-sim-ibverbs", features = ["conformance"] }
+devlib-bpf = { workspace = true }
+devlib-cuda = { workspace = true }
+cleantest-sim-mlx5dv = { path = "../../../crates/cleantest-sim-mlx5dv", features = ["conformance"] }
+cleantest-sim-nvml = { path = "../../../crates/cleantest-sim-nvml", features = ["conformance"] }
+cleantest-sim-dpdk = { path = "../../../crates/cleantest-sim-dpdk", features = ["conformance"] }
+devlib-dpdk = { workspace = true }
+cleantest-sim-vulkan = { path = "../../../crates/cleantest-sim-vulkan", features = ["conformance"] }
+devlib-ibverbs = { workspace = true }
+devlib-mlx5dv = { workspace = true }
+devlib-nvml = { workspace = true }
+devlib-vulkan = { workspace = true }
+libc = { workspace = true }
+cleantest-sim-wayland = { path = "../../../crates/cleantest-sim-wayland", features = ["conformance"] }
+devlib-wayland = { workspace = true }
+cleantest-sim-spdk = { path = "../../../crates/cleantest-sim-spdk", features = ["conformance"] }
+devlib-spdk = { workspace = true }
+worldports = { workspace = true, features = ["std"] }
+worldports-host = { workspace = true }
+serde_yaml_ng.workspace = true
+
+# A real QUIC library, driven over the world's sockets and clock.
+bytes = { version = "1", default-features = false }
+quinn-proto = { version = "0.11.19", default-features = false, features = ["rustls-ring"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[lints]
+workspace = true

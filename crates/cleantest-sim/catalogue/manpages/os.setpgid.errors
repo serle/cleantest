@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: setpgid.2
+# calls: setpgid.2: setpgid getpgid setpgrp getpgrp
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	setpgid.2	An attempt was made to change the process group ID of one of the children of the calling process and the child had already performed an execve (2) ( setpgid (), setpgrp ()).
+EINVAL/1	setpgid.2	pgid is less than 0 ( setpgid (), setpgrp ()).
+EPERM/1	setpgid.2	An attempt was made to move a process into a process group in a different session, or to change the process group ID of one of the children of the calling process and the child was in a different session, or to change the process group ID of a session leader ( setpgid (), setpgrp ()).
+EPERM/2	setpgid.2	The target process group does not exist. ( setpgid (), setpgrp ()).
+ESRCH/1	setpgid.2	For getpgid (): pid does not match any process. For setpgid (): pid is not the calling process and not a child of the calling process.

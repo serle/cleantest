@@ -1,0 +1,6 @@
+# manpages-dev 6.17-1; sources: PR_SET_PDEATHSIG.2const prctl.2
+# calls: PR_SET_PDEATHSIG.2const: PR_SET_PDEATHSIG; prctl.2: prctl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	PR_SET_PDEATHSIG.2const	sig is not a valid signal number.
+EINVAL/2	prctl.2	The value of op is not recognized, or not supported on this system.
+EINVAL/3	prctl.2	An unused argument is nonzero.

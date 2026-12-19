@@ -1,0 +1,6 @@
+# manpages-dev 6.17-1; sources: PR_SET_NAME.2const prctl.2
+# calls: PR_SET_NAME.2const: PR_SET_NAME PR_GET_NAME; prctl.2: prctl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	PR_SET_NAME.2const	name is an invalid address.
+EINVAL/1	prctl.2	The value of op is not recognized, or not supported on this system.
+EINVAL/2	prctl.2	An unused argument is nonzero.

@@ -1,0 +1,6 @@
+target/
+__pycache__/
+.pytest_cache/
+
+# Design notes are private: never committed or pushed.
+/.notes/

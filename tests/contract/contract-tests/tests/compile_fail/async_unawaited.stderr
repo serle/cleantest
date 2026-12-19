@@ -1,0 +1,30 @@
+warning: unused import: `invariants`
+ --> tests/compile_fail/async_unawaited.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: an `async fn` verb of `Probe<Calibrated>`, whose typestate is not awaited
+  --> tests/compile_fail/async_unawaited.rs:11:52
+   |
+11 | #[sut(state)] impl Probe<Calibrated> { #[verb] pub async fn settle(&mut self) { self.offset = 0.0; } }
+   |                                                    ^^^^^ an awaited verb
+   |
+help: the trait `AwaitedMachine` is not implemented for `Probe<Calibrated>`
+  --> tests/compile_fail/async_unawaited.rs:8:1
+   |
+ 8 | pub struct Probe<S> { offset: f64, _s: PhantomData<S> }
+   | ^^^^^^^^^^^^^^^^^^^
+   = note: add `awaited` to the struct's `#[sut(states ..)]`: its scenarios then run with `.run().await`
+note: required by a bound in `_::__cleantest_awaited`
+  --> tests/compile_fail/async_unawaited.rs:11:1
+   |
+11 | #[sut(state)] impl Probe<Calibrated> { #[verb] pub async fn settle(&mut self) { self.offset = 0.0; } }
+   | ^^^^^^^^^^^^^ required by this bound in `__cleantest_awaited`
+   |
+  ::: $WORKSPACE/crates/cleantest-contract/src/macros.rs
+   |
+   |     ([$($item:tt)*] [$($attr:tt)*] [$($given:tt)*]) => { $crate::__sut_expand! { [$($attr)*] $($given)* } };
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

@@ -1,0 +1,5 @@
+error: `fs` is a part of the world: a site is named under its library's own name (`quotes.save`), so a name says whether it is a part's call or a library's site
+ --> tests/compile_fail/sites_part_name.rs:6:5
+  |
+6 |     fs.save: fs.sync_all, //~ `fs` is a part of the world
+  |     ^^

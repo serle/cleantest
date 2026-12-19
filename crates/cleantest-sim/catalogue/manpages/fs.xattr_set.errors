@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: setxattr.2
+# calls: setxattr.2: setxattr lsetxattr fsetxattr
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EDQUOT/1	setxattr.2	Disk quota limits meant that there is insufficient space remaining to store the extended attribute.
+EEXIST/1	setxattr.2	XATTR_CREATE was specified, and the attribute exists already.
+ENODATA/1	setxattr.2	XATTR_REPLACE was specified, and the attribute does not exist.
+ENOSPC/1	setxattr.2	There is insufficient space remaining to store the extended attribute.
+ENOTSUP/1	setxattr.2	The namespace prefix of name is not valid.
+ENOTSUP/2	setxattr.2	Extended attributes are not supported by the filesystem, or are disabled,
+EPERM/1	setxattr.2	The file is marked immutable or append-only. (See FS_IOC_SETFLAGS (2const).)
+ERANGE/1	setxattr.2	The size of name or value exceeds a filesystem-specific limit.

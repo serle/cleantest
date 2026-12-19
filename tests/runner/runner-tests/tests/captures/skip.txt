@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+────────────
+ Nextest run ID fb52eda6-a8e8-4d52-b218-ff595d0d2986 with nextest profile: default
+    Starting 2 tests across 2 binaries (769 tests skipped)
+        PASS [   0.003s] (1/2) runner-tests::runner guide_skip::an_spx_price_on_the_fpga
+        PASS [   0.003s] (2/2) runner-tests::runner guide_skip::a_scenario_that_needs_the_fpga
+────────────
+     Summary [   0.004s] 2 tests run: 2 passed, 769 skipped

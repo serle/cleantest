@@ -1,0 +1,23 @@
+# manpages-dev 6.17-1; sources: fallocate.2
+# calls: fallocate.2: fallocate
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	fallocate.2	fd is not a valid file descriptor, or is not opened for writing.
+EFBIG/1	fallocate.2	offset + size exceeds the maximum file size.
+EFBIG/2	fallocate.2	mode is FALLOC_FL_INSERT_RANGE , and the current file size+ len exceeds the maximum file size.
+EINTR/1	fallocate.2	A signal was caught during execution; see signal (7).
+EINVAL/1	fallocate.2	offset was less than 0, or size was less than or equal to 0.
+EINVAL/2	fallocate.2	mode is FALLOC_FL_COLLAPSE_RANGE and the range specified by offset plus size reaches or passes the end of the file.
+EINVAL/3	fallocate.2	mode is FALLOC_FL_INSERT_RANGE and the range specified by offset reaches or passes the end of the file.
+EINVAL/4	fallocate.2	mode is FALLOC_FL_COLLAPSE_RANGE or FALLOC_FL_INSERT_RANGE , but either offset or size is not a multiple of the filesystem block size.
+EINVAL/5	fallocate.2	mode contains one of FALLOC_FL_COLLAPSE_RANGE or FALLOC_FL_INSERT_RANGE and also other flags; no other flags are permitted with FALLOC_FL_COLLAPSE_RANGE or FALLOC_FL_INSERT_RANGE .
+EINVAL/6	fallocate.2	mode is FALLOC_FL_COLLAPSE_RANGE , FALLOC_FL_ZERO_RANGE , or FALLOC_FL_INSERT_RANGE , but the file referred to by fd is not a regular file.
+EIO/1	fallocate.2	An I/O error occurred while reading from or writing to a filesystem.
+ENODEV/1	fallocate.2	fd does not refer to a regular file or a directory. (If fd is a pipe or FIFO, a different error results.)
+ENOSPC/1	fallocate.2	There is not enough space left on the device containing the file referred to by fd .
+ENOSYS/1	fallocate.2	This kernel does not implement fallocate ().
+EOPNOTSUPP/1	fallocate.2	The filesystem containing the file referred to by fd does not support this operation; or the mode is not supported by the filesystem containing the file referred to by fd .
+EPERM/1	fallocate.2	The file referred to by fd is marked immutable (see chattr (1)).
+EPERM/2	fallocate.2	mode specifies FALLOC_FL_PUNCH_HOLE , FALLOC_FL_COLLAPSE_RANGE , or FALLOC_FL_INSERT_RANGE and the file referred to by fd is marked append-only (see chattr (1)).
+EPERM/3	fallocate.2	The operation was prevented by a file seal; see fcntl (2).
+ESPIPE/1	fallocate.2	fd refers to a pipe or FIFO.
+ETXTBSY/1	fallocate.2	mode specifies FALLOC_FL_COLLAPSE_RANGE or FALLOC_FL_INSERT_RANGE , but the file referred to by fd is currently being executed.

@@ -1,0 +1,10 @@
+thread 'goldens::refused' failed at tests/runner/runner-tests/tests/goldens.rs:44:80:
+---- goldens::refused (tests/runner/runner-tests/tests/goldens.rs:44 (inline)) ----
+failed: a step was refused
+  at steps[2] `add`: refused with Full, and no `expect_error:` expected it
+--- sut after steps[2]
+  capacity: 2
+  strikes:
+  - 5000
+  - 5050
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::refused)'

@@ -1,0 +1,34 @@
+pub mod cleantest_sim_nvml
+pub mod cleantest_sim_nvml::conformance
+pub struct cleantest_sim_nvml::conformance::Rig
+pub cleantest_sim_nvml::conformance::Rig::bar1: u64
+pub cleantest_sim_nvml::conformance::Rig::uuid: alloc::string::String
+impl cleantest_sim_nvml::conformance::Rig
+pub fn cleantest_sim_nvml::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_nvml::conformance::Suite
+impl cleantest_sim_nvml::conformance::Suite
+pub const fn cleantest_sim_nvml::conformance::Suite::new(cleantest_sim_nvml::conformance::Rig) -> Self
+pub fn cleantest_sim_nvml::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub const cleantest_sim_nvml::conformance::GPU_LOST: &str
+pub const fn cleantest_sim_nvml::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub enum cleantest_sim_nvml::Nvml
+pub cleantest_sim_nvml::Nvml::Lost
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_nvml::Nvml
+pub const cleantest_sim_nvml::Nvml::NAME: &'static str
+pub const cleantest_sim_nvml::Nvml::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_nvml::Nvml::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_nvml::Keys
+pub struct cleantest_sim_nvml::Management
+impl cleantest_sim_nvml::Management
+pub fn cleantest_sim_nvml::Management::uuid(&self) -> &str
+impl cleantest_sim::device::engine::Engine for cleantest_sim_nvml::Management
+pub type cleantest_sim_nvml::Management::Keys = cleantest_sim_nvml::Keys
+pub type cleantest_sim_nvml::Management::Work = ()
+pub const cleantest_sim_nvml::Management::DRIVERS: &'static [&'static str]
+pub const cleantest_sim_nvml::Management::EACH_PROCESS: bool
+pub const cleantest_sim_nvml::Management::KIND: &'static str
+pub const cleantest_sim_nvml::Management::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub fn cleantest_sim_nvml::Management::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_nvml::Management::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_nvml::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_nvml::Management::run(&mut self, (), &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub static cleantest_sim_nvml::PROVIDERS: cleantest_sim::provider::rows::Providers

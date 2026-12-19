@@ -1,0 +1,12 @@
+# manpages-dev 6.17-1; sources: socket.2
+# calls: socket.2: socket
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	socket.2	Permission to create a socket of the specified type and/or protocol is denied.
+EAFNOSUPPORT/1	socket.2	The implementation does not support the specified address family.
+EINVAL/1	socket.2	Unknown protocol, or protocol family not available.
+EINVAL/2	socket.2	Invalid flags in type .
+EMFILE/1	socket.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	socket.2	The system-wide limit on the total number of open files has been reached.
+ENOBUFS/1	socket.2	Insufficient memory is available. The socket cannot be created until sufficient resources are freed.
+ENOMEM/1	socket.2	Insufficient memory is available. The socket cannot be created until sufficient resources are freed.
+EPROTONOSUPPORT/1	socket.2	The protocol type or the specified protocol is not supported within this domain.

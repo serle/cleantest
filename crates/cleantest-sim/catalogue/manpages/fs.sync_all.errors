@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: fsync.2
+# calls: fsync.2: fsync fdatasync
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	fsync.2	fd is not a valid open file descriptor.
+EINTR/1	fsync.2	The function was interrupted by a signal; see signal (7).
+EIO/1	fsync.2	An error occurred during synchronization. This error may relate to data written to some other file descriptor on the same file. Since Linux 4.13, errors from write-back will be reported to all file descriptors that might have written the data which triggered the error. Some filesystems (e.g., NFS) keep close track of which data came through which file descriptor, and give more precise reporting. Other filesystems (e.g., most local filesystems) will report errors to all file descriptors that were open on the file when the error was recorded.
+ENOSPC/1	fsync.2	Disk space was exhausted while synchronizing.
+EROFS/1	fsync.2	fd is bound to a special file (e.g., a pipe, FIFO, or socket) which does not support synchronization.
+EINVAL/1	fsync.2	fd is bound to a special file (e.g., a pipe, FIFO, or socket) which does not support synchronization.
+ENOSPC/2	fsync.2	fd is bound to a file on NFS or another filesystem which does not allocate space at the time of a write (2) system call, and some previous write failed due to insufficient storage space.
+EDQUOT/1	fsync.2	fd is bound to a file on NFS or another filesystem which does not allocate space at the time of a write (2) system call, and some previous write failed due to insufficient storage space.

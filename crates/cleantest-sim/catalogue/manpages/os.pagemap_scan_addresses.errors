@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: PAGEMAP_SCAN.2const
+# calls: PAGEMAP_SCAN.2const: PAGEMAP_SCAN
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	PAGEMAP_SCAN.2const	Invalid arguments i.e., invalid size of the argument, invalid flags , invalid categories , the start address isn't aligned with PAGE_SIZE , or vec_len is specified when vec is NULL.
+EFAULT/1	PAGEMAP_SCAN.2const	Invalid arg pointer, invalid vec pointer, or invalid address range specified by start and end .
+ENOMEM/1	PAGEMAP_SCAN.2const	No memory is available.
+EINTR/1	PAGEMAP_SCAN.2const	Fetal signal is pending.

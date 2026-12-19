@@ -1,0 +1,118 @@
+warning: unused import: `invariants`
+ --> tests/compile_fail/undeclared_shared_target.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `Valve<Calibrated, Local>` is not one of the states of `AnyValve`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:19
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   |                   ^^^ a `#[sut]` block of this state moves the value to a state outside the combinations
+   |
+help: the trait `cleantest_contract::__private::typestate::Declares<Valve<Calibrated, Local>>` is not implemented for `AnyValve`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:1
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: add its values to the struct's `#[sut(states ..)]`, or remove the verb's `#[verb]`
+help: `AnyValve` implements trait `cleantest_contract::__private::typestate::Declares<T>`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:1
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `cleantest_contract::__private::typestate::Declares<Valve<Open, Local>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Open, Remote>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Raw, Local>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Raw, Remote>>`
+note: required for `Valve<Raw, Local>` to implement `cleantest_contract::__private::typestate::StateBlock<AnyValve, 2, 0, 0>`
+  --> tests/compile_fail/undeclared_shared_target.rs:13:1
+   |
+13 | #[sut(state)] impl<H> Valve<Raw, H> { #[verb] pub fn calibrate(self) -> Valve<Calibrated, H> { Valve { flow: self.flow, _s: Phantom...
+   | ^^^^^^^^^^^^^         ^^^^^^^^^^^^^
+   | |
+   | unsatisfied trait bound introduced here
+note: required by a bound in `cleantest_contract::__private::typestate::Present::<S, M, MASK, PART, SUB>::fns`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/typestate/blocks.rs
+   |
+   | impl<S, M, const MASK: u32, const PART: u32, const SUB: u32> Present<S, M, MASK, PART, SUB> {
+...
+   |     pub fn fns(&self) -> Fns<S, M>
+   |     where
+   |         S: StateBlock<M, MASK, PART, SUB>,
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Present::<S, M, MASK, PART, SUB>::fns`
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Valve<Calibrated, Remote>` is not one of the states of `AnyValve`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:43
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   |                                           ^^^^^^ a `#[sut]` block of this state moves the value to a state outside the combinations
+   |
+help: the trait `cleantest_contract::__private::typestate::Declares<Valve<Calibrated, Remote>>` is not implemented for `AnyValve`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:1
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: add its values to the struct's `#[sut(states ..)]`, or remove the verb's `#[verb]`
+help: `AnyValve` implements trait `cleantest_contract::__private::typestate::Declares<T>`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:1
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `cleantest_contract::__private::typestate::Declares<Valve<Open, Local>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Open, Remote>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Raw, Local>>`
+   | `cleantest_contract::__private::typestate::Declares<Valve<Raw, Remote>>`
+note: required for `Valve<Raw, Remote>` to implement `cleantest_contract::__private::typestate::StateBlock<AnyValve, 2, 0, 0>`
+  --> tests/compile_fail/undeclared_shared_target.rs:13:1
+   |
+13 | #[sut(state)] impl<H> Valve<Raw, H> { #[verb] pub fn calibrate(self) -> Valve<Calibrated, H> { Valve { flow: self.flow, _s: Phantom...
+   | ^^^^^^^^^^^^^         ^^^^^^^^^^^^^
+   | |
+   | unsatisfied trait bound introduced here
+note: required by a bound in `cleantest_contract::__private::typestate::Present::<S, M, MASK, PART, SUB>::fns`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/typestate/blocks.rs
+   |
+   | impl<S, M, const MASK: u32, const PART: u32, const SUB: u32> Present<S, M, MASK, PART, SUB> {
+...
+   |     pub fn fns(&self) -> Fns<S, M>
+   |     where
+   |         S: StateBlock<M, MASK, PART, SUB>,
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Present::<S, M, MASK, PART, SUB>::fns`
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Valve<Calibrated, H>` is not a combination of the typestate's declared values
+  --> tests/compile_fail/undeclared_shared_target.rs:13:73
+   |
+13 | ...lf) -> Valve<Calibrated, H> { Valve { flow: self.flow, _s: PhantomData } } }
+   |           ^^^^^^^^^^^^^^^^^^^^ not one of the values the struct's `#[sut(states ..)]` or `kinds(..)` lists for this parameter
+   |
+help: the trait `cleantest_contract::__private::typestate::Holds<0>` is not implemented for `Valve<Calibrated, H>`
+  --> tests/compile_fail/undeclared_shared_target.rs:11:1
+   |
+11 | pub struct Valve<S, H> { flow: u32, _s: PhantomData<fn() -> (S, H)> }
+   | ^^^^^^^^^^^^^^^^^^^^^^
+   = note: add the value to its parameter's array in the struct's attribute (`states(..)` for a state, `kinds(..)` for a kind the scenarios script), or remove the verb's `#[verb]`
+help: the following other types implement trait `cleantest_contract::__private::typestate::Holds<POS>`
+  --> tests/compile_fail/undeclared_shared_target.rs:9:1
+   |
+ 9 | #[sut(states(S = [Raw, Open], H = [Local, Remote]))]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `Valve<Open, H>`
+   | `Valve<Raw, H>`
+note: required by a bound in `__cleantest_holds`
+  --> tests/compile_fail/undeclared_shared_target.rs:13:1
+   |
+13 | #[sut(state)] impl<H> Valve<Raw, H> { #[verb] pub fn calibrate(self) -> Valve<Calibrated, H> { Valve { flow: self.flow, _s: PhantomD...
+   | ^^^^^^^^^^^^^ required by this bound in `__cleantest_holds`
+   |
+  ::: $WORKSPACE/crates/cleantest-contract/src/macros.rs
+   |
+   |     ([$($item:tt)*] [$($attr:tt)*] [$($given:tt)*]) => { $crate::__sut_expand! { [$($attr)*] $($given)* } };
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

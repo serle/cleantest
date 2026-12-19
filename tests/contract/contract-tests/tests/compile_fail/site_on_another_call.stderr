@@ -1,0 +1,7 @@
+error[E0599]: no method named `flock` found for struct `worldports::At<'_, W, worldports::shm_calls::Unlink>` in the current scope
+  --> tests/compile_fail/site_on_another_call.rs:14:32
+   |
+14 |     let _ = w.at(store::UNMAP).flock(f, FlockOp::SHARED); //~ no method named `flock`
+   |                                ^^^^^ method not found in `worldports::At<'_, W, worldports::shm_calls::Unlink>`
+   |
+   = note: the method was found for `worldports::At<'_, W, worldports::fs_calls::Flock>`

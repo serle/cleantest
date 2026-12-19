@@ -1,0 +1,12 @@
+# manpages-dev 6.17-1; sources: F_GET_SEALS.2const fcntl.2
+# calls: F_GET_SEALS.2const: F_GET_SEALS F_ADD_SEALS; fcntl.2: fcntl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBUSY/1	F_GET_SEALS.2const	op is F_ADD_SEALS , arg includes F_SEAL_WRITE , and there exists a writable, shared mapping on the file referred to by fd .
+EINVAL/1	F_GET_SEALS.2const	op is F_ADD_SEALS and arg includes an unrecognized sealing bit.
+EINVAL/2	F_GET_SEALS.2const	The filesystem containing the inode referred to by fd does not support sealing.
+EPERM/1	F_GET_SEALS.2const	op was F_ADD_SEALS , but fd was not open for writing or the current set of seals on the file already includes F_SEAL_SEAL .
+EACCES/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/2	fcntl.2	The operation is prohibited because the file has been memory-mapped by another process.
+EBADF/1	fcntl.2	fd is not an open file descriptor
+EINVAL/3	fcntl.2	The value specified in op is not recognized by this kernel.

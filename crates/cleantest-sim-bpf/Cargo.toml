@@ -1,0 +1,29 @@
+[package]
+name = "cleantest-sim-bpf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "A simulated libbpf.so.1 for a cleantest world: real BPF objects opened and loaded, their maps, and XDP programs that are rules the test declares, with the conformance cases the simulated and the real library both pass"
+
+[package.metadata.cleantest]
+tier = "families"
+role = "surface"
+
+[features]
+# `conformance`: the cases, written once against any world, and the suite that runs them.
+conformance = ["dep:cleantest-conformance", "dep:devlib", "dep:serde"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0" }
+cleantest-conformance = { path = "../cleantest-conformance", version = "=0.1.0", features = ["sim"], optional = true }
+# The C types and the entries: the simulated library answers
+# the same declarations the real one is bound by.
+devlib-bpf = { workspace = true }
+devlib = { workspace = true, optional = true }
+libc = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"], optional = true }
+worldports = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true

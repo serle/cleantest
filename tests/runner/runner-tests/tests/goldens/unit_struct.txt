@@ -1,0 +1,5 @@
+thread 'goldens::unit_struct' failed at tests/runner/runner-tests/tests/goldens.rs:386:5:
+---- goldens::unit_struct (tests/runner/runner-tests/tests/goldens.rs:386 (inline)) ----
+failed: a value differs from its expectation
+  r.Err: expected Stale, got Gone
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::unit_struct)'

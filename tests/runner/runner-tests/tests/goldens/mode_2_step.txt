@@ -1,0 +1,5 @@
+thread 'goldens::mode_2_step' failed at tests/runner/runner-tests/tests/goldens.rs:78:13:
+---- goldens::mode_2_step (tests/runner/runner-tests/tests/goldens.rs:78 (inline)) ----
+failed: a value differs from its expectation
+  at steps[0] `calibrate`: steps[0].out.offset: expected -0.75, got -0.25
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::mode_2_step)'

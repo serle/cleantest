@@ -1,0 +1,12 @@
+# manpages-dev 6.17-1; sources: mprotect.2
+# calls: mprotect.2: mprotect pkey_mprotect
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	mprotect.2	The memory cannot be given the specified access. This can happen, for example, if you mmap (2) a file to which you have read-only access, then ask mprotect () to mark it PROT_WRITE .
+EINVAL/1	mprotect.2	addr is not a valid pointer, or not a multiple of the system page size.
+EINVAL/2	mprotect.2	( pkey_mprotect ()) pkey has not been allocated with pkey_alloc (2)
+EINVAL/3	mprotect.2	Both PROT_GROWSUP and PROT_GROWSDOWN were specified in prot .
+EINVAL/4	mprotect.2	Invalid flags specified in prot .
+EINVAL/5	mprotect.2	(PowerPC architecture) PROT_SAO was specified in prot , but SAO hardware feature is not available.
+ENOMEM/1	mprotect.2	Internal kernel structures could not be allocated.
+ENOMEM/2	mprotect.2	Addresses in the range [ addr , addr + size -1] are invalid for the address space of the process, or specify one or more pages that are not mapped. (Before Linux 2.4.19, the error EFAULT was incorrectly produced for these cases.)
+ENOMEM/3	mprotect.2	Changing the protection of a memory region would result in the total number of mappings with distinct attributes (e.g., read versus read/write protection) exceeding the allowed maximum. (For example, making the protection of a range PROT_READ in the middle of a region currently protected as PROT_READ|PROT_WRITE would result in three mappings: two read/write mappings at each end and a read-only mapping in the middle.)

@@ -1,0 +1,24 @@
+# manpages-dev 6.17-1; sources: madvise.2
+# calls: madvise.2: madvise
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	madvise.2	advice is MADV_REMOVE , but the specified address range is not a shared writable mapping.
+EAGAIN/1	madvise.2	A kernel resource was temporarily unavailable.
+EBADF/1	madvise.2	The map exists, but the area maps something that isn't a file.
+EBUSY/1	madvise.2	(for MADV_COLLAPSE ) Could not charge hugepage to cgroup: cgroup limit exceeded.
+EBUSY/2	madvise.2	(for MADV_SOFT_OFFLINE ) Any pages within the specified address range could not be offlined. This might occur if the page is currently in use or locked.
+EFAULT/1	madvise.2	advice is MADV_POPULATE_READ or MADV_POPULATE_WRITE , and populating (prefaulting) page tables failed because a SIGBUS would have been generated on actual memory access and the reason is not a HW poisoned page (HW poisoned pages can, for example, be created using the MADV_HWPOISON flag described elsewhere in this page).
+EINVAL/1	madvise.2	addr is not page-aligned or size is negative.
+EINVAL/2	madvise.2	advice is not a valid.
+EINVAL/3	madvise.2	advice is MADV_COLD or MADV_PAGEOUT and the specified address range includes locked, Huge TLB pages, or VM_PFNMAP pages.
+EINVAL/4	madvise.2	advice is MADV_DONTNEED or MADV_REMOVE and the specified address range includes locked, Huge TLB pages, or VM_PFNMAP pages.
+EINVAL/5	madvise.2	advice is MADV_MERGEABLE or MADV_UNMERGEABLE , but the kernel was not configured with CONFIG_KSM .
+EINVAL/6	madvise.2	advice is MADV_FREE or MADV_WIPEONFORK but the specified address range includes file, Huge TLB, MAP_SHARED , or VM_PFNMAP ranges.
+EINVAL/7	madvise.2	advice is MADV_POPULATE_READ or MADV_POPULATE_WRITE , but the specified address range includes ranges with insufficient permissions or special mappings, for example, mappings marked with kernel-internal flags such a VM_IO or VM_PFNMAP , or secret memory regions created using memfd_secret(2) .
+EINVAL/8	madvise.2	advice is MADV_GUARD_INSTALL or MADV_GUARD_REMOVE , but the specified address range contains an unsupported mapping.
+EIO/1	madvise.2	(for MADV_WILLNEED ) Paging in this area would exceed the process's maximum resident set size.
+ENOMEM/1	madvise.2	(for MADV_WILLNEED ) Not enough memory: paging in failed.
+ENOMEM/2	madvise.2	(for MADV_COLLAPSE ) Not enough memory: could not allocate hugepage.
+ENOMEM/3	madvise.2	Addresses in the specified range are not currently mapped, or are outside the address space of the process.
+ENOMEM/4	madvise.2	advice is MADV_POPULATE_READ or MADV_POPULATE_WRITE , and populating (prefaulting) page tables failed because there was not enough memory.
+EPERM/1	madvise.2	advice is MADV_HWPOISON , but the caller does not have the CAP_SYS_ADMIN capability.
+EHWPOISON/1	madvise.2	advice is MADV_POPULATE_READ or MADV_POPULATE_WRITE , and populating (prefaulting) page tables failed because a HW poisoned page (HW poisoned pages can, for example, be created using the MADV_HWPOISON flag described elsewhere in this page) was encountered.

@@ -1,0 +1,32 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/fake_result_alias.rs:47:1
+   |
+47 | #[fake(entry = t::open)]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<i32, NonZero<i32>>`, found `i32`
+48 | extern "C" fn aliased(e: &Provider<'_>) -> Answered {
+   |                                            -------- expected `Result<i32, NonZero<i32>>` because of return type
+   |
+   = note: expected enum `Result<i32, NonZero<i32>>`
+              found type `i32`
+   = note: this error originates in the attribute macro `fake` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0271]: expected `{closure@fake_result_alias.rs:47:1}` to return `i32`, but it returns `Result<i32, NonZero<i32>>`
+  --> tests/compile_fail/fake_result_alias.rs:48:44
+   |
+47 | #[fake(entry = t::open)]
+   | ------------------------
+   | |
+   | this closure
+   | required by a bound introduced by this call
+48 | extern "C" fn aliased(e: &Provider<'_>) -> Answered {
+   |                                            ^^^^^^^^ expected `i32`, found `Result<i32, NonZero<i32>>`
+   |
+   = note: expected type `i32`
+              found enum `Result<i32, NonZero<i32>>`
+note: required by a bound in `cleantest_sim::provider::Answer::<'a, C>::run_plain`
+  --> $WORKSPACE/crates/cleantest-sim/src/provider/answer.rs
+   |
+   | impl<'a, C: LibraryCall> Answer<'a, C, ByDefault> {
+...
+   |     pub fn run_plain(self, body: impl FnOnce(&Provider<'_>) -> C::Returned) -> C::Returned
+   |                                                                ^^^^^^^^^^^ required by this bound in `Answer::<'a, C>::run_plain`

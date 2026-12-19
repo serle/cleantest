@@ -1,0 +1,10 @@
+# manpages-dev 6.17-1; sources: FUTEX_WAKE.2const futex.2
+# calls: FUTEX_WAKE.2const: FUTEX_WAKE; futex.2: futex
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	FUTEX_WAKE.2const	The kernel detected an inconsistency between the user-space state at uaddr and the kernel state[em]that is, it detected a waiter which waits in FUTEX_LOCK_PI (2const) or FUTEX_LOCK_PI2 (2const) on uaddr .
+EACCES/1	futex.2	No read access to the memory of a futex word.
+EFAULT/1	futex.2	uaddr did not point to a valid user-space address.
+EINVAL/2	futex.2	uaddr does not point to a valid object[em]that is, the address is not four-byte-aligned.
+EINVAL/3	futex.2	Invalid argument.
+ENOSYS/1	futex.2	Invalid operation specified in op .
+ENOSYS/2	futex.2	The FUTEX_CLOCK_REALTIME option was specified in op , but the accompanying operation was neither FUTEX_WAIT_BITSET (2const), FUTEX_WAIT_REQUEUE_PI (2const), nor FUTEX_LOCK_PI2 (2const).

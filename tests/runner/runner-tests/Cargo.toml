@@ -1,0 +1,57 @@
+[package]
+name = "runner-tests"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "tests"
+
+[lib]
+doctest = false
+
+[[test]]
+name = "runner"
+path = "tests/main.rs"
+
+[features]
+default = ["device"]
+# `programs::block`'s device kind, on as in the programs' own default build.
+device = ["programs/device"]
+
+[dev-dependencies]
+# A simulated card, which a scenario declares.
+tickcard = { path = "../fixtures/tickcard" }
+cleantest = { path = "../../../crates/cleantest", features = ["googletest", "tokio", "generate"] }
+cleantest-contract = { path = "../../../crates/cleantest-contract" }
+# The probes of the host's devices, which `requires:` asks.
+hostcaps = { path = "../fixtures/hostcaps" }
+# Named by the hidden-path probe alone.
+cleantest-report = { path = "../../../crates/cleantest-report" }
+# The world the programs take, its sites, and `Host<TokioClock>` for the async SUTs.
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host = { workspace = true, features = ["tokio"] }
+# `sut::hidden_paths` names the macros crate's hidden `__sut_expand`.
+cleantest-macros = { path = "../../../crates/cleantest-macros" }
+programs = { path = "../fixtures/programs", default-features = false, features = ["harness"] }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_yaml_ng.workspace = true
+zerocopy = { workspace = true, features = ["derive"] }
+# Two executors for the async tests: tokio, and pollster's minimal `block_on`.
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread", "time", "test-util"] }
+pollster.workspace = true
+googletest.workspace = true
+assert2.workspace = true
+regex.workspace = true
+# The world tests name the errnos a fault returns (`libc::EIO`, `libc::EWOULDBLOCK`).
+libc.workspace = true
+trybuild.workspace = true
+# The sweeps' survivors return a typed error (`BookError`).
+thiserror.workspace = true
+
+[lints]
+workspace = true

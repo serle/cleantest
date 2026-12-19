@@ -1,0 +1,29 @@
+error: `#[verb]` `find` cannot be a step of `P`: its argument `name` is `Option<&str>`, which holds a borrow, so a step cannot own it; change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_state.rs:80:12
+   |
+80 |     pub fn find(&self, name: Option<&str>) -> bool { //~ its argument `name` is `Option<&str>`, which holds a borrow
+   |            ^^^^
+
+error: `#[verb]` `on` cannot be a step of `P`: its argument `f` is `&dyn Fn(u32)`, a trait object, which no script can write (perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_state.rs:84:12
+   |
+84 |     pub fn on(&mut self, f: &dyn Fn(u32)) { //~ its argument `f` is `&dyn Fn(u32)`, a trait object
+   |            ^^
+
+error: `#[verb]` `pinned` cannot be a step of `P`: its receiver is `self: Pin<&mut Self>`, which a step cannot lend (a step calls a verb on `&self`, `&mut self` or `self`); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_state.rs:88:12
+   |
+88 |     pub fn pinned(self: Pin<&mut Self>) {} //~ its receiver is `self: Pin<&mut Self>`
+   |            ^^^^^^
+
+error: `#[verb]` `expect` cannot be a step of `P`: `expect` is a word of the scenario language (`- expect:` is a checkpoint), so a step naming it is read as that word, never as this method. A step's name is its method's name (no key renames a step), so remove `#[verb]` and make this call from a step in code
+  --> tests/compile_fail/verb_state.rs:90:12
+   |
+90 |     pub fn expect(&self) -> u32 { //~ `expect` is a word of the scenario language
+   |            ^^^^^^
+
+error: `#[verb]` `try_on` cannot be a step of `Heater`: it returns `Option<Heater<On>>`, a state of `Heater` inside another type (an `Option`, a `Box`, a tuple), so the walk cannot tell where the value goes: return the state, or `Result<State, E>` with the refusal; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_state.rs:111:12
+    |
+111 |     pub fn try_on(self) -> Option<Heater<On>> { //~ it returns `Option<Heater<On>>`, a state of `Heater` inside another type
+    |            ^^^^^^

@@ -1,0 +1,5 @@
+error: `K` is neither a state parameter nor the world: list the values a scenario scripts, `kinds(K = [..])`, so the machine finds each one's blocks, invariants and start at a concrete type
+ --> tests/compile_fail/missing_kinds.rs:6:18
+  |
+6 | pub struct Probe<K, S> { kind: K, _s: PhantomData<S> }
+  |                  ^

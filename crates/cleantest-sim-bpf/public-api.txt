@@ -1,0 +1,63 @@
+pub mod cleantest_sim_bpf
+pub mod cleantest_sim_bpf::conformance
+pub struct cleantest_sim_bpf::conformance::Rig
+pub cleantest_sim_bpf::conformance::Rig::far: core::option::Option<alloc::string::String>
+pub cleantest_sim_bpf::conformance::Rig::port: alloc::string::String
+pub cleantest_sim_bpf::conformance::Rig::queue: u32
+impl cleantest_sim_bpf::conformance::Rig
+pub fn cleantest_sim_bpf::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_bpf::conformance::SimCable<'w>
+impl<'w> cleantest_sim_bpf::conformance::SimCable<'w>
+pub fn cleantest_sim_bpf::conformance::SimCable<'w>::new(&'w cleantest_sim::world::SimWorld, &cleantest_sim_bpf::conformance::Rig, &str) -> Self
+impl cleantest_sim_bpf::conformance::Cable for cleantest_sim_bpf::conformance::SimCable<'_>
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::back(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::ready(&mut self)
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::send(&mut self, &[u8])
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::stack(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+pub struct cleantest_sim_bpf::conformance::Suite
+impl cleantest_sim_bpf::conformance::Suite
+pub const fn cleantest_sim_bpf::conformance::Suite::new(cleantest_sim_bpf::conformance::Rig) -> Self
+pub fn cleantest_sim_bpf::conformance::Suite::run<A: cleantest_sim_bpf::conformance::Judged>(&self, &A, &mut dyn cleantest_sim_bpf::conformance::Cable) -> cleantest_conformance::report::SuiteReport
+pub trait cleantest_sim_bpf::conformance::Cable
+pub fn cleantest_sim_bpf::conformance::Cable::back(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+pub fn cleantest_sim_bpf::conformance::Cable::ready(&mut self)
+pub fn cleantest_sim_bpf::conformance::Cable::send(&mut self, &[u8])
+pub fn cleantest_sim_bpf::conformance::Cable::stack(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+impl cleantest_sim_bpf::conformance::Cable for cleantest_sim_bpf::conformance::SimCable<'_>
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::back(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::ready(&mut self)
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::send(&mut self, &[u8])
+pub fn cleantest_sim_bpf::conformance::SimCable<'_>::stack(&mut self, usize) -> alloc::vec::Vec<alloc::vec::Vec<u8>>
+pub trait cleantest_sim_bpf::conformance::Judged: cleantest_conformance::armed::Armed<Worlddevlib_bpf::map::ShareXdpSockets>
+impl<A: cleantest_conformance::armed::Armed<Worlddevlib_bpf::map::ShareXdpSockets>> cleantest_sim_bpf::conformance::Judged for A
+pub fn cleantest_sim_bpf::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+#[non_exhaustive] pub enum cleantest_sim_bpf::Verdict
+pub cleantest_sim_bpf::Verdict::Aborted
+pub cleantest_sim_bpf::Verdict::Drop
+pub cleantest_sim_bpf::Verdict::Pass
+pub cleantest_sim_bpf::Verdict::Redirect(cleantest_sim_bpf::Socket)
+pub cleantest_sim_bpf::Verdict::Tx
+pub struct cleantest_sim_bpf::Frame<'a>
+impl cleantest_sim_bpf::Frame<'_>
+pub fn cleantest_sim_bpf::Frame<'_>::add(&self, &str, u32, u64)
+pub fn cleantest_sim_bpf::Frame<'_>::bytes(&self) -> &[u8]
+pub const fn cleantest_sim_bpf::Frame<'_>::bytes_mut(&mut self) -> &mut alloc::vec::Vec<u8>
+pub const fn cleantest_sim_bpf::Frame<'_>::ifindex(&self) -> u32
+pub fn cleantest_sim_bpf::Frame<'_>::load(&self, &str, usize, &mut [u8])
+pub fn cleantest_sim_bpf::Frame<'_>::lookup(&self, &str, &[u8]) -> core::option::Option<alloc::vec::Vec<u8>>
+pub fn cleantest_sim_bpf::Frame<'_>::output(&self, &str, &[u8]) -> bool
+pub const fn cleantest_sim_bpf::Frame<'_>::queue(&self) -> u32
+pub fn cleantest_sim_bpf::Frame<'_>::redirect(&self, &str, u32, cleantest_sim_bpf::Verdict) -> cleantest_sim_bpf::Verdict
+pub fn cleantest_sim_bpf::Frame<'_>::store(&self, &str, usize, &[u8])
+pub fn cleantest_sim_bpf::Frame<'_>::update(&self, &str, &[u8], &[u8]) -> bool
+impl core::fmt::Debug for cleantest_sim_bpf::Frame<'_>
+pub fn cleantest_sim_bpf::Frame<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_bpf::Rule
+impl cleantest_sim_bpf::Rule
+pub fn cleantest_sim_bpf::Rule::of(&str, impl core::ops::function::Fn(&mut cleantest_sim_bpf::Frame<'_>) -> cleantest_sim_bpf::Verdict + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn cleantest_sim_bpf::Rule::refused(&str, &str) -> Self
+pub fn cleantest_sim_bpf::Rule::register(self, &cleantest_sim::world::SimWorld)
+impl core::fmt::Debug for cleantest_sim_bpf::Rule
+pub fn cleantest_sim_bpf::Rule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_bpf::Socket(_)
+pub static cleantest_sim_bpf::PROVIDERS: cleantest_sim::provider::rows::Providers

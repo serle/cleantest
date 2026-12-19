@@ -1,0 +1,5 @@
+thread 'goldens::option_some' failed at tests/runner/runner-tests/tests/goldens.rs:148:5:
+---- goldens::option_some (tests/runner/runner-tests/tests/goldens.rs:148 (inline)) ----
+failed: a value differs from its expectation
+  seen: expected null, got { Some: null }
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::option_some)'

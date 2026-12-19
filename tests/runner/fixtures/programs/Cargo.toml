@@ -1,0 +1,45 @@
+[package]
+name = "programs"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+# The guide's sample systems under test: their production build derives Report and #[sut], and
+# must not compile a YAML parser (`cargo xtask prod-graph`).
+[lib]
+doctest = false
+
+[features]
+default = ["device"]
+# A device kind of `block::Block`, gated as a library gates a device kind: listed once in
+# `kinds(..)` under its `#[cfg]`, and absent from every build without it.
+device = []
+# The public test kit: `programs::testkit`, built on the public API only, published with the
+# library. Users write `programs = { …, features = ["testkit"] }` in dev-dependencies.
+testkit = ["dep:cleantest"]
+# The workspace's harness: `programs::harness` re-exports the kit and adds internal seams. Never
+# on in a production build.
+harness = ["testkit"]
+
+[dependencies]
+cleantest-contract = { path = "../../../../crates/cleantest-contract" }
+# The world the programs take and their sites; `Host<TokioClock>` for the gateway.
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host = { workspace = true, features = ["tokio"] }
+serde = { workspace = true, features = ["derive", "std"] }
+zerocopy = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+cleantest = { path = "../../../../crates/cleantest", optional = true }
+
+# The kit and the harness compile for this crate's own unit tests too.
+[dev-dependencies]
+cleantest = { path = "../../../../crates/cleantest" }
+
+[lints]
+workspace = true

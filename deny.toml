@@ -1,0 +1,28 @@
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+ignore = []          # each entry: { id = "RUSTSEC-…", reason = "…" }
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib"]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"   # deny once the tree is clean
+wildcards = "deny"
+allow-wildcard-paths = true  # path-only dependencies of unpublished test packages
+deny = [
+    { crate = "openssl", reason = "TLS is rustls" },
+    { crate = "async-trait", reason = "async fn in traits is native" },
+]
+
+[sources]
+unknown-registry = "deny"
+# Only these two repositories are read, until the releases this workspace needs are published.
+unknown-git = "deny"
+allow-git = ["https://github.com/serle/worldports", "https://github.com/serle/devlib"]
+allow-registry = [
+    "https://github.com/rust-lang/crates.io-index",
+]

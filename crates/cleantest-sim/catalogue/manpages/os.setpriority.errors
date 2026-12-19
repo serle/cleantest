@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: setpriority.2
+# calls: setpriority.2: getpriority setpriority
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	setpriority.2	The caller attempted to set a lower nice value (i.e., a higher process priority), but did not have the required privilege (on Linux: did not have the CAP_SYS_NICE capability).
+EINVAL/1	setpriority.2	which was not one of PRIO_PROCESS , PRIO_PGRP , or PRIO_USER .
+EPERM/1	setpriority.2	A process was located, but its effective user ID did not match either the effective or the real user ID of the caller, and was not privileged (on Linux: did not have the CAP_SYS_NICE capability). But see HISTORY below.
+ESRCH/1	setpriority.2	No process was located using the which and who values specified.

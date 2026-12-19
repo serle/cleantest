@@ -1,0 +1,43 @@
+[package]
+name = "cleantest-process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Starting a process of the test binary and hearing from it: the re-exec, the relay, the ring and the shared-memory blocks. Internal to cleantest."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "internal"
+
+[lib]
+doctest = false
+
+[features]
+# Isolated tests: their registry is a link section, which a binary built without `cleantest`
+# never holds, and the fork server they run on.
+sites = ["dep:linkme", "dep:forkserver"]
+
+# The loom models build the blocks' two lock-free files alone, on loom's atomics, and `--cfg loom`
+# reaches every crate of the graph: so every dependency is one of the builds that are not loom's.
+[target.'cfg(not(loom))'.dependencies]
+thiserror = { workspace = true }
+# The types the relay passes on (`Signal`), and the raw calls' argument types.
+worldports = { workspace = true, features = ["std"] }
+# The raw calls the blocks and the re-exec make.
+worldports-host = { workspace = true }
+# A started process's outcome is a `Report`.
+# The fork server isolated tests run on (`sites` only): forktools' `forkserver`, pinned in the
+# workspace manifest.
+forkserver = { workspace = true, optional = true }
+# The kernel's ABI, a host dependency of every Linux build (never behind a feature).
+libc = { workspace = true }
+# The isolated tests' link section (`sites` only); ELF, like every host build.
+linkme = { workspace = true, optional = true }
+
+# The loom models (`cargo xtask loom`, `--cfg loom`): the blocks' seqlocks under every interleaving.
+[target.'cfg(loom)'.dev-dependencies]
+loom = { workspace = true }
+
+[lints]
+workspace = true

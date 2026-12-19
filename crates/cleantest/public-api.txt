@@ -1,0 +1,599 @@
+pub mod cleantest
+pub use cleantest::Awaited
+pub use cleantest::Blocking
+pub use cleantest::Bytes
+pub use cleantest::Capability
+pub use cleantest::Child
+pub use cleantest::ChildBuilder
+pub use cleantest::ChildOutcome
+pub use cleantest::ChildState
+pub use cleantest::ChildValue
+pub use cleantest::DeclinedCall
+pub use cleantest::Detail
+pub use cleantest::DirSync
+pub use cleantest::Emission
+pub use cleantest::Emit
+pub use cleantest::Event
+pub use cleantest::IntoPoint
+pub use cleantest::Invariant
+pub use cleantest::Invariants
+pub use cleantest::JoinMode
+pub use cleantest::Journal
+pub use cleantest::List
+pub use cleantest::LiveMapping
+pub use cleantest::Map
+pub use cleantest::MappingBacking
+pub use cleantest::Matcher
+pub use cleantest::Mode
+pub use cleantest::PodField
+pub use cleantest::PodFields
+pub use cleantest::PodFields
+pub use cleantest::PodLayout
+pub use cleantest::RealClock
+pub use cleantest::RealClockWorld
+pub use cleantest::Report
+pub use cleantest::Report
+pub use cleantest::ReportedLeak
+pub use cleantest::Scripted
+pub use cleantest::ShmView
+pub use cleantest::SimClock
+pub use cleantest::SimMachine
+pub use cleantest::SimNetwork
+pub use cleantest::SimWorld
+pub use cleantest::SimXdpRx
+pub use cleantest::SimXdpTx
+pub use cleantest::Sink
+pub use cleantest::StepFuture
+pub use cleantest::Sut
+pub use cleantest::TestId
+pub use cleantest::Tree
+pub use cleantest::Verb
+pub use cleantest::duration
+pub use cleantest::each_file
+pub use cleantest::invariants
+pub use cleantest::isolated_test
+pub use cleantest::scheduled
+pub use cleantest::sim_test
+pub use cleantest::sut
+pub use cleantest::verb
+pub mod cleantest::m
+pub fn cleantest::m::absent(&str) -> cleantest::Expectation
+pub fn cleantest::m::all_of<const N: usize>([cleantest::Expectation; N]) -> cleantest::Expectation
+pub fn cleantest::m::all_unique() -> cleantest::Expectation
+pub fn cleantest::m::any_of<const N: usize>([cleantest::Expectation; N]) -> cleantest::Expectation
+pub fn cleantest::m::anything() -> cleantest::Expectation
+pub fn cleantest::m::char_count(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::contains(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::contains_substring(&str) -> cleantest::Expectation
+pub fn cleantest::m::each(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::ends_with(&str) -> cleantest::Expectation
+pub fn cleantest::m::eq(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::err(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::ge(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::gt(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::has_type(&str) -> cleantest::Expectation
+pub fn cleantest::m::hex(&str) -> cleantest::Expectation
+pub fn cleantest::m::is(&str) -> cleantest::Expectation
+pub fn cleantest::m::is_empty() -> cleantest::Expectation
+pub fn cleantest::m::is_err() -> cleantest::Expectation
+pub fn cleantest::m::is_finite() -> cleantest::Expectation
+pub fn cleantest::m::is_nan() -> cleantest::Expectation
+pub fn cleantest::m::is_ok() -> cleantest::Expectation
+pub fn cleantest::m::is_some() -> cleantest::Expectation
+pub fn cleantest::m::is_sorted() -> cleantest::Expectation
+pub fn cleantest::m::le(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::len(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::lt(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::matches_regex(&str) -> cleantest::Expectation
+pub fn cleantest::m::ne(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::m::near(impl cleantest::Operand, f64) -> cleantest::Expectation
+pub fn cleantest::m::none() -> cleantest::Expectation
+pub fn cleantest::m::none_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::m::not(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::ok(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::one_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::m::satisfies(impl cleantest_report::matcher::Matcher + 'static) -> cleantest::Expectation
+pub fn cleantest::m::satisfies_with(impl cleantest_report::matcher::Matcher + 'static, impl cleantest_report::report::Report) -> cleantest::Expectation
+pub fn cleantest::m::some(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::m::starts_with(&str) -> cleantest::Expectation
+pub fn cleantest::m::subset_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::m::superset_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::m::unordered_elements_are<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::m::variant(&str) -> cleantest::Expectation
+pub mod cleantest::prelude
+pub use cleantest::prelude::PodFields
+pub use cleantest::prelude::PodFields
+pub use cleantest::prelude::RealClock
+pub use cleantest::prelude::Report
+pub use cleantest::prelude::Report
+pub use cleantest::prelude::SimClock
+pub use cleantest::prelude::SimWorld
+pub use cleantest::prelude::Sut
+pub use cleantest::prelude::each_file
+pub use cleantest::prelude::isolated_test
+pub use cleantest::prelude::sut
+pub use cleantest::prelude::verb
+pub mod cleantest::prelude::m
+pub fn cleantest::prelude::m::absent(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::all_of<const N: usize>([cleantest::Expectation; N]) -> cleantest::Expectation
+pub fn cleantest::prelude::m::all_unique() -> cleantest::Expectation
+pub fn cleantest::prelude::m::any_of<const N: usize>([cleantest::Expectation; N]) -> cleantest::Expectation
+pub fn cleantest::prelude::m::anything() -> cleantest::Expectation
+pub fn cleantest::prelude::m::char_count(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::contains(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::contains_substring(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::each(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::ends_with(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::eq(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::err(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::ge(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::gt(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::has_type(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::hex(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::is(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_empty() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_err() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_finite() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_nan() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_ok() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_some() -> cleantest::Expectation
+pub fn cleantest::prelude::m::is_sorted() -> cleantest::Expectation
+pub fn cleantest::prelude::m::le(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::len(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::lt(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::matches_regex(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::ne(impl cleantest::Operand) -> cleantest::Expectation
+pub fn cleantest::prelude::m::near(impl cleantest::Operand, f64) -> cleantest::Expectation
+pub fn cleantest::prelude::m::none() -> cleantest::Expectation
+pub fn cleantest::prelude::m::none_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::prelude::m::not(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::ok(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::one_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::prelude::m::satisfies(impl cleantest_report::matcher::Matcher + 'static) -> cleantest::Expectation
+pub fn cleantest::prelude::m::satisfies_with(impl cleantest_report::matcher::Matcher + 'static, impl cleantest_report::report::Report) -> cleantest::Expectation
+pub fn cleantest::prelude::m::some(impl cleantest::IntoExpectation) -> cleantest::Expectation
+pub fn cleantest::prelude::m::starts_with(&str) -> cleantest::Expectation
+pub fn cleantest::prelude::m::subset_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::prelude::m::superset_of<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::prelude::m::unordered_elements_are<I: cleantest_report::report::Report>(impl core::iter::traits::collect::IntoIterator<Item = I>) -> cleantest::Expectation
+pub fn cleantest::prelude::m::variant(&str) -> cleantest::Expectation
+pub struct cleantest::prelude::Scenario<S>
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::attempt<A, T: cleantest_report::report::Report, E: cleantest_report::report::Report>(&self, &str, impl cleantest::StepFn<A, core::result::Result<T, E>>) -> core::option::Option<T>
+pub async fn cleantest::Scenario<cleantest::CodeSteps>::attempt_async<A, T: cleantest_report::report::Report, E: cleantest_report::report::Report>(&self, &str, impl cleantest::AsyncStepFn<A, core::result::Result<T, E>>) -> core::option::Option<T>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build<T: serde_core::de::DeserializeOwned>(&self, &str) -> T
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build_error<T: serde_core::de::DeserializeOwned>(&self, &str) -> alloc::string::String
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build_pod<T: cleantest_report::pod::PodFields + zerocopy::TryFromBytes + zerocopy::KnownLayout + zerocopy::Immutable>(&self, &str) -> T
+pub fn cleantest::Scenario<cleantest::CodeSteps>::check(&self, &str, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::checkpoint(&self, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::finish(&self, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::from_file(impl core::convert::AsRef<std::path::Path>) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::from_yaml(&str) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::matchers_of<T: cleantest_report::scripted::Scripted>(self) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::step<A, R: cleantest_report::report::Report>(&self, &str, impl cleantest::StepFn<A, R>) -> R
+pub async fn cleantest::Scenario<cleantest::CodeSteps>::step_async<A, R: cleantest_report::report::Report>(&self, &str, impl cleantest::AsyncStepFn<A, R>) -> R
+pub fn cleantest::Scenario<cleantest::CodeSteps>::sut<T: serde_core::de::DeserializeOwned>(&self) -> T
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::each_seed(self, fn(Self))
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::on_clock<C: ScenarioClock>(self) -> <C as >::On
+impl<S: cleantest_report::scripted::Scripted> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::against<M: cleantest_report::scripted::Scripted<Step = <S as cleantest_report::scripted::Scripted>::Step>>(self) -> Self
+pub fn cleantest::Scenario<S>::run(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::run_in(self, &cleantest::Sim) -> cleantest::Run<()>
+pub fn cleantest::Scenario<S>::run_into(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::try_run(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::try_run_in(self, &cleantest::Sim) -> cleantest::Run<core::result::Result<(), cleantest::Failure>>
+pub fn cleantest::Scenario<S>::with_sut(self, impl core::convert::Into<S>) -> Self
+impl<S> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::expect<'a, T: cleantest_report::report::Report + ?core::marker::Sized>(&'a self, &'a T) -> cleantest::Expect<'a, T>
+pub fn cleantest::Scenario<S>::expect_consistently<'a, K, F: cleantest::Probe<K, cleantest_sim::clock::sim::SimClock>>(&'a self, F) -> cleantest::PolledCheck<'a, F, K, cleantest_sim::clock::sim::SimClock>
+pub fn cleantest::Scenario<S>::expect_eventually<'a, K, F: cleantest::Probe<K, cleantest_sim::clock::sim::SimClock>>(&'a self, F) -> cleantest::PolledCheck<'a, F, K, cleantest_sim::clock::sim::SimClock>
+pub fn cleantest::Scenario<S>::get(&self, &str) -> cleantest::Ref
+pub fn cleantest::Scenario<S>::seed(&self) -> core::option::Option<u64>
+pub fn cleantest::Scenario<S>::set(self, &str, impl serde_core::ser::Serialize) -> Self
+impl<S> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::expect_declined(&self) -> cleantest::Expect<'_, alloc::vec::Vec<cleantest_sim::declined_call::DeclinedCall>>
+pub fn cleantest::Scenario<S>::world(&self) -> cleantest_sim::world::SimWorld
+impl<S> core::ops::drop::Drop for cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::drop(&mut self)
+pub struct cleantest::prelude::Sim
+impl cleantest::Sim
+pub fn cleantest::Sim::advance(&self, core::time::Duration) -> impl core::future::future::Future<Output = ()> + use<>
+pub fn cleantest::Sim::clock(&self) -> cleantest_sim::clock::sim::SimClock
+pub fn cleantest::Sim::run_in<F: core::future::future::Future<Output = ()> + 'static>(&cleantest_sim::world::SimWorld, impl core::ops::function::FnOnce(Self) -> F)
+pub fn cleantest::Sim::spawn<F: core::future::future::Future + 'static>(&self, F) -> cleantest::SimTask<<F as core::future::future::Future>::Output> where <F as core::future::future::Future>::Output: 'static
+pub fn cleantest::Sim::world(&self) -> cleantest_sim::world::SimWorld
+impl cleantest::Drive for cleantest::Sim
+pub fn cleantest::Sim::now(&self) -> worldports::clock::timestamp::Timestamp
+impl core::fmt::Debug for cleantest::Sim
+pub fn cleantest::Sim::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub trait cleantest::prelude::ScheduledExt: cleantest_report::scripted::Scripted<Mode = cleantest_report::mode::Blocking> + core::marker::Sized + 'static
+pub fn cleantest::prelude::ScheduledExt::scheduled(&str) -> cleantest::Scheduled<Self>
+pub fn cleantest::prelude::ScheduledExt::scheduled_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scheduled<Self>
+impl<S: cleantest_report::scripted::Scripted<Mode = cleantest_report::mode::Blocking> + 'static> cleantest::ScheduledExt for S
+pub fn S::scheduled(&str) -> cleantest::Scheduled<Self>
+pub fn S::scheduled_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scheduled<Self>
+pub trait cleantest::prelude::SutExt: cleantest_report::scripted::Scripted + core::marker::Sized
+pub fn cleantest::prelude::SutExt::scenario(&str) -> cleantest::Scenario<Self>
+pub fn cleantest::prelude::SutExt::scenario_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scenario<Self>
+impl<S: cleantest_report::scripted::Scripted> cleantest::SutExt for S
+pub fn S::scenario(&str) -> cleantest::Scenario<Self>
+pub fn S::scenario_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scenario<Self>
+pub trait cleantest::prelude::_: cleantest::alloc_count::sealed::Sealed
+pub fn cleantest::prelude::_::allocs(&self) -> cleantest::AllocCounter<'_>
+impl cleantest::SimWorldExt for cleantest_sim::world::SimWorld
+pub fn cleantest_sim::world::SimWorld::allocs(&self) -> cleantest::AllocCounter<'_>
+pub fn cleantest::prelude::expect<T: cleantest_report::report::Report + ?core::marker::Sized>(&T) -> cleantest::Expect<'_, T>
+pub fn cleantest::prelude::expect_consistently<'a, K, D: cleantest::Drive, F: cleantest::Probe<K, D>>(&'a D, F) -> cleantest::PolledCheck<'a, F, K, D>
+pub fn cleantest::prelude::expect_eventually<'a, K, D: cleantest::Drive, F: cleantest::Probe<K, D>>(&'a D, F) -> cleantest::PolledCheck<'a, F, K, D>
+pub fn cleantest::prelude::skip(impl core::fmt::Display)
+pub fn cleantest::prelude::table<G: serde_core::de::DeserializeOwned, R: cleantest_report::report::Report>(impl core::ops::function::FnMut(G) -> R, &str)
+pub mod cleantest::several
+pub use cleantest::several::ClockDecl
+pub use cleantest::several::ClusterDecl
+pub use cleantest::several::CorruptDecl
+pub use cleantest::several::DatagramDecl
+pub use cleantest::several::Drift
+pub use cleantest::several::LinkDecl
+pub use cleantest::several::Machine
+pub use cleantest::several::MachineDecl
+pub use cleantest::several::NoSuchEnd
+pub use cleantest::several::NoSuchWay
+pub use cleantest::several::PowerOff
+pub use cleantest::several::Program
+pub use cleantest::several::SimCluster
+pub use cleantest::several::SimLinks
+pub use cleantest::several::SizeDecl
+pub use cleantest::several::SpanDecl
+pub use cleantest::several::Told
+pub use cleantest::several::Traffic
+pub use cleantest::several::WallStep
+pub use cleantest::several::each_seed
+pub use cleantest::several::sweep
+pub struct cleantest::several::Cluster
+impl cleantest::several::Cluster
+pub fn cleantest::several::Cluster::each_seed(self, fn(cleantest_sim::several::cluster::SimCluster))
+pub fn cleantest::several::Cluster::from_file(impl core::convert::AsRef<std::path::Path>) -> Self
+pub fn cleantest::several::Cluster::from_yaml(&str) -> Self
+pub fn cleantest::several::Cluster::set(self, &str, impl serde_core::ser::Serialize) -> Self
+pub fn cleantest::several::world(&str) -> cleantest_sim::decl::WorldDecl
+pub mod cleantest::sweep
+#[non_exhaustive] pub enum cleantest::sweep::SweepFailureKind
+pub cleantest::sweep::SweepFailureKind::CoveredNothing
+pub cleantest::sweep::SweepFailureKind::RunFailed
+impl cleantest_report::report::Report for cleantest::sweep::SweepFailureKind
+pub fn cleantest::sweep::SweepFailureKind::report(&self, cleantest_report::report::sink::Sink<'_>)
+#[non_exhaustive] pub struct cleantest::sweep::CrashPoint
+pub cleantest::sweep::CrashPoint::call: alloc::string::String
+pub cleantest::sweep::CrashPoint::nth: u64
+pub cleantest::sweep::CrashPoint::participant: cleantest::sweep::ParticipantName
+pub cleantest::sweep::CrashPoint::point: alloc::string::String
+pub cleantest::sweep::CrashPoint::thread: cleantest::sweep::SpawnPath
+pub struct cleantest::sweep::CrashSweep<V>
+impl<V: cleantest_sim::os::children::Verb> cleantest::sweep::CrashSweep<V>
+pub fn cleantest::sweep::CrashSweep<V>::record_from<C: worldports::world::site::Call>(self, worldports::world::site::Site<C>) -> Self
+pub fn cleantest::sweep::CrashSweep<V>::run<E: cleantest_report::report::Report>(self, impl core::ops::function::FnMut(&cleantest_sim::world::SimWorld, &cleantest::sweep::CrashPoint) -> core::result::Result<(), E>) -> core::result::Result<cleantest::sweep::SweepReport, cleantest::sweep::SweepFailure>
+impl<V> core::fmt::Debug for cleantest::sweep::CrashSweep<V>
+pub fn cleantest::sweep::CrashSweep<V>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::sweep::FaultSweep
+impl cleantest::sweep::FaultSweep
+pub fn cleantest::sweep::FaultSweep::run<T, E: cleantest_report::report::Report>(self, impl core::ops::function::FnMut(&cleantest_sim::world::SimWorld) -> core::result::Result<T, E>) -> core::result::Result<cleantest::sweep::SweepReport, cleantest::sweep::SweepFailure>
+impl core::fmt::Debug for cleantest::sweep::FaultSweep
+pub fn cleantest::sweep::FaultSweep::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::sweep::ParticipantName(_)
+impl cleantest::sweep::ParticipantName
+pub fn cleantest::sweep::ParticipantName::as_str(&self) -> &str
+impl cleantest_report::report::Report for cleantest::sweep::ParticipantName
+pub fn cleantest::sweep::ParticipantName::report(&self, cleantest_report::report::sink::Sink<'_>)
+impl core::fmt::Display for cleantest::sweep::ParticipantName
+pub fn cleantest::sweep::ParticipantName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::sweep::SpawnPath(_)
+impl cleantest::sweep::SpawnPath
+pub fn cleantest::sweep::SpawnPath::main() -> Self
+impl cleantest_report::report::Report for cleantest::sweep::SpawnPath
+pub fn cleantest::sweep::SpawnPath::report(&self, cleantest_report::report::sink::Sink<'_>)
+impl core::fmt::Display for cleantest::sweep::SpawnPath
+pub fn cleantest::sweep::SpawnPath::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+#[non_exhaustive] pub struct cleantest::sweep::SweepFailure
+pub cleantest::sweep::SweepFailure::kind: cleantest::sweep::SweepFailureKind
+pub cleantest::sweep::SweepFailure::run: alloc::string::String
+pub cleantest::sweep::SweepFailure::what: alloc::string::String
+impl cleantest_report::report::Report for cleantest::sweep::SweepFailure
+pub fn cleantest::sweep::SweepFailure::report(&self, cleantest_report::report::sink::Sink<'_>)
+#[non_exhaustive] pub struct cleantest::sweep::SweepReport
+pub cleantest::sweep::SweepReport::covered: u64
+pub cleantest::sweep::SweepReport::not_covered: alloc::vec::Vec<alloc::string::String>
+pub cleantest::sweep::SweepReport::not_deterministic: alloc::vec::Vec<alloc::string::String>
+pub cleantest::sweep::SweepReport::runs: u64
+pub cleantest::sweep::SweepReport::unreached: alloc::vec::Vec<alloc::string::String>
+pub fn cleantest::sweep::crash_points<V: cleantest_sim::os::children::Verb>(cleantest::Scenario, V) -> cleantest::sweep::CrashSweep<V>
+pub fn cleantest::sweep::faults(cleantest::Scenario, worldports::world::tables::Sites) -> cleantest::sweep::FaultSweep
+#[non_exhaustive] pub enum cleantest::FailureKind
+pub cleantest::FailureKind::Coverage
+pub cleantest::FailureKind::Disagrees
+pub cleantest::FailureKind::Invariant
+pub cleantest::FailureKind::Load
+pub cleantest::FailureKind::Mismatch
+pub cleantest::FailureKind::NotRefused
+pub cleantest::FailureKind::Refused
+pub cleantest::FailureKind::Unchecked
+impl cleantest_report::report::Report for cleantest::FailureKind
+pub fn cleantest::FailureKind::report(&self, cleantest_report::report::sink::Sink<'_>)
+pub struct cleantest::AllocCounter<'w>
+impl cleantest::AllocCounter<'_>
+pub fn cleantest::AllocCounter<'_>::during<R>(&self, impl core::ops::function::FnOnce() -> R) -> cleantest::Allocs
+#[non_exhaustive] pub struct cleantest::Allocs
+pub cleantest::Allocs::bytes: u64
+pub cleantest::Allocs::count: u64
+pub struct cleantest::CodeSteps
+pub struct cleantest::CountingAlloc<A: core::alloc::global::GlobalAlloc>
+impl cleantest::CountingAlloc
+pub const fn cleantest::CountingAlloc::system() -> Self
+impl<A: core::alloc::global::GlobalAlloc> cleantest::CountingAlloc<A>
+pub const fn cleantest::CountingAlloc<A>::wrapping(A) -> Self
+impl<A: core::alloc::global::GlobalAlloc> core::alloc::global::GlobalAlloc for cleantest::CountingAlloc<A>
+pub unsafe fn cleantest::CountingAlloc<A>::alloc(&self, core::alloc::layout::Layout) -> *mut u8
+pub unsafe fn cleantest::CountingAlloc<A>::alloc_zeroed(&self, core::alloc::layout::Layout) -> *mut u8
+pub unsafe fn cleantest::CountingAlloc<A>::dealloc(&self, *mut u8, core::alloc::layout::Layout)
+pub unsafe fn cleantest::CountingAlloc<A>::realloc(&self, *mut u8, core::alloc::layout::Layout, usize) -> *mut u8
+pub struct cleantest::Expect<'a, T: cleantest_report::report::Report + ?core::marker::Sized>
+impl<'a, T: cleantest_report::report::Report + ?core::marker::Sized> cleantest::Expect<'a, T>
+pub fn cleantest::Expect<'a, T>::absent(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::all_of<const N: usize>(self, [cleantest::Expectation; N]) -> Self
+pub fn cleantest::Expect<'a, T>::all_unique(self) -> Self
+pub fn cleantest::Expect<'a, T>::any_of<const N: usize>(self, [cleantest::Expectation; N]) -> Self
+pub fn cleantest::Expect<'a, T>::anything(self) -> Self
+pub fn cleantest::Expect<'a, T>::at(self, &str) -> cleantest::Expect<'a, impl cleantest_report::report::Report + core::fmt::Debug + use<'a, T>>
+pub fn cleantest::Expect<'a, T>::char_count(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::contains(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::contains_substring(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::each(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::ends_with(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::eq(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::err(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::ge(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::gt(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::has_type(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::hex(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::is(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::is_empty(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_err(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_finite(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_nan(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_ok(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_some(self) -> Self
+pub fn cleantest::Expect<'a, T>::is_sorted(self) -> Self
+pub fn cleantest::Expect<'a, T>::le(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::len(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::lt(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::matches_regex(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::ne(self, impl cleantest::Operand) -> Self
+pub fn cleantest::Expect<'a, T>::near(self, impl cleantest::Operand, f64) -> Self
+pub fn cleantest::Expect<'a, T>::none(self) -> Self
+pub fn cleantest::Expect<'a, T>::none_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::Expect<'a, T>::not(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::ok(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::one_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::Expect<'a, T>::satisfies(self, impl cleantest_report::matcher::Matcher + 'static) -> Self
+pub fn cleantest::Expect<'a, T>::satisfies_with(self, impl cleantest_report::matcher::Matcher + 'static, impl cleantest_report::report::Report) -> Self
+pub fn cleantest::Expect<'a, T>::some(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::Expect<'a, T>::starts_with(self, &str) -> Self
+pub fn cleantest::Expect<'a, T>::subset_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::Expect<'a, T>::superset_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::Expect<'a, T>::unordered_elements_are<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::Expect<'a, T>::variant(self, &str) -> Self
+impl<'a, T: cleantest_report::report::Report + core::fmt::Debug + ?core::marker::Sized> cleantest::Expect<'a, T>
+pub fn cleantest::Expect<'a, T>::that<M>(self, M) -> Self where M: for<'x> googletest::matcher::Matcher<&'x T>
+impl<T: cleantest_report::report::Report + ?core::marker::Sized> core::fmt::Debug for cleantest::Expect<'_, T>
+pub fn cleantest::Expect<'_, T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T: cleantest_report::report::Report + ?core::marker::Sized> core::ops::drop::Drop for cleantest::Expect<'_, T>
+pub fn cleantest::Expect<'_, T>::drop(&mut self)
+pub struct cleantest::Expectation
+impl cleantest::IntoExpectation for cleantest::Expectation
+pub fn cleantest::Expectation::into_expectation(self) -> cleantest::Expectation
+impl core::fmt::Debug for cleantest::Expectation
+pub fn cleantest::Expectation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::Failure
+impl cleantest::Failure
+pub fn cleantest::Failure::kind(&self) -> cleantest::FailureKind
+impl cleantest_report::report::Report for cleantest::Failure
+pub fn cleantest::Failure::report(&self, cleantest_report::report::sink::Sink<'_>)
+pub struct cleantest::PolledCheck<'a, F: cleantest::Probe<K, D>, K, D: cleantest::Drive>
+impl<'a, F: cleantest::Probe<K, D>, K, D: cleantest::Drive> cleantest::PolledCheck<'a, F, K, D>
+pub fn cleantest::PolledCheck<'a, F, K, D>::absent(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::all_of<const N: usize>(self, [cleantest::Expectation; N]) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::all_unique(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::any_of<const N: usize>(self, [cleantest::Expectation; N]) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::anything(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::char_count(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::contains(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::contains_substring(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::during(self, core::time::Duration) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::each(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::ends_with(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::eq(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::err(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::every(self, core::time::Duration) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::ge(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::gt(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::has_type(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::hex(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_empty(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_err(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_finite(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_nan(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_ok(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_some(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::is_sorted(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::le(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::len(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::lt(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::matches_regex(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::ne(self, impl cleantest::Operand) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::near(self, impl cleantest::Operand, f64) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::none(self) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::none_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::not(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::ok(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::one_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::satisfies(self, impl cleantest_report::matcher::Matcher + 'static) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::satisfies_with(self, impl cleantest_report::matcher::Matcher + 'static, impl cleantest_report::report::Report) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::some(self, impl cleantest::IntoExpectation) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::starts_with(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::subset_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::superset_of<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::unordered_elements_are<I: cleantest_report::report::Report>(self, impl core::iter::traits::collect::IntoIterator<Item = I>) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::variant(self, &str) -> Self
+pub fn cleantest::PolledCheck<'a, F, K, D>::within(self, core::time::Duration) -> Self
+impl<'a, F: cleantest::Probe<K, D> + 'a, K: 'a, D: cleantest::Drive> core::future::into_future::IntoFuture for cleantest::PolledCheck<'a, F, K, D>
+pub type cleantest::PolledCheck<'a, F, K, D>::IntoFuture = core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + 'a)>>
+pub type cleantest::PolledCheck<'a, F, K, D>::Output = ()
+pub fn cleantest::PolledCheck<'a, F, K, D>::into_future(self) -> Self::IntoFuture
+impl<F: cleantest::Probe<K, D>, K, D: cleantest::Drive> core::ops::drop::Drop for cleantest::PolledCheck<'_, F, K, D>
+pub fn cleantest::PolledCheck<'_, F, K, D>::drop(&mut self)
+pub struct cleantest::RealClockScenario(_)
+impl cleantest::RealClockScenario
+pub fn cleantest::RealClockScenario::each_seed(self, fn(Self))
+pub fn cleantest::RealClockScenario::world(&self) -> cleantest_sim::world::real::RealClockWorld
+impl core::ops::deref::Deref for cleantest::RealClockScenario
+pub type cleantest::RealClockScenario::Target = cleantest::Scenario
+pub fn cleantest::RealClockScenario::deref(&self) -> &cleantest::Scenario<cleantest::CodeSteps>
+pub struct cleantest::Ref
+impl cleantest::IntoExpectation for cleantest::Ref
+pub fn cleantest::Ref::into_expectation(self) -> cleantest::Expectation
+impl cleantest::Operand for cleantest::Ref
+impl core::fmt::Display for cleantest::Ref
+pub fn cleantest::Ref::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::Run<T>(_)
+impl<T> core::fmt::Debug for cleantest::Run<T>
+pub fn cleantest::Run<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::future::future::Future for cleantest::Run<T>
+pub type cleantest::Run<T>::Output = T
+pub fn cleantest::Run<T>::poll(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<T>
+pub struct cleantest::Scenario<S>
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::attempt<A, T: cleantest_report::report::Report, E: cleantest_report::report::Report>(&self, &str, impl cleantest::StepFn<A, core::result::Result<T, E>>) -> core::option::Option<T>
+pub async fn cleantest::Scenario<cleantest::CodeSteps>::attempt_async<A, T: cleantest_report::report::Report, E: cleantest_report::report::Report>(&self, &str, impl cleantest::AsyncStepFn<A, core::result::Result<T, E>>) -> core::option::Option<T>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build<T: serde_core::de::DeserializeOwned>(&self, &str) -> T
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build_error<T: serde_core::de::DeserializeOwned>(&self, &str) -> alloc::string::String
+pub fn cleantest::Scenario<cleantest::CodeSteps>::build_pod<T: cleantest_report::pod::PodFields + zerocopy::TryFromBytes + zerocopy::KnownLayout + zerocopy::Immutable>(&self, &str) -> T
+pub fn cleantest::Scenario<cleantest::CodeSteps>::check(&self, &str, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::checkpoint(&self, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::finish(&self, &impl cleantest_report::report::Report + ?core::marker::Sized)
+pub fn cleantest::Scenario<cleantest::CodeSteps>::from_file(impl core::convert::AsRef<std::path::Path>) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::from_yaml(&str) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::matchers_of<T: cleantest_report::scripted::Scripted>(self) -> Self
+pub fn cleantest::Scenario<cleantest::CodeSteps>::step<A, R: cleantest_report::report::Report>(&self, &str, impl cleantest::StepFn<A, R>) -> R
+pub async fn cleantest::Scenario<cleantest::CodeSteps>::step_async<A, R: cleantest_report::report::Report>(&self, &str, impl cleantest::AsyncStepFn<A, R>) -> R
+pub fn cleantest::Scenario<cleantest::CodeSteps>::sut<T: serde_core::de::DeserializeOwned>(&self) -> T
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::each_seed(self, fn(Self))
+impl cleantest::Scenario<cleantest::CodeSteps>
+pub fn cleantest::Scenario<cleantest::CodeSteps>::on_clock<C: ScenarioClock>(self) -> <C as >::On
+impl<S: cleantest_report::scripted::Scripted> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::against<M: cleantest_report::scripted::Scripted<Step = <S as cleantest_report::scripted::Scripted>::Step>>(self) -> Self
+pub fn cleantest::Scenario<S>::run(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::run_in(self, &cleantest::Sim) -> cleantest::Run<()>
+pub fn cleantest::Scenario<S>::run_into(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::try_run(self) -> <<S as cleantest_report::scripted::Scripted>::Mode as cleantest::Runs>::Out where <S as cleantest_report::scripted::Scripted>::Mode: cleantest::Runs
+pub fn cleantest::Scenario<S>::try_run_in(self, &cleantest::Sim) -> cleantest::Run<core::result::Result<(), cleantest::Failure>>
+pub fn cleantest::Scenario<S>::with_sut(self, impl core::convert::Into<S>) -> Self
+impl<S> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::expect<'a, T: cleantest_report::report::Report + ?core::marker::Sized>(&'a self, &'a T) -> cleantest::Expect<'a, T>
+pub fn cleantest::Scenario<S>::expect_consistently<'a, K, F: cleantest::Probe<K, cleantest_sim::clock::sim::SimClock>>(&'a self, F) -> cleantest::PolledCheck<'a, F, K, cleantest_sim::clock::sim::SimClock>
+pub fn cleantest::Scenario<S>::expect_eventually<'a, K, F: cleantest::Probe<K, cleantest_sim::clock::sim::SimClock>>(&'a self, F) -> cleantest::PolledCheck<'a, F, K, cleantest_sim::clock::sim::SimClock>
+pub fn cleantest::Scenario<S>::get(&self, &str) -> cleantest::Ref
+pub fn cleantest::Scenario<S>::seed(&self) -> core::option::Option<u64>
+pub fn cleantest::Scenario<S>::set(self, &str, impl serde_core::ser::Serialize) -> Self
+impl<S> cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::expect_declined(&self) -> cleantest::Expect<'_, alloc::vec::Vec<cleantest_sim::declined_call::DeclinedCall>>
+pub fn cleantest::Scenario<S>::world(&self) -> cleantest_sim::world::SimWorld
+impl<S> core::ops::drop::Drop for cleantest::Scenario<S>
+pub fn cleantest::Scenario<S>::drop(&mut self)
+pub struct cleantest::Scheduled<S>
+impl<S: cleantest_report::scripted::Scripted<Mode = cleantest_report::mode::Blocking> + 'static> cleantest::Scheduled<S>
+pub fn cleantest::Scheduled<S>::each_seed(self, fn(cleantest::Scenario<S>))
+pub fn cleantest::Scheduled<S>::run(self)
+pub struct cleantest::Sim
+impl cleantest::Sim
+pub fn cleantest::Sim::advance(&self, core::time::Duration) -> impl core::future::future::Future<Output = ()> + use<>
+pub fn cleantest::Sim::clock(&self) -> cleantest_sim::clock::sim::SimClock
+pub fn cleantest::Sim::run_in<F: core::future::future::Future<Output = ()> + 'static>(&cleantest_sim::world::SimWorld, impl core::ops::function::FnOnce(Self) -> F)
+pub fn cleantest::Sim::spawn<F: core::future::future::Future + 'static>(&self, F) -> cleantest::SimTask<<F as core::future::future::Future>::Output> where <F as core::future::future::Future>::Output: 'static
+pub fn cleantest::Sim::world(&self) -> cleantest_sim::world::SimWorld
+impl cleantest::Drive for cleantest::Sim
+pub fn cleantest::Sim::now(&self) -> worldports::clock::timestamp::Timestamp
+impl core::fmt::Debug for cleantest::Sim
+pub fn cleantest::Sim::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest::SimTask<T>
+impl<T> core::fmt::Debug for cleantest::SimTask<T>
+pub fn cleantest::SimTask<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::future::future::Future for cleantest::SimTask<T>
+pub type cleantest::SimTask<T>::Output = T
+pub fn cleantest::SimTask<T>::poll(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<T>
+pub struct cleantest::Size(pub u64)
+impl cleantest_report::report::Report for cleantest::Size
+pub fn cleantest::Size::report(&self, cleantest_report::report::sink::Sink<'_>)
+impl<'de> serde_core::de::Deserialize<'de> for cleantest::Size
+pub fn cleantest::Size::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub const cleantest::DEFAULT_EVERY: core::time::Duration
+pub const cleantest::MAX_SAMPLES: u128
+pub trait cleantest::AsyncStepFn<A, R>: cleantest::scenario::in_code::call::AsyncCall<A, R>
+impl<F: core::ops::async_function::AsyncFnOnce() -> R, R> cleantest::AsyncStepFn<(), R> for F
+impl<F: core::ops::async_function::AsyncFnOnce(A) -> R, A: serde_core::de::DeserializeOwned, R> cleantest::AsyncStepFn<(A), R> for F
+pub trait cleantest::Drive: cleantest::clock::sealed::Sealed
+pub fn cleantest::Drive::now(&self) -> worldports::clock::timestamp::Timestamp
+impl cleantest::Drive for cleantest::Sim
+pub fn cleantest::Sim::now(&self) -> worldports::clock::timestamp::Timestamp
+impl cleantest::Drive for cleantest_sim::clock::sim::SimClock
+pub fn cleantest_sim::clock::sim::SimClock::now(&self) -> worldports::clock::timestamp::Timestamp
+impl cleantest::Drive for worldports_host::clock::tokio::TokioClock
+pub fn worldports_host::clock::tokio::TokioClock::now(&self) -> worldports::clock::timestamp::Timestamp
+pub trait cleantest::IntoExpectation: cleantest::fluent::expectation::sealed::Sealed
+pub fn cleantest::IntoExpectation::into_expectation(self) -> cleantest::Expectation
+impl cleantest::IntoExpectation for cleantest::Expectation
+pub fn cleantest::Expectation::into_expectation(self) -> cleantest::Expectation
+impl cleantest::IntoExpectation for cleantest::Ref
+pub fn cleantest::Ref::into_expectation(self) -> cleantest::Expectation
+impl<T: cleantest_report::report::Report> cleantest::IntoExpectation for T
+pub fn T::into_expectation(self) -> cleantest::Expectation
+pub trait cleantest::Operand: cleantest::fluent::expectation::sealed::Sealed
+impl cleantest::Operand for cleantest::Ref
+impl<T: cleantest_report::report::Report + ?core::marker::Sized> cleantest::Operand for T
+pub trait cleantest::Probe<M, D>: cleantest::poll::sealed::Sealed<M>
+impl<F: core::ops::async_function::AsyncFnMut() -> R, R: cleantest_report::report::Report, D: cleantest::Drive> cleantest::Probe<cleantest_report::mode::Awaited, D> for F
+impl<F: core::ops::function::FnMut() -> R, R: cleantest_report::report::Report, D: cleantest::SyncDrive> cleantest::Probe<cleantest_report::mode::Blocking, D> for F
+pub trait cleantest::Runs: cleantest_report::mode::Mode
+pub type cleantest::Runs::Out<T: 'static>
+impl cleantest::Runs for cleantest_report::mode::Awaited
+pub type cleantest_report::mode::Awaited::Out<T: 'static> = cleantest::Run<T>
+impl cleantest::Runs for cleantest_report::mode::Blocking
+pub type cleantest_report::mode::Blocking::Out<T: 'static> = T
+pub trait cleantest::ScheduledExt: cleantest_report::scripted::Scripted<Mode = cleantest_report::mode::Blocking> + core::marker::Sized + 'static
+pub fn cleantest::ScheduledExt::scheduled(&str) -> cleantest::Scheduled<Self>
+pub fn cleantest::ScheduledExt::scheduled_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scheduled<Self>
+impl<S: cleantest_report::scripted::Scripted<Mode = cleantest_report::mode::Blocking> + 'static> cleantest::ScheduledExt for S
+pub fn S::scheduled(&str) -> cleantest::Scheduled<Self>
+pub fn S::scheduled_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scheduled<Self>
+pub trait cleantest::SimWorldExt: cleantest::alloc_count::sealed::Sealed
+pub fn cleantest::SimWorldExt::allocs(&self) -> cleantest::AllocCounter<'_>
+impl cleantest::SimWorldExt for cleantest_sim::world::SimWorld
+pub fn cleantest_sim::world::SimWorld::allocs(&self) -> cleantest::AllocCounter<'_>
+pub trait cleantest::StepFn<A, R>: cleantest::scenario::in_code::call::Call<A, R>
+impl<F: core::ops::function::FnOnce() -> R, R> cleantest::StepFn<(), R> for F
+impl<F: core::ops::function::FnOnce(A) -> R, A: serde_core::de::DeserializeOwned, R> cleantest::StepFn<(A), R> for F
+pub trait cleantest::SutExt: cleantest_report::scripted::Scripted + core::marker::Sized
+pub fn cleantest::SutExt::scenario(&str) -> cleantest::Scenario<Self>
+pub fn cleantest::SutExt::scenario_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scenario<Self>
+impl<S: cleantest_report::scripted::Scripted> cleantest::SutExt for S
+pub fn S::scenario(&str) -> cleantest::Scenario<Self>
+pub fn S::scenario_file(impl core::convert::AsRef<std::path::Path>) -> cleantest::Scenario<Self>
+pub trait cleantest::SyncDrive: cleantest::Drive
+impl cleantest::SyncDrive for cleantest_sim::clock::sim::SimClock
+pub fn cleantest::expect<T: cleantest_report::report::Report + ?core::marker::Sized>(&T) -> cleantest::Expect<'_, T>
+pub fn cleantest::expect_consistently<'a, K, D: cleantest::Drive, F: cleantest::Probe<K, D>>(&'a D, F) -> cleantest::PolledCheck<'a, F, K, D>
+pub fn cleantest::expect_eventually<'a, K, D: cleantest::Drive, F: cleantest::Probe<K, D>>(&'a D, F) -> cleantest::PolledCheck<'a, F, K, D>
+pub fn cleantest::skip(impl core::fmt::Display)
+pub fn cleantest::table<G: serde_core::de::DeserializeOwned, R: cleantest_report::report::Report>(impl core::ops::function::FnMut(G) -> R, &str)

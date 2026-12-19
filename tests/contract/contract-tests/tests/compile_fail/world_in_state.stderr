@@ -1,0 +1,13 @@
+error: the world parameter is never part of the state: it is the same in every state
+ --> tests/compile_fail/world_in_state.rs:8:25
+  |
+8 | #[sut(states(S = [Raw], W = [Host]))]
+  |                         ^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/world_in_state.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

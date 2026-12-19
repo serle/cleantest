@@ -1,0 +1,7 @@
+steps:
+  - place_sell: { price: 12.25, qty: 3 }
+    as: first
+  - place_sell: { price: 12.50, qty: 2 }
+    out: { id: 2, .. }
+  - cancel: { $ref: first.id }
+expect: { asks: [{ price: 12.50, qty: 2, .. }], .. }

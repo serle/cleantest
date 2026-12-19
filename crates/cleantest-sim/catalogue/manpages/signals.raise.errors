@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: tgkill.2
+# calls: tgkill.2: tkill tgkill
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	tgkill.2	The RLIMIT_SIGPENDING resource limit was reached and sig is a real-time signal.
+EAGAIN/2	tgkill.2	Insufficient kernel memory was available and sig is a real-time signal.
+EINVAL/1	tgkill.2	An invalid thread ID, thread group ID, or signal was specified.
+EPERM/1	tgkill.2	Permission denied. For the required permissions, see kill (2).
+ESRCH/1	tgkill.2	No process with the specified thread ID (and thread group ID) exists.

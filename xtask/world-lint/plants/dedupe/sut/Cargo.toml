@@ -1,0 +1,10 @@
+# The planted SUT: it depends on the world end and, directly, on the crate under it.
+[package]
+name = "world-lint-plant-dedupe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+world-lint-plant-aworld = { path = "../world" }
+world-lint-plant-shared = { path = "../shared" }

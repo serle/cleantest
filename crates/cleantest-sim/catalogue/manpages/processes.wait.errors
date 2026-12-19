@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: wait.2
+# calls: wait.2: wait waitpid waitid
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	wait.2	The PID file descriptor specified in id is nonblocking and the process that it refers to has not terminated.
+ECHILD/1	wait.2	(for wait ()) The calling process does not have any unwaited-for children.
+ECHILD/2	wait.2	(for waitpid () or waitid ()) The process specified by pid ( waitpid ()) or idtype and id ( waitid ()) does not exist or is not a child of the calling process. (This can happen for one's own child if the action for SIGCHLD is set to SIG_IGN . See also the Linux~Notes section about threads.)
+EINTR/1	wait.2	WNOHANG was not set and an unblocked signal or a SIGCHLD was caught; see signal (7).
+EINVAL/1	wait.2	The options argument was invalid.
+ESRCH/1	wait.2	(for wait () or waitpid ()) pid is equal to INT_MIN .

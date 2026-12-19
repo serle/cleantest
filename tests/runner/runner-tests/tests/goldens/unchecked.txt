@@ -1,0 +1,6 @@
+thread 'goldens::unchecked' failed at tests/runner/runner-tests/tests/goldens.rs:70:13:
+---- goldens::unchecked (tests/runner/runner-tests/tests/goldens.rs:70 (inline)) ----
+failed: the test never checked part of its scenario (and 1 more)
+  1 of 2 steps were never performed (the next is steps[1])
+  `expect:` was never compared: call `s.finish(&value)`
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::unchecked)'

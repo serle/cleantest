@@ -1,0 +1,13 @@
+error: `T` is not a type parameter of `Probe`
+ --> tests/compile_fail/not_a_param.rs:6:25
+  |
+6 | #[sut(states(S = [Raw], T = [Calibrated]))]
+  |                         ^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/not_a_param.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

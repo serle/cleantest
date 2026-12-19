@@ -1,0 +1,25 @@
+[package]
+name = "cleantest-conformance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "What every device family's conformance suite shares: a world that can refuse a call and say what it was told, how a case ended, and the report"
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "surface"
+
+[features]
+# `Simulated`: a test world as the world a suite runs in.
+sim = ["dep:cleantest-sim"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0", optional = true }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_yaml_ng = { workspace = true }
+thiserror = { workspace = true }
+worldports = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true

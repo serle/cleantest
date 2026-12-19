@@ -1,0 +1,5 @@
+# manpages-dev 6.17-1; sources: pthread_sigmask.3 sigprocmask.2
+# calls: pthread_sigmask.3: pthread_sigmask; sigprocmask.2: sigprocmask rt_sigprocmask
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	sigprocmask.2	The set or oldset argument points outside the process's allocated address space.
+EINVAL/1	sigprocmask.2	Either the value specified in how was invalid or the kernel does not support the size passed in sigsetsize.

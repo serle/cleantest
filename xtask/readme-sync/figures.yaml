@@ -1,0 +1,15 @@
+# Figures the README and the guide quote from a file of this repository, each re-derived. `quote` is a pattern
+# over a paragraph with its line breaks joined, whose groups are the figures (digits, or a
+# number word up to ten). `from` gives them: `lines:` counts the lines of `file` that `pattern`
+# matches; otherwise the groups of its first match in `file` are the figures.
+- quote: '`tests/runner/fixtures/programs/clippy.toml`, has (\d+)\b'
+  from: { lines: true, file: tests/runner/fixtures/programs/clippy.toml, pattern: '^\s*\{ path\s*=' }
+
+- quote: 'still running after (?:\w+) (\d+) s periods'
+  from: { file: .config/nextest.toml, pattern: '\[profile\.default\]\nslow-timeout = \{ period = "(\d+)s"' }
+
+- quote: 'still running after (\w+) \d+ s periods'
+  from: { file: .config/nextest.toml, pattern: '\[profile\.default\]\nslow-timeout = \{ period = "\d+s", terminate-after = (\d+)' }
+
+- quote: 'which gets (?:\w+) (\d+) s periods'
+  from: { file: .config/nextest.toml, pattern: "slow::/\\)'\\nslow-timeout = \\{ period = \"(\\d+)s\"" }

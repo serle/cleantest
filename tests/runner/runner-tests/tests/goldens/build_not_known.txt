@@ -1,0 +1,5 @@
+thread 'goldens::build_not_known' failed at tests/runner/runner-tests/tests/goldens.rs:425:5:
+---- goldens::build_not_known (tests/runner/runner-tests/tests/goldens.rs:425 (inline)) ----
+failed: a value differs from its expectation
+  strikes[1]: expected 5100, got 5050
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::build_not_known)' (with this run's --features, RUSTFLAGS, profile and target, which are not known here: cargo's record of the build is not beside the test binary)

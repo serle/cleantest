@@ -1,0 +1,33 @@
+[package]
+name = "ctquote"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "A third-party C library (libctquote, a quote book for equity index options) with its own catalogue of calls and its own simulated library in cleantest's format: the fixture that shows any crate can simulate a library."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# Its simulated driver: the catalogue's test half, the fakes and the provider record. A
+# consumer's tests turn it on; a production build never does, so it links no fake.
+[features]
+# The simulated library: its fakes and its block, which name `cleantest-sim` themselves.
+sim = ["dep:cleantest-sim", "dep:serde"]
+
+[dependencies]
+# The world it loads its library through, and the production world.
+cleantest-sim = { path = "../../../../crates/cleantest-sim", optional = true }
+serde = { workspace = true, features = ["derive"], optional = true }
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host = { workspace = true }
+libc.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

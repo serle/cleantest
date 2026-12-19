@@ -1,0 +1,17 @@
+$ CLEANTEST_SKIPS=fail CLEANTEST_SEEDS=50 cargo nextest run --profile ci
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+────────────
+ Nextest run ID 194055be-3583-4ada-a776-6915b41a3477 with nextest profile: ci
+    Starting 10 tests across 7 binaries (6 tests skipped)
+        PASS [   0.006s] ( 1/10) desk::machine a_machine_short_of_memory_gives_fewer_huge_pages_and_no_error
+        PASS [   0.006s] ( 2/10) desk::machine a_user_with_no_right_to_them_is_refused
+        PASS [   0.007s] ( 3/10) desk::processes a_feed_killed_half_way_leaves_no_wrong_quote
+        PASS [   0.014s] ( 4/10) desk::sweeps a_crash_at_any_step_leaves_a_whole_quote
+        PASS [   0.016s] ( 5/10) desk::processes a_reader_is_told_of_a_quote_half_written
+        PASS [   0.027s] ( 6/10) desk::sweeps a_step_that_fails_leaves_a_whole_quote
+        PASS [   0.043s] ( 7/10) desk::race every_contract_is_counted_when_the_add_is_one_step
+        PASS [   0.063s] ( 8/10) desk::processes whatever_the_order_and_wherever_the_feed_dies_a_quote_is_whole_or_none
+        PASS [   0.080s] ( 9/10) desk::links quotes_sent_while_the_cable_is_cut_are_missed_and_counted
+        PASS [   0.099s] (10/10) desk::links a_lossy_cable_never_makes_the_counts_disagree
+────────────
+     Summary [   0.100s] 10 tests run: 10 passed, 6 skipped

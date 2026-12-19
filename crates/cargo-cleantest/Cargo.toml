@@ -1,0 +1,30 @@
+[package]
+name = "cargo-cleantest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "cargo cleantest: cleantest's cargo subcommand: capture-host (this machine as a world: host: block) and coverage (a library's site coverage over a test run)."
+
+[package.metadata.cleantest]
+tier = "bins"
+role = "bin"
+
+[features]
+default = ["capture_host"]
+# `cargo cleantest capture-host`: reads this machine's `/proc` and `/sys`; nothing heavy.
+capture_host = []
+
+[dependencies]
+thiserror.workspace = true
+# `coverage` reads `cargo metadata`'s JSON for the target directory and the package.
+serde_json.workspace = true
+
+[dev-dependencies]
+# The tests build test worlds (whose coverage records `coverage` reads) and load a capture
+# as `world.host`.
+cleantest = { path = "../cleantest" }
+worldports = { workspace = true, features = ["std", "macros"] }
+
+[lints]
+workspace = true

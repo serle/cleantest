@@ -1,0 +1,22 @@
+[package]
+name = "hostprobes"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Probes of the host's devices for cleantest's own tests: what a crate that simulates a device's library declares, here with no library simulated."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "fixture"
+
+[lib]
+doctest = false
+
+[dependencies]
+# `library_fakes!` names this crate in what it writes.
+cleantest-sim = { path = "../../../../crates/cleantest-sim" }
+
+[lints]
+workspace = true

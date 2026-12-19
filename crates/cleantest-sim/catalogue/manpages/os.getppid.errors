@@ -1,0 +1,3 @@
+# manpages-dev 6.17-1; sources: getppid.2
+# calls: getppid.2: getpid getppid
+# errno/condition<TAB>page<TAB>the page's text for that condition

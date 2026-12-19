@@ -1,0 +1,24 @@
+[package]
+name = "cleantest-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The proc macros of cleantest: #[derive(Report)], #[derive(PodFields)], #[sut], #[verb] and invariants!."
+
+[package.metadata.cleantest]
+tier = "macros"
+role = "macros"
+
+[lib]
+proc-macro = true
+doctest = false
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

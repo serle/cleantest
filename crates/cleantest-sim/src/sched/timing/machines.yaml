@@ -1,0 +1,245 @@
+# A machine rests as a whole: each scenario is the calls a scheduler makes on the rule, who is at rest
+# and what the rule decides. `on` names each thread's machine (0: the run's own thread, on none); the
+# counts are those of `scenarios.yaml` (idle_after 2, force_after 6, first_step 1 us).
+
+- name: an event on one machine leaves the other at rest
+  threads: 3
+  on: [1, 1, 2]
+  steps:
+    - next: 5000
+    - spin: [0, 4]
+    - resting: []                  # thread 1 has not looked, so neither rests
+    - spin: [1, 4]
+    - spin: [2, 4]
+    - resting: [0, 1, 2]
+    - event: 2
+    - resting: [0, 1]
+    - expect: stay
+    - spin: [2, 4]
+    - expect: { quiet: 5000 }      # a count for every machine would make 0 and 1 look again
+
+- name: what reaches any machine reaches the run's own thread, and what that does reaches all
+  threads: 3
+  on: [0, 1, 2]
+  steps:
+    - spin: [0, 4]
+    - spin: [1, 4]
+    - spin: [2, 4]
+    - event: 1
+    - resting: [2]
+    - spin: [0, 4]
+    - spin: [1, 4]
+    - resting: [0, 1, 2]
+    - change: 0
+    - resting: []
+
+- name: after a move of time each thread that polls has one glance, also on a machine at rest
+  threads: 2
+  on: [1, 2]
+  steps:
+    - spin: [0, 4]
+    - spin: [1, 4]
+    - next: 1000
+    - expect: { quiet: 1000 }
+    - event: 2
+    - next: 2000
+    - resting: []
+    - spin: [1, 4]
+    - expect: stay                 # thread 0 has not had its glance
+    - spin: [0, 1]
+    - resting: [0, 1]
+    - expect: { quiet: 2000 }
+
+- name: a look that finds nothing is nothing, and time waits for one that is due
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 7000
+    - spin: [0, 4]
+    - due: 1
+    - expect: stay
+    - looked: 1
+    - expect: { quiet: 7000 }      # counted as a wake and a block, it would start the count again
+
+- name: nor does a forced move, or one past blocked threads, go over a look that is due
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 7000
+    - work: [0, 6]
+    - due: 1
+    - expect: stay
+    - looked: 1
+    - expect: { forced: [7000, 993000] }
+    - next: 9000
+    - block: [0, unnamed]
+    - due: 1
+    - expect: stay
+    - looked: 1
+    - expect: { quiet: 9000 }
+
+- name: a call of a new kind by a thread whose first count is full wakes its machine
+  threads: 2
+  steps:
+    - next: 7000
+    - call: [0, 1, 0]
+    - spin: [1, 4]
+    - spin: [0, 2]                 # its first count is full, its second empty
+    - call: [0, 2, 0]              # it has left its loop
+    - spin: [0, 4]
+    - expect: stay                 # a rule that waited for its second count would let time go here
+    - spin: [1, 2]
+    - expect: { quiet: 7000 }
+
+- name: a call the thread made before its machine woke is not new
+  threads: 2
+  steps:
+    - next: 7000
+    - call: [0, 1, 0]
+    - spin: [0, 4]
+    - block: [1, unnamed]          # wakes the machine
+    - call: [0, 1, 0]
+    - spin: [0, 2]
+    - expect: { quiet: 7000 }      # new, it would start the first count again as well
+
+- name: each machine steps its own clock, through the events of the others
+  rule: { step_growth: half }
+  threads: 2
+  on: [1, 2]
+  steps:
+    - block: [1, unnamed]
+    - next: 3200
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 2000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 3000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 3199 }      # its next step is due at 4500
+    - read: 0
+    - spin: [0, 1]                 # a glance: no step of its own has come
+    - expect: { quiet: 3200 }
+    - event: 2
+    - wake: [1, event]
+    - block: [1, unnamed]
+    - next: 9000
+    - read: 0
+    - spin: [0, 1]
+    - expect: { quiet: 4500 }      # half of the 3000 waited; one start for the whole run would give 4200
+
+- name: a machine at rest does not hold up a forced move
+  threads: 2
+  on: [1, 2]
+  steps:
+    - next: 9000000
+    - spin: [0, 4]
+    - work: [1, 6]
+    - resting: [0]
+    - expect: { forced: [1000000, 0] }
+
+- name: nor what is left of one
+  rule: { idle_after: 2, force_after: 6, forced: 3, first_step: 1 }
+  threads: 3
+  on: [1, 2, 1]
+  steps:
+    - block: [2, unnamed]
+    - next: 1
+    - work: [0, 6]
+    - work: [1, 6]
+    - expect: { forced: [1, 2] }
+    - wake: [2, event]             # waited for, until it has passed six spin points
+    - next: ~
+    - block: [0, unnamed]
+    - spin: [2, 2]
+    - work: [1, 3]
+    - expect: stay
+    - spin: [2, 2]                 # or its machine rests
+    - expect: { forced: [3, 0] }
+
+- name: a spin that reaches its deadline wakes its machine
+  threads: 2
+  on: [1, 2]
+  steps:
+    - block: [1, unnamed]
+    - next: 1000
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - spin_over: 0
+    - next: 2000
+    - spin: [0, 1]                 # the glance goes to the first of the loop's two points
+    - resting: []
+    - expect: stay
+
+- name: time waits for no thread of a machine that stands still, not for its look that is due either
+  threads: 3
+  on: [1, 2, 2]
+  steps:
+    - next: 5000
+    - block: [2, unnamed]
+    - due: 2
+    - spin: [0, 4]
+    - expect: stay
+    - still: 2
+    - expect: { quiet: 5000 }
+    - block: [0, unnamed]
+    - next: 9000
+    - expect: { quiet: 9000 }      # nobody can run: from event to event
+    - next: ~
+    - expect: dead
+    - goes_on: 2
+    - expect: stay                 # the look is still due
+    - looked: 2
+    - expect: stay                 # and thread 1 has not looked
+    - next: 9500
+    - spin: [1, 4]
+    - expect: { quiet: 9500 }
+
+- name: a clock reader that stands still holds time to no steps, and its steps start again when it goes on
+  threads: 2
+  on: [1, 2]
+  steps:
+    - read: 1
+    - spin: [1, 4]
+    - block: [0, unnamed]
+    - next: 800000
+    - expect: { quiet: 1000 }
+    - still: 2
+    - expect: { quiet: 800000 }
+    - goes_on: 2
+    - next: ~
+    - read: 1
+    - spin: [1, 4]
+    - expect: { quiet: 801000 }    # an eighth of all the time since would be 900000
+
+- name: a thread that stands still owes a forced move nothing, nor what is left of one
+  threads: 2
+  on: [1, 2]
+  rule: { idle_after: 2, force_after: 6, forced: 3000, first_step: 1 }
+  steps:
+    - next: 1000
+    - still: 2
+    - work: [0, 6]
+    - expect: { forced: [1000, 2000] }
+    - block: [1, unnamed]
+    - wake: [1, event]
+    - block: [1, named]
+    - goes_on: 2
+    - next: ~
+    - expect: stay                 # a wait of its had ended, so what is left waits for its polls
+    - still: 2
+    - expect: { forced: [3000, 0] }
+
+- name: a thread that starts on a still machine stands still
+  threads: 1
+  on: [1]
+  steps:
+    - still: 0
+    - start
+    - next: 1000
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }

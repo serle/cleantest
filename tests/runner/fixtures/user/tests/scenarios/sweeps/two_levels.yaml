@@ -1,0 +1,5 @@
+sut: { asks: [[12.20, 3], [12.30, 5]] }
+steps:
+  - buy: { qty: 4, limit: 12.30 }
+    out: { $satisfies: price_time_ordered, $len: 2 }
+expect: { asks: [[12.30, 4]], .. }

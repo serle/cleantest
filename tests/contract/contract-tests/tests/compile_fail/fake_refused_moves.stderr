@@ -1,0 +1,29 @@
+error[E0382]: borrow of moved value: `v`
+  --> tests/compile_fail/fake_refused_moves.rs:51:1
+   |
+51 | #[fake(entry = t::open, refused = leaves)]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
+52 | extern "C" fn moved(e: &Provider<'_>, v: ByValue, out: *mut c_int) -> c_int {
+   |                                       -
+   |                                       |
+   |                                       variable moved due to use in closure
+   |                                       move occurs because `v` has type `ByValue`, which does not implement the `Copy` trait
+53 |     let _ = &v;
+   |              - borrow occurs due to use in closure
+   |
+note: consider changing this parameter type in function `leaves` to borrow instead if owning the value isn't necessary
+  --> tests/compile_fail/fake_refused_moves.rs:50:14
+   |
+50 | fn leaves(_: ByValue, out: *mut c_int) {}
+   |    ------    ^^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+note: if `ByValue` implemented `Clone`, you could clone the value
+  --> tests/compile_fail/fake_refused_moves.rs:47:1
+   |
+47 | pub struct ByValue {
+   | ^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+52 | extern "C" fn moved(e: &Provider<'_>, v: ByValue, out: *mut c_int) -> c_int {
+   |                                       - you could clone this value
+   = note: this error originates in the attribute macro `fake` (in Nightly builds, run with -Z macro-backtrace for more info)

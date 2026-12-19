@@ -1,0 +1,15 @@
+# manpages-dev 6.17-1; sources: readlink.2
+# calls: readlink.2: readlink readlinkat
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	readlink.2	Search permission is denied for a component of the path prefix. (See also path_resolution (7).)
+EBADF/1	readlink.2	( readlinkat ()) path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EFAULT/1	readlink.2	buf extends outside the process's allocated address space.
+EINVAL/1	readlink.2	bufsiz is not positive.
+EINVAL/2	readlink.2	The named file (i.e., the final filename component of path ) is not a symbolic link.
+EIO/1	readlink.2	An I/O error occurred while reading from the filesystem.
+ELOOP/1	readlink.2	Too many symbolic links were encountered in translating the pathname.
+ENAMETOOLONG/1	readlink.2	A pathname, or a component of a pathname, was too long.
+ENOENT/1	readlink.2	The named file does not exist.
+ENOMEM/1	readlink.2	Insufficient kernel memory was available.
+ENOTDIR/1	readlink.2	A component of the path prefix is not a directory.
+ENOTDIR/2	readlink.2	( readlinkat ()) path is relative and dirfd is a file descriptor referring to a file other than a directory.

@@ -1,0 +1,13 @@
+error: an async #[each_file] function needs its executor's test attribute under #[each_file]: `#[tokio::test]` or `#[cleantest::sim_test]`; a stamped test would otherwise never be awaited
+ --> tests/compile_fail/each_file_async_no_executor.rs:7:1
+  |
+7 | async fn each_book_scenario(_s: Scenario) {} //~ needs its executor's test attribute under #[each_file]
+  | ^^^^^
+
+warning: unused import: `Scenario`
+ --> tests/compile_fail/each_file_async_no_executor.rs:4:17
+  |
+4 | use cleantest::{Scenario, each_file};
+  |                 ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

@@ -1,0 +1,5 @@
+# manpages-dev 6.17-1; sources: prctl.2
+# calls: prctl.2: prctl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	prctl.2	The value of op is not recognized, or not supported on this system.
+EINVAL/2	prctl.2	An unused argument is nonzero.

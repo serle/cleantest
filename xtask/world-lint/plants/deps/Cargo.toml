@@ -1,0 +1,19 @@
+# A planted SUT whose production graph reaches the kernel outside the world: the dependency
+# check must refuse `socket2` (wrapped), `tempfile` (unlisted) and tokio's `net` feature, and pass
+# `libc` (`cargo xtask world-lint --plants`). Read from a copy under the target directory.
+[package]
+name = "world-lint-plant-deps"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+libc = "0.2"
+socket2 = "0.6"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "net"] }
+
+[dev-dependencies]
+memmap2 = "0.9"

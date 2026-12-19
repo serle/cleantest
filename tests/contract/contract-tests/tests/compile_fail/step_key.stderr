@@ -1,0 +1,13 @@
+error: a typestate's steps are its states' verbs, read by the machine (`AnyProbe`): it has no step enum to rename
+ --> tests/compile_fail/step_key.rs:6:7
+  |
+6 | #[sut(step = Verb, states = [Raw])]
+  |       ^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/step_key.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

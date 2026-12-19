@@ -1,0 +1,37 @@
+$ CLEANTEST_REPLAY=/work/desk/target/cleantest/schedules/every_contract_is_counted/9-1376693-0.sched cargo nextest run -E 'test(=every_contract_is_counted)'
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+────────────
+ Nextest run ID c44a0ff1-28dc-4ec4-a587-93a72f6a58a4 with nextest profile: default
+    Starting 1 test across 7 binaries (15 tests skipped)
+        FAIL [   0.004s] (1/1) desk::race every_contract_is_counted
+  stdout ───
+
+    running 1 test
+    test every_contract_is_counted ... FAILED
+
+    failures:
+
+    failures:
+        every_contract_is_counted
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'every_contract_is_counted' (1376859) panicked at tests/race.rs:11:5:
+    cleantest: every_contract_is_counted failed (seed 0x9, strategy random, point 13)
+      the steps failed at tests/race.rs:20:9:
+      ---- every_contract_is_counted (tests/race.rs:20 (inline)) ----
+      failed: a value differs from its expectation
+        fills.total(): expected == 20, got 10
+      
+      schedule: /work/desk/target/cleantest/schedules/every_contract_is_counted/9-1376856-0.sched
+      replay:   CLEANTEST_REPLAY=/work/desk/target/cleantest/schedules/every_contract_is_counted/9-1376856-0.sched cargo nextest run -p desk -E 'binary_id(desk::race) & test(=every_contract_is_counted)'
+      (recorded end: Panicked at point 13)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.005s] 1 test run: 0 passed, 1 failed, 15 skipped
+        FAIL [   0.004s] (1/1) desk::race every_contract_is_counted
+error: test run failed

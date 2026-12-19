@@ -1,0 +1,13 @@
+error: a typestate names its state parameters in `states(S = [..], A = [..])`, one array of values each
+ --> tests/compile_fail/state_key.rs:6:7
+  |
+6 | #[sut(state(S), states = [Raw])]
+  |       ^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/state_key.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: F_GETFL.2const fcntl.2
+# calls: F_GETFL.2const: F_GETFL F_SETFL; fcntl.2: fcntl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EPERM/1	F_GETFL.2const	Attempted to clear the O_APPEND flag on a file that has the append-only attribute set.
+EACCES/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/2	fcntl.2	The operation is prohibited because the file has been memory-mapped by another process.
+EBADF/1	fcntl.2	fd is not an open file descriptor
+EINVAL/1	fcntl.2	The value specified in op is not recognized by this kernel.

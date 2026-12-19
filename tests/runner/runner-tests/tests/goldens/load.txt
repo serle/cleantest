@@ -1,0 +1,5 @@
+thread 'goldens::load' failed at tests/runner/runner-tests/tests/goldens.rs:64:81:
+---- goldens::load (tests/runner/runner-tests/tests/goldens.rs:64 (inline)) ----
+failed: the scenario did not load
+  at steps[1] `ad`: unknown step `ad`; Watchlist's steps: add, remove, take_lowest, roll, note, len, is_empty
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::load)'

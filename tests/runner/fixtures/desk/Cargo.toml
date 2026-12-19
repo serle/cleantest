@@ -1,0 +1,26 @@
+[package]
+name = "desk"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# The project the README and the guide build their world examples on, as a user writes one: the
+# library takes its world from worldports, and cleantest is a dev-dependency only.
+[dependencies]
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host.workspace = true
+
+[dev-dependencies]
+cleantest = { path = "../../../../crates/cleantest" }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+error: two states are named `ScaledRaw`: `Probe<Scaled<Raw>>` and `Probe<ScaledRaw>` (a state is named after its values, concatenated): name a value with `rename(Value = Name)`
+ --> tests/compile_fail/duplicate_name.rs:8:35
+  |
+8 | #[sut(states = [Raw, Scaled<Raw>, ScaledRaw])]
+  |                                   ^^^^^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/duplicate_name.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

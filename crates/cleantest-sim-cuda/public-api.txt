@@ -1,0 +1,72 @@
+pub mod cleantest_sim_cuda
+pub mod cleantest_sim_cuda::conformance
+pub struct cleantest_sim_cuda::conformance::Rig
+pub cleantest_sim_cuda::conformance::Rig::device: i32
+pub cleantest_sim_cuda::conformance::Rig::driver: i32
+pub cleantest_sim_cuda::conformance::Rig::name: alloc::string::String
+impl cleantest_sim_cuda::conformance::Rig
+pub fn cleantest_sim_cuda::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_cuda::conformance::Suite
+impl cleantest_sim_cuda::conformance::Suite
+pub fn cleantest_sim_cuda::conformance::Suite::borrow_memory<A: cleantest_conformance::armed::Armed>(&self, &A, &std::path::Path) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_cuda::conformance::Suite::lend_memory<A: cleantest_conformance::armed::Armed>(&self, &A, &std::path::Path) -> cleantest_conformance::report::SuiteReport
+pub const fn cleantest_sim_cuda::conformance::Suite::new(cleantest_sim_cuda::conformance::Rig) -> Self
+pub fn cleantest_sim_cuda::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_cuda::conformance::Suite::run_to_the_crash<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_cuda::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub enum cleantest_sim_cuda::Callback
+pub cleantest_sim_cuda::Callback::Late(core::time::Duration)
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_cuda::Callback
+pub const cleantest_sim_cuda::Callback::NAME: &'static str
+pub const cleantest_sim_cuda::Callback::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_cuda::Callback::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_cuda::Launch
+pub cleantest_sim_cuda::Launch::Crash
+pub cleantest_sim_cuda::Launch::Slow(core::time::Duration)
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_cuda::Launch
+pub const cleantest_sim_cuda::Launch::NAME: &'static str
+pub const cleantest_sim_cuda::Launch::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_cuda::Launch::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+#[non_exhaustive] pub enum cleantest_sim_cuda::Step
+pub cleantest_sim_cuda::Step::Again
+pub cleantest_sim_cuda::Step::Done
+pub cleantest_sim_cuda::Step::Until(devlib_cuda::abi::handles::CUdeviceptr, cleantest_sim::device::watch::Want)
+pub struct cleantest_sim_cuda::Gpu
+impl cleantest_sim::device::engine::Engine for cleantest_sim_cuda::Gpu
+pub type cleantest_sim_cuda::Gpu::Keys = cleantest_sim_cuda::Keys
+pub type cleantest_sim_cuda::Gpu::Work = cleantest_sim_cuda::Work
+pub const cleantest_sim_cuda::Gpu::DRIVERS: &'static [&'static str]
+pub const cleantest_sim_cuda::Gpu::EACH_PROCESS: bool
+pub const cleantest_sim_cuda::Gpu::KIND: &'static str
+pub const cleantest_sim_cuda::Gpu::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub fn cleantest_sim_cuda::Gpu::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_cuda::Gpu::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_cuda::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_cuda::Gpu::run(&mut self, cleantest_sim_cuda::Work, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl core::fmt::Debug for cleantest_sim_cuda::Gpu
+pub fn cleantest_sim_cuda::Gpu::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_cuda::Kernel<'a>
+impl cleantest_sim_cuda::Kernel<'_>
+pub fn cleantest_sim_cuda::Kernel<'_>::argument(&self, usize) -> &[u8]
+pub const fn cleantest_sim_cuda::Kernel<'_>::block(&self) -> [u32; 3]
+pub fn cleantest_sim_cuda::Kernel<'_>::crash(&mut self, devlib_cuda::abi::result::CUresult)
+pub fn cleantest_sim_cuda::Kernel<'_>::fence(&mut self)
+pub const fn cleantest_sim_cuda::Kernel<'_>::grid(&self) -> [u32; 3]
+pub fn cleantest_sim_cuda::Kernel<'_>::load(&mut self, devlib_cuda::abi::handles::CUdeviceptr) -> u64
+pub fn cleantest_sim_cuda::Kernel<'_>::read(&mut self, devlib_cuda::abi::handles::CUdeviceptr, &mut [u8])
+pub const fn cleantest_sim_cuda::Kernel<'_>::step(&self) -> u32
+pub fn cleantest_sim_cuda::Kernel<'_>::store(&mut self, devlib_cuda::abi::handles::CUdeviceptr, u64)
+pub fn cleantest_sim_cuda::Kernel<'_>::u32(&self, usize) -> u32
+pub fn cleantest_sim_cuda::Kernel<'_>::u64(&self, usize) -> u64
+pub fn cleantest_sim_cuda::Kernel<'_>::write(&mut self, devlib_cuda::abi::handles::CUdeviceptr, &[u8])
+impl core::fmt::Debug for cleantest_sim_cuda::Kernel<'_>
+pub fn cleantest_sim_cuda::Kernel<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_cuda::Keys
+pub struct cleantest_sim_cuda::Twin
+impl cleantest_sim_cuda::Twin
+pub fn cleantest_sim_cuda::Twin::in_steps(&str, impl core::convert::Into<alloc::vec::Vec<usize>>, impl core::ops::function::Fn(&mut cleantest_sim_cuda::Kernel<'_>) -> cleantest_sim_cuda::Step + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn cleantest_sim_cuda::Twin::of(&str, impl core::convert::Into<alloc::vec::Vec<usize>>, impl core::ops::function::Fn(&mut cleantest_sim_cuda::Kernel<'_>) + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn cleantest_sim_cuda::Twin::register(self, &cleantest_sim::world::SimWorld)
+impl core::fmt::Debug for cleantest_sim_cuda::Twin
+pub fn cleantest_sim_cuda::Twin::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_cuda::Work(_)
+pub static cleantest_sim_cuda::PROVIDERS: cleantest_sim::provider::rows::Providers

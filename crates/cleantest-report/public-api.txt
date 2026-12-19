@@ -1,0 +1,396 @@
+pub mod cleantest_report
+pub mod cleantest_report::duration
+pub fn cleantest_report::duration::deserialize<'de, D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<core::time::Duration, <D as serde_core::de::Deserializer>::Error>
+pub fn cleantest_report::duration::serialize<S: serde_core::ser::Serializer>(&core::time::Duration, S) -> core::result::Result<<S as serde_core::ser::Serializer>::Ok, <S as serde_core::ser::Serializer>::Error>
+pub fn cleantest_report::duration::show(core::time::Duration) -> alloc::string::String
+pub enum cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Awaited> for cleantest_report::Awaited
+pub type cleantest_report::Awaited::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Awaited> for cleantest_report::Blocking
+pub type cleantest_report::Blocking::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Blocking> for cleantest_report::Awaited
+pub type cleantest_report::Awaited::Out = cleantest_report::Awaited
+impl cleantest_report::Mode for cleantest_report::Awaited
+pub enum cleantest_report::Blocking
+impl cleantest_report::JoinMode<cleantest_report::Awaited> for cleantest_report::Blocking
+pub type cleantest_report::Blocking::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Blocking> for cleantest_report::Awaited
+pub type cleantest_report::Awaited::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Blocking> for cleantest_report::Blocking
+pub type cleantest_report::Blocking::Out = cleantest_report::Blocking
+impl cleantest_report::Mode for cleantest_report::Blocking
+#[non_exhaustive] pub enum cleantest_report::Emission<'a>
+pub cleantest_report::Emission::Item(&'a dyn cleantest_report::Report)
+pub cleantest_report::Emission::Label(&'static str)
+pub cleantest_report::Emission::Output(&'a dyn cleantest_report::Report)
+#[non_exhaustive] pub enum cleantest_report::Event<'a>
+pub cleantest_report::Event::Bool(bool)
+pub cleantest_report::Event::Bytes(&'a [u8])
+pub cleantest_report::Event::Duration(core::time::Duration)
+pub cleantest_report::Event::Float(f64)
+pub cleantest_report::Event::Int(i128)
+pub cleantest_report::Event::ListEnd
+pub cleantest_report::Event::ListStart
+pub cleantest_report::Event::MapEnd
+pub cleantest_report::Event::MapStart
+pub cleantest_report::Event::Null
+pub cleantest_report::Event::Ordered
+pub cleantest_report::Event::Ordered::cmp: fn(&dyn core::any::Any, &dyn core::any::Any) -> core::option::Option<core::cmp::Ordering>
+pub cleantest_report::Event::Ordered::text: core::fmt::Arguments<'a>
+pub cleantest_report::Event::Ordered::type_name: &'static str
+pub cleantest_report::Event::Ordered::value: &'a dyn core::any::Any
+pub cleantest_report::Event::Pod
+pub cleantest_report::Event::Pod::bytes: &'a [u8]
+pub cleantest_report::Event::Pod::layout: &'static cleantest_report::PodLayout
+pub cleantest_report::Event::Pod::type_name: &'static str
+pub cleantest_report::Event::Slot
+pub cleantest_report::Event::Slot::chart: &'static str
+pub cleantest_report::Event::Slot::ordinal: u32
+pub cleantest_report::Event::Str(&'a str)
+pub cleantest_report::Event::Text(core::fmt::Arguments<'a>)
+pub cleantest_report::Event::Uint(u128)
+pub cleantest_report::Event::Word(&'a str)
+#[non_exhaustive] pub enum cleantest_report::PodLayout
+pub cleantest_report::PodLayout::Array(&'static cleantest_report::PodLayout, u32)
+pub cleantest_report::PodLayout::Bool
+pub cleantest_report::PodLayout::Enum
+pub cleantest_report::PodLayout::Enum::size: u8
+pub cleantest_report::PodLayout::Enum::variants: &'static [(&'static str, u64)]
+pub cleantest_report::PodLayout::F32
+pub cleantest_report::PodLayout::F64
+pub cleantest_report::PodLayout::Hex(u32)
+pub cleantest_report::PodLayout::Int(u8)
+pub cleantest_report::PodLayout::Reserved(u32)
+pub cleantest_report::PodLayout::Slot(&'static str)
+pub cleantest_report::PodLayout::Struct(&'static [cleantest_report::PodField])
+pub cleantest_report::PodLayout::Uint(u8)
+#[non_exhaustive] pub enum cleantest_report::Tree
+pub cleantest_report::Tree::Bool(bool)
+pub cleantest_report::Tree::Bytes(alloc::vec::Vec<u8>)
+pub cleantest_report::Tree::Duration(core::time::Duration)
+pub cleantest_report::Tree::Float(f64)
+pub cleantest_report::Tree::Int(i128)
+pub cleantest_report::Tree::List(alloc::vec::Vec<cleantest_report::Tree>)
+pub cleantest_report::Tree::Map(alloc::vec::Vec<(cleantest_report::Tree, cleantest_report::Tree)>)
+pub cleantest_report::Tree::Null
+pub cleantest_report::Tree::Str(alloc::string::String)
+impl cleantest_report::Tree
+pub fn cleantest_report::Tree::as_f64(&self) -> core::option::Option<f64>
+pub fn cleantest_report::Tree::get(&self, &str) -> core::option::Option<&cleantest_report::Tree>
+pub fn cleantest_report::Tree::items(&self) -> &[cleantest_report::Tree]
+#[non_exhaustive] pub struct cleantest_report::BrokenInvariant
+pub cleantest_report::BrokenInvariant::name: &'static str
+pub struct cleantest_report::Bytes<'a>(pub &'a [u8])
+impl cleantest_report::Report for cleantest_report::Bytes<'_>
+pub fn cleantest_report::Bytes<'_>::report(&self, cleantest_report::Sink<'_>)
+pub struct cleantest_report::Capability
+impl cleantest_report::Capability
+pub const fn cleantest_report::Capability::fixed(&'static str, bool) -> Self
+pub fn cleantest_report::Capability::is_present(&self) -> bool
+pub const fn cleantest_report::Capability::name(&self) -> &'static str
+pub const fn cleantest_report::Capability::probed(&'static str, fn() -> bool) -> Self
+pub struct cleantest_report::Emit<'a>
+impl<'a> cleantest_report::Emit<'a>
+pub fn cleantest_report::Emit<'a>::item(&mut self, &dyn cleantest_report::Report) -> &mut Self
+pub fn cleantest_report::Emit<'a>::label(&mut self, &'static str) -> &mut Self
+pub fn cleantest_report::Emit<'a>::new(&'a mut dyn core::ops::function::FnMut(cleantest_report::Emission<'_>)) -> Self
+pub fn cleantest_report::Emit<'a>::output(&mut self, &dyn cleantest_report::Report) -> &mut Self
+pub struct cleantest_report::List<'s>
+impl cleantest_report::List<'_>
+pub fn cleantest_report::List<'_>::item(&mut self, &impl cleantest_report::Report + ?core::marker::Sized) -> &mut Self
+pub struct cleantest_report::Map<'s>
+impl cleantest_report::Map<'_>
+pub fn cleantest_report::Map<'_>::entry(&mut self, &str, &impl cleantest_report::Report + ?core::marker::Sized) -> &mut Self
+pub fn cleantest_report::Map<'_>::entry_with(&mut self, &str, impl core::ops::function::FnOnce(cleantest_report::Sink<'_>)) -> &mut Self
+pub fn cleantest_report::Map<'_>::pair(&mut self, &impl cleantest_report::Report + ?core::marker::Sized, &impl cleantest_report::Report + ?core::marker::Sized) -> &mut Self
+#[non_exhaustive] pub struct cleantest_report::PodField
+pub cleantest_report::PodField::layout: cleantest_report::PodLayout
+pub cleantest_report::PodField::name: &'static str
+pub cleantest_report::PodField::offset: u32
+impl cleantest_report::PodField
+pub const fn cleantest_report::PodField::new(&'static str, u32, cleantest_report::PodLayout) -> Self
+pub struct cleantest_report::Sink<'a>
+impl<'a> cleantest_report::Sink<'a>
+pub fn cleantest_report::Sink<'a>::bool(self, bool)
+pub fn cleantest_report::Sink<'a>::bytes(self, &[u8])
+pub fn cleantest_report::Sink<'a>::duration(self, core::time::Duration)
+pub fn cleantest_report::Sink<'a>::float(self, f64)
+pub fn cleantest_report::Sink<'a>::int(self, i128)
+pub fn cleantest_report::Sink<'a>::list(self, impl core::ops::function::FnOnce(&mut cleantest_report::List<'_>))
+pub fn cleantest_report::Sink<'a>::map(self, impl core::ops::function::FnOnce(&mut cleantest_report::Map<'_>))
+pub fn cleantest_report::Sink<'a>::new(&'a mut dyn core::ops::function::FnMut(cleantest_report::Event<'_>)) -> Self
+pub fn cleantest_report::Sink<'a>::null(self)
+pub fn cleantest_report::Sink<'a>::ordered<T: core::fmt::Display + core::cmp::PartialOrd + 'static>(self, &T)
+pub fn cleantest_report::Sink<'a>::pod<T: cleantest_report::PodFields + zerocopy::IntoBytes + zerocopy::Immutable + ?core::marker::Sized>(self, &T)
+pub fn cleantest_report::Sink<'a>::serde<T: serde_core::ser::Serialize + ?core::marker::Sized>(self, &T)
+pub fn cleantest_report::Sink<'a>::slot(self, &'static str, u32)
+pub fn cleantest_report::Sink<'a>::str(self, &str)
+pub fn cleantest_report::Sink<'a>::text(self, core::fmt::Arguments<'_>)
+pub fn cleantest_report::Sink<'a>::uint(self, u128)
+pub fn cleantest_report::Sink<'a>::word(self, &str)
+pub trait cleantest_report::Explain: cleantest_report::report::explain::Sealed
+pub fn cleantest_report::Explain::write_fmt(&mut self, core::fmt::Arguments<'_>)
+pub fn cleantest_report::Explain::write_str(&mut self, &str)
+impl<W: core::fmt::Write + ?core::marker::Sized> cleantest_report::Explain for W
+pub fn W::write_fmt(&mut self, core::fmt::Arguments<'_>)
+pub fn W::write_str(&mut self, &str)
+pub trait cleantest_report::GiveBack
+pub type cleantest_report::GiveBack::Refusal: cleantest_report::Report + 'static
+pub type cleantest_report::GiveBack::Value
+pub fn cleantest_report::GiveBack::give_back(self) -> (core::option::Option<Self::Value>, Self::Refusal)
+impl<T, E: cleantest_report::Report + 'static> cleantest_report::GiveBack for (T, E)
+pub type (T, E)::Refusal = E
+pub type (T, E)::Value = T
+pub fn (T, E)::give_back(self) -> (core::option::Option<T>, E)
+pub trait cleantest_report::Invariants: 'static
+pub const cleantest_report::Invariants::INVARIANTS: &'static [cleantest_report::Invariant<Self>]
+pub fn cleantest_report::Invariants::verify(&self, cleantest_report::Detail<'_>) -> core::result::Result<(), cleantest_report::BrokenInvariant>
+pub trait cleantest_report::JoinMode<M: cleantest_report::Mode>: cleantest_report::Mode
+pub type cleantest_report::JoinMode::Out: cleantest_report::Mode
+impl cleantest_report::JoinMode<cleantest_report::Awaited> for cleantest_report::Awaited
+pub type cleantest_report::Awaited::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Awaited> for cleantest_report::Blocking
+pub type cleantest_report::Blocking::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Blocking> for cleantest_report::Awaited
+pub type cleantest_report::Awaited::Out = cleantest_report::Awaited
+impl cleantest_report::JoinMode<cleantest_report::Blocking> for cleantest_report::Blocking
+pub type cleantest_report::Blocking::Out = cleantest_report::Blocking
+pub trait cleantest_report::Matcher: core::marker::Sync + cleantest_report::matcher::named::Named
+pub fn cleantest_report::Matcher::check(&self, &cleantest_report::Tree, cleantest_report::Detail<'_>) -> bool
+pub fn cleantest_report::Matcher::check_with(&self, &cleantest_report::Tree, &cleantest_report::Tree, cleantest_report::Detail<'_>) -> bool
+pub trait cleantest_report::Mode: cleantest_report::mode::sealed::Sealed + 'static
+impl cleantest_report::Mode for cleantest_report::Awaited
+impl cleantest_report::Mode for cleantest_report::Blocking
+pub trait cleantest_report::PodFields
+pub const cleantest_report::PodFields::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for bool
+pub const bool::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for f32
+pub const f32::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for f64
+pub const f64::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for i16
+pub const i16::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for i32
+pub const i32::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for i64
+pub const i64::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for i8
+pub const i8::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for u16
+pub const u16::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for u32
+pub const u32::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for u64
+pub const u64::POD_LAYOUT: cleantest_report::PodLayout
+impl cleantest_report::PodFields for u8
+pub const u8::POD_LAYOUT: cleantest_report::PodLayout
+impl<T: cleantest_report::PodFields, const N: usize> cleantest_report::PodFields for [T; N]
+pub const [T; N]::POD_LAYOUT: cleantest_report::PodLayout
+pub trait cleantest_report::Report
+pub fn cleantest_report::Report::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for ()
+pub fn ()::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for alloc::string::String
+pub fn alloc::string::String::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for bool
+pub fn bool::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for char
+pub fn char::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for cleantest_report::Bytes<'_>
+pub fn cleantest_report::Bytes<'_>::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::cmp::Ordering
+pub fn core::cmp::Ordering::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::convert::Infallible
+pub fn core::convert::Infallible::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::fmt::Arguments<'_>
+pub fn core::fmt::Arguments<'_>::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::io::error::Error
+pub fn core::io::error::Error::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::net::ip_addr::IpAddr
+pub fn core::net::ip_addr::IpAddr::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::net::socket_addr::SocketAddr
+pub fn core::net::socket_addr::SocketAddr::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroI128
+pub fn core::num::nonzero::NonZeroI128::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroI16
+pub fn core::num::nonzero::NonZeroI16::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroI32
+pub fn core::num::nonzero::NonZeroI32::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroI64
+pub fn core::num::nonzero::NonZeroI64::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroI8
+pub fn core::num::nonzero::NonZeroI8::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroIsize
+pub fn core::num::nonzero::NonZeroIsize::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroU128
+pub fn core::num::nonzero::NonZeroU128::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroU16
+pub fn core::num::nonzero::NonZeroU16::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroU32
+pub fn core::num::nonzero::NonZeroU32::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroU64
+pub fn core::num::nonzero::NonZeroU64::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroU8
+pub fn core::num::nonzero::NonZeroU8::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::num::nonzero::NonZeroUsize
+pub fn core::num::nonzero::NonZeroUsize::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for core::time::Duration
+pub fn core::time::Duration::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for f32
+pub fn f32::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for f64
+pub fn f64::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for i128
+pub fn i128::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for i16
+pub fn i16::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for i32
+pub fn i32::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for i64
+pub fn i64::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for i8
+pub fn i8::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for isize
+pub fn isize::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for std::path::Path
+pub fn std::path::Path::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for std::path::PathBuf
+pub fn std::path::PathBuf::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for str
+pub fn str::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for u128
+pub fn u128::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for u16
+pub fn u16::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for u32
+pub fn u32::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for u64
+pub fn u64::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for u8
+pub fn u8::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for usize
+pub fn usize::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for worldports::clock::timestamp::Timestamp
+pub fn worldports::clock::timestamp::Timestamp::report(&self, cleantest_report::Sink<'_>)
+impl cleantest_report::Report for worldports::clock::wall::WallTime
+pub fn worldports::clock::wall::WallTime::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report, D: cleantest_report::Report, E: cleantest_report::Report, F: cleantest_report::Report, G: cleantest_report::Report, H: cleantest_report::Report> cleantest_report::Report for (A, B, C, D, E, F, G, H)
+pub fn (A, B, C, D, E, F, G, H)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report, D: cleantest_report::Report, E: cleantest_report::Report, F: cleantest_report::Report, G: cleantest_report::Report> cleantest_report::Report for (A, B, C, D, E, F, G)
+pub fn (A, B, C, D, E, F, G)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report, D: cleantest_report::Report, E: cleantest_report::Report, F: cleantest_report::Report> cleantest_report::Report for (A, B, C, D, E, F)
+pub fn (A, B, C, D, E, F)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report, D: cleantest_report::Report, E: cleantest_report::Report> cleantest_report::Report for (A, B, C, D, E)
+pub fn (A, B, C, D, E)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report, D: cleantest_report::Report> cleantest_report::Report for (A, B, C, D)
+pub fn (A, B, C, D)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report, C: cleantest_report::Report> cleantest_report::Report for (A, B, C)
+pub fn (A, B, C)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report, B: cleantest_report::Report> cleantest_report::Report for (A, B)
+pub fn (A, B)::report(&self, cleantest_report::Sink<'_>)
+impl<A: cleantest_report::Report> cleantest_report::Report for (A)
+pub fn (A)::report(&self, cleantest_report::Sink<'_>)
+impl<K: cleantest_report::Report, V: cleantest_report::Report, H: core::hash::BuildHasher> cleantest_report::Report for std::collections::hash::map::HashMap<K, V, H>
+pub fn std::collections::hash::map::HashMap<K, V, H>::report(&self, cleantest_report::Sink<'_>)
+impl<K: cleantest_report::Report, V: cleantest_report::Report> cleantest_report::Report for alloc::collections::btree::map::BTreeMap<K, V>
+pub fn alloc::collections::btree::map::BTreeMap<K, V>::report(&self, cleantest_report::Sink<'_>)
+impl<T: ?core::marker::Sized> cleantest_report::Report for core::marker::PhantomData<T>
+pub fn core::marker::PhantomData<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + ?core::marker::Sized> cleantest_report::Report for &T
+pub fn &T::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + ?core::marker::Sized> cleantest_report::Report for &mut T
+pub fn &mut T::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + ?core::marker::Sized> cleantest_report::Report for alloc::boxed::Box<T>
+pub fn alloc::boxed::Box<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + ?core::marker::Sized> cleantest_report::Report for alloc::rcs::arc::Arc<T>
+pub fn alloc::rcs::arc::Arc<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + ?core::marker::Sized> cleantest_report::Report for alloc::rcs::rc::Rc<T>
+pub fn alloc::rcs::rc::Rc<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + alloc::borrow::ToOwned + ?core::marker::Sized> cleantest_report::Report for alloc::borrow::Cow<'_, T>
+pub fn alloc::borrow::Cow<'_, T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report + core::marker::Copy> cleantest_report::Report for core::cell::Cell<T>
+pub fn core::cell::Cell<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report, E: cleantest_report::Report> cleantest_report::Report for core::result::Result<T, E>
+pub fn core::result::Result<T, E>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report, H: core::hash::BuildHasher> cleantest_report::Report for std::collections::hash::set::HashSet<T, H>
+pub fn std::collections::hash::set::HashSet<T, H>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report, const N: usize> cleantest_report::Report for [T; N]
+pub fn [T; N]::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for [T]
+pub fn [T]::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for alloc::collections::btree::set::BTreeSet<T>
+pub fn alloc::collections::btree::set::BTreeSet<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for alloc::collections::vec_deque::VecDeque<T>
+pub fn alloc::collections::vec_deque::VecDeque<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for alloc::vec::Vec<T>
+pub fn alloc::vec::Vec<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::cell::RefCell<T>
+pub fn core::cell::RefCell<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::cmp::Reverse<T>
+pub fn core::cmp::Reverse<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::num::wrapping::Wrapping<T>
+pub fn core::num::wrapping::Wrapping<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::ops::range::Range<T>
+pub fn core::ops::range::Range<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::ops::range::RangeInclusive<T>
+pub fn core::ops::range::RangeInclusive<T>::report(&self, cleantest_report::Sink<'_>)
+impl<T: cleantest_report::Report> cleantest_report::Report for core::option::Option<T>
+pub fn core::option::Option<T>::report(&self, cleantest_report::Sink<'_>)
+pub trait cleantest_report::Scripted: cleantest_report::Report + 'static
+pub type cleantest_report::Scripted::Mode: cleantest_report::Mode
+pub type cleantest_report::Scripted::Refusal: cleantest_report::Report
+pub type cleantest_report::Scripted::Step: serde_core::de::DeserializeOwned
+pub const cleantest_report::Scripted::CAPABILITIES: &'static [cleantest_report::Capability]
+pub const cleantest_report::Scripted::LABELS: &'static [&'static str]
+pub const cleantest_report::Scripted::LIFTED_INVARIANTS: &'static [cleantest_report::Invariant<Self>]
+pub const cleantest_report::Scripted::MATCHERS: &'static [&'static dyn cleantest_report::Matcher]
+pub const cleantest_report::Scripted::SEED: core::option::Option<&'static str>
+pub fn cleantest_report::Scripted::describe(&self, cleantest_report::Detail<'_>)
+pub fn cleantest_report::Scripted::from_sut<'de, D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where Self: core::marker::Sized
+pub fn cleantest_report::Scripted::parts() -> &'static [&'static str]
+pub fn cleantest_report::Scripted::perform(&mut self, &Self::Step, &mut cleantest_report::Emit<'_>) -> core::result::Result<(), Self::Refusal>
+pub fn cleantest_report::Scripted::perform_async<'a, 'b: 'a>(&'a mut self, &'a Self::Step, &'a mut cleantest_report::Emit<'b>) -> cleantest_report::StepFuture<'a, Self::Refusal>
+pub fn cleantest_report::Scripted::perform_shared<'a, 'b: 'a>(&'a self, &'a Self::Step, &'a mut cleantest_report::Emit<'b>) -> core::option::Option<cleantest_report::StepFuture<'a, Self::Refusal>>
+pub fn cleantest_report::Scripted::shares_sut(&Self::Step) -> bool
+pub fn cleantest_report::Scripted::skip(&self, cleantest_report::Detail<'_>) -> bool
+pub fn cleantest_report::Scripted::verb_names() -> alloc::vec::Vec<alloc::string::String>
+pub fn cleantest_report::Scripted::verb_params(&str) -> core::option::Option<&'static [&'static str]>
+impl<S: cleantest_report::Sut> cleantest_report::Scripted for S
+pub type S::Mode = cleantest_report::Blocking
+pub type S::Refusal = <S as cleantest_report::Sut>::Refusal
+pub type S::Step = <S as cleantest_report::Sut>::Step
+pub const S::CAPABILITIES: &'static [cleantest_report::Capability]
+pub const S::LABELS: &'static [&'static str]
+pub const S::LIFTED_INVARIANTS: &'static [cleantest_report::Invariant<Self>]
+pub const S::MATCHERS: &'static [&'static dyn cleantest_report::Matcher]
+pub const S::SEED: core::option::Option<&'static str>
+pub fn S::describe(&self, cleantest_report::Detail<'_>)
+pub fn S::from_sut<'de, D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub fn S::parts() -> &'static [&'static str]
+pub fn S::perform(&mut self, &Self::Step, &mut cleantest_report::Emit<'_>) -> core::result::Result<(), Self::Refusal>
+pub fn S::perform_async<'a, 'b: 'a>(&'a mut self, &'a Self::Step, &'a mut cleantest_report::Emit<'b>) -> cleantest_report::StepFuture<'a, Self::Refusal>
+pub fn S::perform_shared<'a, 'b: 'a>(&'a self, &'a Self::Step, &'a mut cleantest_report::Emit<'b>) -> core::option::Option<cleantest_report::StepFuture<'a, Self::Refusal>>
+pub fn S::shares_sut(&Self::Step) -> bool
+pub fn S::skip(&self, cleantest_report::Detail<'_>) -> bool
+pub fn S::verb_names() -> alloc::vec::Vec<alloc::string::String>
+pub fn S::verb_params(&str) -> core::option::Option<&'static [&'static str]>
+pub trait cleantest_report::Sut: cleantest_report::Report + 'static
+pub type cleantest_report::Sut::Refusal: cleantest_report::Report
+pub type cleantest_report::Sut::Step: serde_core::de::DeserializeOwned
+pub const cleantest_report::Sut::CAPABILITIES: &'static [cleantest_report::Capability]
+pub const cleantest_report::Sut::LABELS: &'static [&'static str]
+pub const cleantest_report::Sut::LIFTED_INVARIANTS: &'static [cleantest_report::Invariant<Self>]
+pub const cleantest_report::Sut::MATCHERS: &'static [&'static dyn cleantest_report::Matcher]
+pub const cleantest_report::Sut::SEED: core::option::Option<&'static str>
+pub fn cleantest_report::Sut::apply(&mut self, &Self::Step) -> core::result::Result<(), Self::Refusal>
+pub fn cleantest_report::Sut::describe(&self, cleantest_report::Detail<'_>)
+pub fn cleantest_report::Sut::emitted(&mut self, &mut cleantest_report::Emit<'_>)
+pub fn cleantest_report::Sut::from_sut<'de, D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where Self: core::marker::Sized
+pub fn cleantest_report::Sut::perform(&mut self, &Self::Step, &mut cleantest_report::Emit<'_>) -> core::result::Result<(), Self::Refusal>
+pub fn cleantest_report::Sut::skip(&self, cleantest_report::Detail<'_>) -> bool
+pub fn cleantest_report::Sut::verb_names() -> alloc::vec::Vec<alloc::string::String>
+pub fn cleantest_report::Sut::verb_params(&str) -> core::option::Option<&'static [&'static str]>
+pub type cleantest_report::Detail<'w> = &'w mut dyn cleantest_report::Explain
+pub type cleantest_report::Invariant<T> = (&'static str, fn(&T, cleantest_report::Detail<'_>) -> bool)
+pub type cleantest_report::StepFuture<'a, E> = core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), E>> + 'a)>>

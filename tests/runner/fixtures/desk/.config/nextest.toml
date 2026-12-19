@@ -1,0 +1,8 @@
+# A test still running after 30 s is named as slow; after four such periods it is ended and fails.
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 4 }
+
+# In CI one failure does not stop the rest, and a test that fails is not tried again.
+[profile.ci]
+fail-fast = false
+retries = 0

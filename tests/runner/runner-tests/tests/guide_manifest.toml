@@ -1,0 +1,7 @@
+[dependencies]
+cleantest-contract = { git = "https://github.com/serle/cleantest" }
+serde = { version = "1", features = ["derive"] }
+zerocopy = { version = "0.8", features = ["derive"] }
+
+[dev-dependencies]
+cleantest = { git = "https://github.com/serle/cleantest" }

@@ -1,0 +1,60 @@
+# manpages-dev 6.17-1; sources: open_by_handle_at.2 open.2
+# calls: open_by_handle_at.2: name_to_handle_at open_by_handle_at; open.2: open openat creat
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	open_by_handle_at.2	path , mount_id , or handle points outside your accessible address space.
+EINVAL/1	open_by_handle_at.2	flags includes an invalid bit value or an invalid bit combination.
+EINVAL/2	open_by_handle_at.2	handle->handle_bytes is greater than MAX_HANDLE_SZ .
+ENOENT/1	open_by_handle_at.2	path is an empty string, but AT_EMPTY_PATH was not specified in flags .
+ENOTDIR/1	open_by_handle_at.2	The file descriptor supplied in dirfd does not refer to a directory, and it is not the case that both flags includes AT_EMPTY_PATH and path is an empty string.
+EOPNOTSUPP/1	open_by_handle_at.2	The filesystem does not support decoding of a pathname to a file handle.
+EOVERFLOW/1	open_by_handle_at.2	The handle->handle_bytes value passed into the call was too small. When this error occurs, handle->handle_bytes is updated to indicate the required size for the handle.
+EBADF/1	open_by_handle_at.2	mount_fd is not an open file descriptor.
+EBADF/2	open_by_handle_at.2	path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EFAULT/2	open_by_handle_at.2	handle points outside your accessible address space.
+EINVAL/3	open_by_handle_at.2	handle->handle_bytes is greater than MAX_HANDLE_SZ or is equal to zero.
+ELOOP/1	open_by_handle_at.2	handle refers to a symbolic link, but O_PATH was not specified in flags .
+EPERM/1	open_by_handle_at.2	The caller does not have the CAP_DAC_READ_SEARCH capability.
+ESTALE/1	open_by_handle_at.2	The specified handle is not valid for opening a file. This error will occur if, for example, the file has been deleted. This error can also occur if the handle was acquired using the AT_HANDLE_FID flag and the filesystem does not support open_by_handle_at (). This error can also occur if the handle was acquired using the AT_HANDLE_CONNECTABLE flag and the file was moved to a different parent.
+EACCES/1	open.2	The requested access to the file is not allowed, or search permission is denied for one of the directories in the path prefix of path , or the file did not exist yet and write access to the parent directory is not allowed. (See also path_resolution (7).)
+EACCES/2	open.2	Where O_CREAT is specified, the protected_fifos or protected_regular sysctl is enabled, the file already exists and is a FIFO or regular file, the owner of the file is neither the current user nor the owner of the containing directory, and the containing directory is both world- or group-writable and sticky. For details, see the descriptions of /proc/sys/fs/protected_fifos and /proc/sys/fs/protected_regular in proc_sys_fs (5).
+EBADF/3	open.2	( openat ()) path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EBUSY/1	open.2	O_EXCL was specified in flags and path refers to a block device that is in use by the system (e.g., it is mounted).
+EDQUOT/1	open.2	Where O_CREAT is specified, the file does not exist, and the user's quota of disk blocks or inodes on the filesystem has been exhausted.
+EEXIST/1	open.2	path already exists and O_CREAT and O_EXCL were used.
+EFAULT/3	open.2	path points outside your accessible address space.
+EFBIG/1	open.2	See EOVERFLOW .
+EINTR/1	open.2	While blocked waiting to complete an open of a slow device (e.g., a FIFO; see fifo (7)), the call was interrupted by a signal handler; see signal (7).
+EINVAL/4	open.2	The filesystem does not support the O_DIRECT flag. See NOTES for more information.
+EINVAL/5	open.2	Invalid value in flags .
+EINVAL/6	open.2	O_TMPFILE was specified in flags , but neither O_WRONLY nor O_RDWR was specified.
+EINVAL/7	open.2	O_CREAT and O_DIRECTORY were both specified in flags , and the Linux kernel version is 6.4 or later. (Earlier kernels were inconsistent in this area, and POSIX does not specify the behavior.)
+EINVAL/8	open.2	O_CREAT was specified in flags and the final component ("basename") of the new file's path is invalid (e.g., it contains characters not permitted by the underlying filesystem).
+EINVAL/9	open.2	The final component ("basename") of path is invalid (e.g., it contains characters not permitted by the underlying filesystem).
+EISDIR/1	open.2	path refers to a directory and the access requested involved writing (that is, O_WRONLY or O_RDWR is set).
+EISDIR/2	open.2	path refers to an existing directory, O_TMPFILE and one of O_WRONLY or O_RDWR were specified in flags , but this kernel version does not provide the O_TMPFILE functionality.
+ELOOP/2	open.2	Too many symbolic links were encountered in resolving path .
+ELOOP/3	open.2	path was a symbolic link, and flags specified O_NOFOLLOW but not O_PATH .
+EMFILE/1	open.2	The per-process limit on the number of open file descriptors has been reached (see the description of RLIMIT_NOFILE in getrlimit (2)).
+ENAMETOOLONG/1	open.2	path was too long.
+ENFILE/1	open.2	The system-wide limit on the total number of open files has been reached.
+ENODEV/1	open.2	path refers to a device special file and no corresponding device exists. (This is a Linux kernel bug; in this situation ENXIO must be returned.)
+ENOENT/2	open.2	O_CREAT is not set and the named file does not exist.
+ENOENT/3	open.2	A directory component in path does not exist or is a dangling symbolic link.
+ENOENT/4	open.2	path refers to a nonexistent directory, O_TMPFILE and one of O_WRONLY or O_RDWR were specified in flags , but this kernel version does not provide the O_TMPFILE functionality.
+ENOMEM/1	open.2	The named file is a FIFO, but memory for the FIFO buffer can't be allocated because the per-user hard limit on memory allocation for pipes has been reached and the caller is not privileged; see pipe (7).
+ENOMEM/2	open.2	Insufficient kernel memory was available.
+ENOSPC/1	open.2	path was to be created but the device containing path has no room for the new file.
+ENOTDIR/2	open.2	A component used as a directory in path is not, in fact, a directory, or O_DIRECTORY was specified and path was not a directory.
+ENOTDIR/3	open.2	( openat ()) path is a relative pathname and dirfd is a file descriptor referring to a file other than a directory.
+ENXIO/1	open.2	O_NONBLOCK | O_WRONLY is set, the named file is a FIFO, and no process has the FIFO open for reading.
+ENXIO/2	open.2	The file is a device special file and no corresponding device exists.
+ENXIO/3	open.2	The file is a UNIX domain socket.
+EOPNOTSUPP/2	open.2	The filesystem containing path does not support O_TMPFILE .
+EOVERFLOW/2	open.2	path refers to a regular file that is too large to be opened. The usual scenario here is that an application compiled on a 32-bit platform without -D_FILE_OFFSET_BITS=64 tried to open a file whose size exceeds (1<<31)-1 bytes; see also O_LARGEFILE above. This is the error specified by POSIX.1; before Linux 2.6.24, Linux gave the error EFBIG for this case.
+EPERM/2	open.2	The O_NOATIME flag was specified, but the effective user ID of the caller did not match the owner of the file and the caller was not privileged.
+EPERM/3	open.2	The operation was prevented by a file seal; see fcntl (2).
+EROFS/1	open.2	path refers to a file on a read-only filesystem and write access was requested.
+ETXTBSY/1	open.2	path refers to an executable image which is currently being executed and write access was requested.
+ETXTBSY/2	open.2	path refers to a file that is currently in use as a swap file, and the O_TRUNC flag was specified.
+ETXTBSY/3	open.2	path refers to a file that is currently being read by the kernel (e.g., for module/firmware loading), and write access was requested.
+EWOULDBLOCK/1	open.2	The O_NONBLOCK flag was specified, and an incompatible lease was held on the file (see fcntl (2)).

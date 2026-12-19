@@ -1,0 +1,5 @@
+error: `.` holds no `*.yaml` scenario: an empty directory would pass silently
+ --> tests/compile_fail/each_file_empty.rs:6:13
+  |
+6 | #[each_file(".")] //~ holds no `*.yaml` scenario: an empty directory would pass silently
+  |             ^^^

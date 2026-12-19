@@ -1,0 +1,105 @@
+# The deny-list generator's input.
+#
+# The universe is every public function and method these crates export on the target, read from
+# their sources at the pinned versions with a `syn` walk; std's modules are read from the pinned
+# toolchain's `rust-src`. The list is the universe minus `exclusions.yaml`, plus `extra`. A new
+# export of a new version is denied the day its pin is bumped: `cargo xtask world-lint` fails
+# while the shipped list differs from the regenerated one, and while a pin differs from the
+# workspace's Cargo.lock.
+target: x86_64-unknown-linux-gnu
+
+crates:
+  - name: libc
+    version: 0.2.191
+    # Every libc export: C symbols (`extern` blocks) and the inline helpers libc writes in Rust.
+  - name: rustix
+    version: 1.1.6
+    features: [all-apis, std]
+    cfgs: [linux_raw, linux_kernel]
+    allow_invalid: true
+  - name: nix
+    version: 0.31.4
+    features: [acct, aio, dir, env, event, fanotify, feature, fs, hostname, inotify, ioctl, kmod, mman, mount, mqueue, net, personality, poll, process, pthread, ptrace, quota, reboot, resource, sched, signal, socket, syslog, term, time, ucontext, uio, user, zerocopy]
+    cfgs: [linux_android, linux]
+    allow_invalid: true
+  - name: tokio
+    version: 1.54.1
+    features: [full]
+    # The kernel-reaching modules (files, network, processes and time); the
+    # runtime's own (`rt`, `sync`, `task`, `macros`) are the runtime boundary's.
+    keep: [tokio::fs, tokio::net, tokio::process, tokio::time, tokio::signal, tokio::io::stdin, tokio::io::stdout, tokio::io::stderr, tokio::io::Stdin, tokio::io::unix]
+    allow_invalid: true
+
+std:
+  # Every module whose functions reach the kernel: files, environment, network, processes,
+  # threads, time, the standard streams, Unix extensions, descriptors, the timed waits of
+  # `std::sync`, and `std::path` (whose `Path` methods read the file system).
+  modules:
+    - { path: fs, file: fs.rs }
+    - { path: env, file: env.rs }
+    - { path: net, file: net/mod.rs }
+    - { path: process, file: process.rs }
+    - { path: thread, file: thread/mod.rs }
+    - { path: time, file: time.rs }
+    - { path: io, file: io/mod.rs }
+    - { path: sync, file: sync/mod.rs }
+    - { path: path, file: path.rs }
+    - { path: os::unix, file: os/unix/mod.rs }
+    - { path: os::linux, file: os/linux/mod.rs }
+    - { path: os::fd, file: os/fd/mod.rs }
+
+extra:
+  # The cycle counter: an instruction, not a function of a walked crate.
+  - { path: core::arch::x86_64::_rdtsc, reason: "read the cycle counter through the type's world: `w.clock().ticks()`" }
+  - { path: core::arch::x86_64::__rdtscp, reason: "read the cycle counter through the type's world: `w.clock().ticks()`" }
+  - { path: std::arch::x86_64::_rdtsc, reason: "read the cycle counter through the type's world: `w.clock().ticks()`" }
+  - { path: std::arch::x86_64::__rdtscp, reason: "read the cycle counter through the type's world: `w.clock().ticks()`" }
+  # libc exports clippy's path lookup cannot reach (`exclusions.yaml` says why): still denied, each
+  # `allow-invalid`, so a consumer's clippy does not warn that the path names nothing.
+  - { path: libc::pthread_gettid_np, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_addr_lsb, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_arch, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_band, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_call_addr, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_fd, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_int, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_lower, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_overrun, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_pkey, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_ptr, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_syscall, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_timerid, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { path: libc::siginfo_t::si_upper, reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+
+# The reason clippy prints, by the longest matching prefix.
+default_reason: "make the system call through the type's world: `w.os()`"
+reasons:
+  - { prefix: "std::fs::", reason: "reach files through the type's world: `w.fs()`" }
+  - { prefix: "std::path::", reason: "read the file system through the type's world: `w.fs()` (`metadata`, `symlink_metadata`, `read_link`, ...)" }
+  - { prefix: "std::os::unix::fs::", reason: "reach files through the type's world: `w.fs()`" }
+  - { prefix: "std::env::", reason: "read the environment through the type's world: `w.env()`; the working directory and executable through `w.fs()`" }
+  - { prefix: "std::net::", reason: "reach a service through the type's world: `w.endpoint(Port, addr)`; sockets through `w.os()`" }
+  - { prefix: "std::os::unix::net::", reason: "Unix-domain sockets through the type's world: `w.os().unix_pair()`, `unix_bind`, `unix_connect`" }
+  - { prefix: "std::process::", reason: "a child process through the type's world: `w.os().spawn(..)`; the process id through `w.os().getpid()`" }
+  - { prefix: "std::os::unix::process::", reason: "a child process through the type's world: `w.os()`" }
+  - { prefix: "std::thread::", reason: "start threads and wait through the type's world: `w.clock().spawn(..)`, `w.clock().sleep_by(..)`; the CPU set through `w.os().sched_getaffinity(..)`" }
+  - { prefix: "std::time::", reason: "read time through the type's world: `w.clock()`" }
+  - { prefix: "std::sync::", reason: "a timed wait reads the wall clock: wait through the type's world, `w.clock()` (`sleep_by`)" }
+  - { prefix: "std::io::", reason: "read the standard streams and descriptors through the type's world: `w.fs()`, `w.os()`" }
+  - { prefix: "std::os::fd::", reason: "duplicate descriptors through the type's world: `w.os().dup_cloexec(fd)`" }
+  - { prefix: "std::os::linux::", reason: "make the system call through the type's world: `w.os()`" }
+  - { prefix: "tokio::fs::", reason: "reach files through the type's world: `w.fs()`" }
+  - { prefix: "tokio::net::", reason: "reach a service through the type's world: `w.endpoint(Port, addr)`" }
+  - { prefix: "tokio::process::", reason: "a child process through the type's world: `w.os()`" }
+  - { prefix: "tokio::time::", reason: "read time and wait through the type's world: `w.clock()` (`sleep_by_async`)" }
+  - { prefix: "tokio::signal::", reason: "signals through the type's world: `w.os()`" }
+  - { prefix: "tokio::io::", reason: "read the standard streams through the type's world" }
+  - { prefix: "libc::", reason: "make the system call through the type's world: `w.os()`, `w.fs()`, `w.shm()`, `w.env()` or `w.loader()`" }
+  - { prefix: "rustix::", reason: "make the system call through the type's world: `w.os()`, `w.fs()` or `w.shm()`" }
+  - { prefix: "nix::", reason: "make the system call through the type's world: `w.os()`, `w.fs()` or `w.shm()`" }
+  - { prefix: "libc::dl", reason: "open a library through the type's world: `w.loader()`" }
+  - { prefix: "libc::getenv", reason: "read the environment through the type's world: `w.env()`" }
+  - { prefix: "libc::clock_", reason: "read time through the type's world: `w.clock()`" }
+  - { prefix: "libc::gettimeofday", reason: "read time through the type's world: `w.clock()`" }
+  - { prefix: "rustix::time::", reason: "read time through the type's world: `w.clock()`" }
+  - { prefix: "nix::time::", reason: "read time through the type's world: `w.clock()`" }

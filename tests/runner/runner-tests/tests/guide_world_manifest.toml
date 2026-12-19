@@ -1,0 +1,6 @@
+[dependencies]
+worldports = { git = "https://github.com/serle/worldports", features = ["std", "macros"] }
+worldports-host = { git = "https://github.com/serle/worldports" }
+
+[dev-dependencies]
+cleantest = { git = "https://github.com/serle/cleantest" }

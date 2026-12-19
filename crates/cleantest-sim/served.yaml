@@ -1,0 +1,78 @@
+# What `SimWorld` serves of the world contract, as its author declares it.
+#
+# Two checks read this file, and each holds it to something else:
+# - `cargo xtask world-lint` holds it to the source: every method of every part (the contract's
+#   own table, for the release this workspace builds on) is answered by `SimWorld`, or is named
+#   here; a name here that is answered, that has a case, or that is no method fails the lane.
+# - the conformance run (`tests/contract/contract-tests/tests/world/conformance.rs`) holds it to
+#   the running world: every case of the contract's suite passes, or answers "unserved" for a
+#   call named here; a case that passes on a call named here fails the test.
+#
+# So a call is served the day its answer is written, its name leaves this file, and a case
+# names it. Every entry names its calls one by one, with the reason the group shares.
+
+# Parts the world does not have: its `World` names the contract's stand-in for each.
+absent: []
+
+# The conformance cases run as the steps of a scheduled run, where the scheduler moves the
+# clock to the next deadline whenever no thread can otherwise go on: a case that waits for a
+# deadline with nothing to wake it reaches it. (Off a scheduled run the clock moves only when
+# the test advances it.)
+clock_moves: true
+
+# Calls of the parts it has that the world does not serve: each is left to the contract's
+# default that answers `Unsupported`, is written as that refusal where the trait requires the
+# method, or is a provided method built on calls that are.
+unserved:
+  - why: "files: the storage calls the contract added after the test world's files were built (vectored and flagged positional I/O, inode flags, encryption status, a ranged sync) are not modelled"
+    doors: [fs.read_at_with, fs.write_at_with, fs.file_flags, fs.encryption_policy, fs.encryption_key_status, fs.sync_file_range]
+  - why: "environment: a test world has no working directory of its own; its paths are mapped by its files part"
+    doors: [env.current_dir]
+  - why: "system calls: a VFIO container or device, and an IOMMUFD address space or map of a file, need a device bound to vfio-pci, which the device inventory does not model yet"
+    doors: [os.vfio_map_dma, os.vfio_unmap_dma, os.iommufd_map_file, os.vfio_device_dma_buf,
+            os.iommufd_ioas_alloc, os.vfio_bind_iommufd, os.vfio_attach_iommufd, os.vfio_device_info, os.vfio_region_info,
+            os.vfio_irq_info, os.vfio_set_irqs, os.vfio_unmask_irqs, os.vfio_device_reset]
+  - why: "system calls: an FPGA's port and its partial reconfiguration need a DFL device, which the device inventory does not model yet"
+    doors: [os.dfl_port_info, os.dfl_port_region_info, os.dfl_port_reset, os.dfl_port_set_irqs, os.dfl_fme_port_pr]
+  - why: "processes: the test process is the harness's, so its standard input is not the program's; a worker forked from it runs through the test world's own children (`w.children()`)"
+    doors: [processes.stdin, processes.fork_worker_by]
+  - why: "network: name resolution, the interface list and a card's facts beyond its driver's (`net.ethtool_drvinfo`, answered from the host model) are not in the host model: links, channels, rings, timestamping, RDMA, DCB and the hardware clock"
+    doors:
+      - net.resolve_by
+      - net.resolve_start
+      - net.resolve
+      - net.interfaces
+      - net.rtnl_getlink
+      - net.ethtool_channels
+      - net.ethtool_ring_sizes
+      - net.ethtool_ts_info
+      - net.rdma_sys_get
+      - net.rdma_dev_get
+      - net.dcb_get
+      - net.phc_open
+      - net.phc_gettime
+      - net.phc_offset
+
+# Calls the world serves that no case names. The contract's suite says which calls each of its
+# cases makes, so a call a case that runs here makes is covered and is not in this list.
+# `suite:` names a case of the suite that makes a call the suite's own measurement cannot see
+# (a method that tells no kernel anything), which the lane checks is listed, served and run
+# here.
+uncovered:
+  - why: "no case makes them: each shapes a slot's bytes before a send; the ring's own tests make each (`tests/contract/contract-tests/tests/world/ring.rs`)"
+    doors: [os.ring_fill_at, os.ring_set_len, os.ring_slot_bytes_mut]
+  - why: "made by the contract's positional-read case; the reader tells a kernel nothing itself, so the suite's measurement of its cases does not see it"
+    suite: [positional_shared]
+    doors: [fs.reader]
+  - why: "no case yet: the cycle counter is the contract's provided reading of `clock.now`, which the clock cases cover"
+    doors: [clock.ticks, clock.ticks_ordered, clock.tick_rate]
+  - why: "no case names these yet. The world answers each; the fault sweep makes `os.waitpid_wall` and `net.unix_seqpacket_accept`, but it checks an injected fault and not the call's own answer"
+    doors: [fs.reach, env.args_os, os.cpu_features, os.waitpid_wall, net.now, net.stats, net.unix_seqpacket_accept]
+  - why: "no case of the contract's suite names these yet; the world's own datagram tests and the fault sweep make each (`tests/contract/contract-tests/tests/world/datagrams.rs`), the `_by` forms by the contract's provided loop over the plain call"
+    doors: [os.poller_modify, os.poller_delete, net.tcp_socket, net.udp_connect, net.send_batch, net.socket_of, net.send_to_by, net.send_msg_by, net.send_batch_by]
+  - why: "no case of the contract's suite names these yet; the world's own signal tests make each but the alternate stack, which the fault sweep makes (`tests/contract/contract-tests/tests/world/signals.rs`)"
+    doors: [signals.disposition, signals.ignore, signals.tgkill, signals.pthread_sigmask, signals.sigaction, signals.sigaltstack]
+  - why: "no case of the contract's suite names these; the world's own tests of child processes make each (`tests/contract/contract-tests/tests/world/processes.rs`)"
+    doors: [os.prctl_set_pdeathsig, processes.exit]
+  - why: "no case of the contract's suite names it"
+    doors: [threads.condvar_notify_all, net.xdp_kick_rx]

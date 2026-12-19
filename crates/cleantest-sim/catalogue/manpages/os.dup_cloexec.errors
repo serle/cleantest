@@ -1,0 +1,10 @@
+# manpages-dev 6.17-1; sources: F_DUPFD_CLOEXEC.2const fcntl.2
+# calls: F_DUPFD_CLOEXEC.2const: F_DUPFD F_DUPFD_CLOEXEC; fcntl.2: fcntl
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	F_DUPFD_CLOEXEC.2const	arg is negative or is greater than the maximum allowable value (see the discussion of RLIMIT_NOFILE in getrlimit (2)).
+EMFILE/1	F_DUPFD_CLOEXEC.2const	The per-process limit on the number of open file descriptors has been reached.
+EACCES/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/1	fcntl.2	Operation is prohibited by locks held by other processes.
+EAGAIN/2	fcntl.2	The operation is prohibited because the file has been memory-mapped by another process.
+EBADF/1	fcntl.2	fd is not an open file descriptor
+EINVAL/2	fcntl.2	The value specified in op is not recognized by this kernel.

@@ -1,0 +1,5 @@
+thread 'goldens::bytes_as_hex' failed at tests/runner/runner-tests/tests/goldens.rs:251:6:
+---- goldens::bytes_as_hex (tests/runner/runner-tests/tests/goldens.rs:244 (inline)) ----
+failed: a value differs from its expectation
+  expect.head: expected the string "0000", got the bytes 00 00 00 00 00 00 00 00 (the value is bytes: write them as { $hex: "00 00 00 00 00 00 00 00" })
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::bytes_as_hex)'

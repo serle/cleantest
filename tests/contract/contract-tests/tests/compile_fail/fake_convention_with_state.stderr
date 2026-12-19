@@ -1,0 +1,29 @@
+error[E0277]: the convention `Word` holds state, so `answer` cannot make it
+  --> tests/compile_fail/fake_convention_with_state.rs:46:1
+   |
+46 | #[fake(entry = t::create)]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ write `.convention_with(|e| ..)` before `.run(..)`
+47 | extern "C" fn stateful(e: &Provider<'_>) -> Result<*mut c_void, NonZeroI32> {
+   |                                             ------ required by a bound introduced by this call
+   |
+help: the trait `Stateless` is not implemented for `Word`
+  --> tests/compile_fail/fake_convention_with_state.rs:37:1
+   |
+37 | pub struct Word(pub *mut c_int);
+   | ^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `Stateless`:
+             ByCode
+             CannotFail
+             MinusOneErrno
+             NegatedErrno
+             NullErrno
+   = note: required for `Word` to implement `cleantest_sim::provider::MadeByDefault`
+note: required by a bound in `cleantest_sim::provider::Answer::<'a, C>::run`
+  --> $WORKSPACE/crates/cleantest-sim/src/provider/answer.rs
+   |
+   | impl<'a, C: LibraryCall> Answer<'a, C, ByDefault> {
+...
+   |     pub fn run(self, body: impl FnOnce(&Provider<'_>) -> Result<C::Returned, NonZeroI32>) -> C::Returned
+   |     where
+   |         C::Fails: MadeByDefault,
+   |                   ^^^^^^^^^^^^^ required by this bound in `Answer::<'a, C>::run`

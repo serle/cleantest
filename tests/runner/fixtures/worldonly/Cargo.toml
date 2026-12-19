@@ -1,0 +1,28 @@
+[package]
+name = "worldonly"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# A library as a user writes one: production code takes the world from worldports and labels its
+# calls with `sites!`, and cleantest is a dev-dependency only. `cargo xtask prod-graph` holds its
+# normal graph to worldports with no `cleantest*` crate, and its release library to no cleantest
+# symbol and no site table.
+[dependencies]
+worldports = { workspace = true, features = ["std", "macros"] }
+worldports-host.workspace = true
+
+[dev-dependencies]
+cleantest = { path = "../../../../crates/cleantest" }
+
+[lints]
+workspace = true

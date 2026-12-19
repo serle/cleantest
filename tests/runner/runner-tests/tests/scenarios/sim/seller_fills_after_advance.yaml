@@ -1,0 +1,8 @@
+steps:
+  - place_sell: { price: 12.25, qty: 3 }
+    out: { id: 1, .. }
+  - clock.advance: 250ms
+  - buy: { qty: 1, limit: 12.50 }
+    out: [{ price: 12.25, qty: 1, .. }]
+  - expect: { asks: [{ qty: 2, .. }], .. }
+    consistently: { during: 1s, every: 250ms }

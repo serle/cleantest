@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # A hosted runner may have an RDMA card of its own; everything here runs on simulated ones.
+  DEVLIB_NO_DEVICES: 1
+
+# Every lane runs on simulated machines and cards. The suites on real cards need the cards named
+# (`CLEANTEST_<FAMILY>_RIG`) and are run by hand.
+
+jobs:
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny,cargo-hack
+      - run: cargo fetch --locked
+      - run: cargo xtask fmt
+      - run: cargo xtask clippy
+      - run: cargo xtask hack
+      - run: cargo xtask deny
+      - run: cargo xtask layercheck
+      - run: cargo xtask file-length
+      - run: cargo xtask private-paths
+      - run: cargo xtask readme-sync
+      - run: cargo xtask doc
+
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      # Some tests run cargo themselves, offline, so what they build from is fetched first.
+      - run: cargo fetch --locked
+      - run: cargo nextest run --workspace --all-features --profile ci
+      - run: cargo test --workspace --all-features --doc
+
+  msrv:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: cargo fetch --locked
+      - run: cargo xtask msrv
+
+  models:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install nightly --profile minimal --component miri,rust-src
+      - run: cargo fetch --locked
+      - run: cargo xtask loom
+      - run: cargo xtask miri

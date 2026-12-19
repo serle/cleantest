@@ -1,0 +1,199 @@
+# The rule's cases around a cut forced move and a blocked clock reader, as traces with small
+# plain numbers: idle_after (N) 2, force_after (M) 3, a forced move (F) of 3, a first step of 1,
+# a tick of 1. A trace is one interleaving; its comments say which property of the rule it shows
+# and what a rule without that property would decide instead.
+
+- name: a member that has paid its count leaves, also when it queues on the lock again
+  rule: &model { idle_after: 2, force_after: 3, forced: 3, first_step: 1, step_growth: half }
+  threads: 4                       # p1, p2, p3 poll one lock and store; 3 sleeps to 5
+  steps:
+    - block: [3, unnamed]
+    - next: 1                      # a peer's bytes at 1, which wake nobody
+    - work: [0, 3]
+    - work: [1, 3]
+    - work: [2, 3]
+    - expect: { forced: [1, 2] }   # cut at 1: 2 kept
+    - next: 5
+    - block: [1, named]            # p2 and p3 queue on the lock p1 holds
+    - block: [2, named]
+    - wake: [1, lock]              # p1 hands it to p2: p2 is waited for
+    - expect: stay
+    - work: [1, 3]                 # p2 pays its count
+    - block: [1, named]            # and queues again
+    - wake: [2, lock]
+    - expect: stay                 # p3 is waited for
+    - work: [2, 3]
+    - block: [2, named]
+    - wake: [1, lock]              # p2 again: it has paid, so it is not asked again
+    - expect: { forced: [3, 0] }   # a set that kept paid members would keep p2 and hold time here
+
+- name: a thread whose wait ends into a lock's queue is waited for
+  rule: *model
+  threads: 3                       # 0 works holding Q; 1 waits on a condition variable; 2 ticks
+  steps:
+    - block: [1, unnamed]
+    - block: [2, unnamed]
+    - next: 1
+    - work: [0, 3]
+    - expect: { forced: [1, 2] }
+    - wake: [2, event]             # the ticker wakes at the cut
+    - expect: stay
+    - wake: [1, thread]            # it notifies: the handler's wait has ended
+    - block: [1, named]            # and it queues on Q, never runnable in between here
+    - block: [2, unnamed]          # the ticker sleeps again
+    - next: 2
+    - expect: stay                 # the handler is still waited for
+    - spin: [0, 3]                 # until the others pass M while it is blocked
+    - expect: { forced: [2, 1] }
+
+- name: a quiet move of no length keeps what was left of a cut forced move
+  rule: *model
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 1
+    - work: [0, 3]
+    - expect: { forced: [1, 2] }
+    - wake: [1, event]
+    - block: [1, unnamed]          # the sleeper sleeps again: no longer waited for
+    - block: [0, unnamed]          # the worker settles: an advance of nothing
+    - expect: { quiet: 1 }         # no length: the 2 kept stays kept
+    - wake: [0, event]
+    - next: ~
+    - work: [0, 3]
+    - expect: { forced: [3, 0] }   # dropped, there would be nothing to force towards: stay
+
+- name: a woken thread blocked on a lock is still waited for
+  rule: *model
+  threads: 2                       # 0 polls and stores, taking the lock each pass; 1 sleeps to 1
+  steps:
+    - block: [1, unnamed]
+    - next: 1
+    - work: [0, 3]
+    - expect: { forced: [1, 2] }
+    - wake: [1, event]
+    - block: [1, named]            # the sleeper wants the lock the poller holds
+    - next: ~
+    - expect: stay
+    - work: [0, 2]
+    - expect: stay                 # a rule that let a blocked member go would go on here, and the sleeper would read 3
+    - wake: [1, lock]
+    - read: 1                      # it reads 1: on time
+    - end: 1
+    - expect: { forced: [3, 0] }
+
+- name: a woken clock reader is held to M, not to a look
+  rule: *model
+  threads: 2                       # 0 stores and yields; 1 reads the clock and sleeps to 1
+  steps:
+    - read: 1
+    - block: [1, unnamed]          # a reader in a wait that names no thread does not count
+    - next: 1
+    - work: [0, 3]
+    - expect: { forced: [1, 2] }
+    - wake: [1, event]
+    - next: ~
+    - read: 1
+    - spin: [1, 1]
+    - read: 1
+    - expect: stay                 # a rule that let a woken reader go at its look would go on here
+    - spin: [1, 2]
+    - expect: { forced: [3, 0] }
+
+- name: a thread the woken thread makes runnable is waited for
+  rule: *model
+  threads: 3                       # 0 works; 1 sleeps to 1, unparks 2 and ends
+  steps:
+    - block: [1, unnamed]
+    - block: [2, unnamed]
+    - next: 1
+    - work: [0, 3]
+    - expect: { forced: [1, 2] }
+    - wake: [1, event]
+    - wake: [2, thread]
+    - end: 1
+    - next: ~
+    - expect: stay                 # a rule that waited only for the woken thread would go on here
+    - read: 2                      # it reads 1
+    - work: [2, 3]
+    - expect: { forced: [3, 0] }
+
+- name: a forced move starts the steps again, so the quiet steps after it begin at the first step
+  rule: { idle_after: 2, force_after: 5, forced: 3, first_step: 1, step_growth: half }
+  threads: 2                       # 0 reads the clock and hints; 1 stores, then only polls
+  steps:
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - expect: { forced: [3, 0] }
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - read: 0
+    - spin: [0, 1]
+    - work: [1, 1]
+    - expect: { forced: [6, 0] }
+    - spin: [1, 4]                 # the worker only polls now
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 7 }         # steps not started again would step from 0: half of 6, to 9
+    - spin: [1, 2]
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 8 }
+
+- name: a clock reader blocked on a join holds no time back
+  rule: *model
+  threads: 2                       # 0 reads the clock and joins 1; 1 stores
+  steps:
+    - read: 0
+    - block: [0, named]
+    - next: 5
+    - work: [1, 3]
+    - expect: { forced: [3, 0] }
+    - work: [1, 2]
+    - expect: stay
+    - work: [1, 1]
+    - expect: { forced: [5, 1] }   # up to the event: a rule that counted it would stop one tick short
+
+- name: after a cut one tick short, each clock reader owes a look and a spin point
+  rule: *model
+  threads: 2                       # 0 reads the clock and hints; 1 stores
+  steps:
+    - read: 0
+    - next: 2
+    - spin: [0, 1]
+    - read: 0
+    - spin: [0, 1]
+    - read: 0
+    - spin: [0, 1]
+    - read: 0
+    - work: [1, 3]
+    - expect: { forced_short: [1, 2] }
+    - work: [1, 1]
+    - expect: stay                 # the reader has not looked; a rule that did not wait for it would go on
+    - read: 0
+    - expect: stay                 # looked, and no spin point since
+    - spin: [0, 1]
+    - expect: { forced: [2, 1] }

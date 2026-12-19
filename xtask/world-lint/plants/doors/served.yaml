@@ -1,0 +1,5 @@
+# The planted world's declaration: `net` is absent, and nothing else is named, so every call
+# the source does not serve and every served call with no case is a finding.
+absent:
+  - { part: net, why: "the planted world has no network" }
+clock_moves: false

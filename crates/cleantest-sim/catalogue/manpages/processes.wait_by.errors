@@ -1,0 +1,14 @@
+# manpages-dev 6.17-1; sources: wait.2 poll.2
+# calls: wait.2: wait waitpid waitid; poll.2: poll ppoll
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	wait.2	The PID file descriptor specified in id is nonblocking and the process that it refers to has not terminated.
+ECHILD/1	wait.2	(for wait ()) The calling process does not have any unwaited-for children.
+ECHILD/2	wait.2	(for waitpid () or waitid ()) The process specified by pid ( waitpid ()) or idtype and id ( waitid ()) does not exist or is not a child of the calling process. (This can happen for one's own child if the action for SIGCHLD is set to SIG_IGN . See also the Linux~Notes section about threads.)
+EINTR/1	wait.2	WNOHANG was not set and an unblocked signal or a SIGCHLD was caught; see signal (7).
+EINVAL/1	wait.2	The options argument was invalid.
+ESRCH/1	wait.2	(for wait () or waitpid ()) pid is equal to INT_MIN .
+EFAULT/1	poll.2	fds points outside the process's accessible address space. The array given as argument was not contained in the calling program's address space.
+EINTR/2	poll.2	A signal occurred before any requested event; see signal (7).
+EINVAL/2	poll.2	The nfds value exceeds the RLIMIT_NOFILE value.
+EINVAL/3	poll.2	( ppoll ()) The timeout value expressed in *tmo_p is invalid (negative).
+ENOMEM/1	poll.2	Unable to allocate memory for kernel data structures.

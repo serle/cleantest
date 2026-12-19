@@ -1,0 +1,3 @@
+# manpages-dev 6.17-1; sources: geteuid.2
+# calls: geteuid.2: getuid geteuid
+# errno/condition<TAB>page<TAB>the page's text for that condition

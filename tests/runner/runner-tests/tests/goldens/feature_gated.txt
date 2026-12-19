@@ -1,0 +1,5 @@
+thread 'goldens::feature_gated' failed at tests/runner/runner-tests/tests/goldens.rs:411:5:
+---- goldens::feature_gated (tests/runner/runner-tests/tests/goldens.rs:411 (inline)) ----
+failed: a value differs from its expectation
+  strikes[1]: expected 5100, got 5050
+reproduce: RUSTFLAGS='--cfg dst' cargo nextest run -p runner-tests --features gated -E 'binary_id(runner-tests::runner) & test(=goldens::feature_gated)'

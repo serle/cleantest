@@ -1,0 +1,4 @@
+# manpages-dev 6.17-1; sources: uname.2
+# calls: uname.2: uname
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	uname.2	buf is not valid.

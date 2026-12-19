@@ -1,0 +1,5 @@
+thread 'goldens::invariant' failed at tests/runner/runner-tests/tests/goldens.rs:58:6:
+---- goldens::invariant (tests/runner/runner-tests/tests/goldens.rs:50 (inline)) ----
+failed: an invariant broke
+  at sut: invariant range_is_ordered broke: min 10 > max -10
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::invariant)'

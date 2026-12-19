@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: memfd_create.2
+# calls: memfd_create.2: memfd_create
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	memfd_create.2	The address in name points to invalid memory.
+EINVAL/1	memfd_create.2	flags included unknown bits.
+EINVAL/2	memfd_create.2	name was too long. (The limit is 249 bytes, excluding the terminating null byte.)
+EINVAL/3	memfd_create.2	Both MFD_HUGETLB and MFD_ALLOW_SEALING were specified in flags .
+EMFILE/1	memfd_create.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	memfd_create.2	The system-wide limit on the total number of open files has been reached.
+ENOMEM/1	memfd_create.2	There was insufficient memory to create a new anonymous file.
+EPERM/1	memfd_create.2	The MFD_HUGETLB flag was specified, but the caller was not privileged (did not have the CAP_IPC_LOCK capability) and is not a member of the hugetlb_shm_group group; see the description of /proc/sys/vm/hugetlb_shm_group in proc_sys_vm (5).

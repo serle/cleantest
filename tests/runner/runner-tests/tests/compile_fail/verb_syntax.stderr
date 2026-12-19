@@ -1,0 +1,155 @@
+error: `#[verb]` `new` has no `self`: a function of `Shapes`, not a step (a scenario's start is `sut:`, or `.with_sut(..)`); remove `#[verb]`
+  --> tests/compile_fail/verb_syntax.rs:60:12
+   |
+60 |     pub fn new() -> Self { //~ `new` has no `self`: a function of `Shapes`, not a step
+   |            ^^^
+
+error: `#[verb]` `finish` cannot be a step of `Shapes`: it takes `self`, and an ordinary SUT's value lives through its scenario; a step that consumes the value or moves it to another type is a typestate's (`#[sut(states = ..)]`); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:64:12
+   |
+64 |     pub fn finish(self) -> u32 { //~ it takes `self`
+   |            ^^^^^^
+
+error: `#[verb]` `pinned` cannot be a step of `Shapes`: its receiver is `self: Pin<&mut Self>`, which a step cannot lend (a step calls a verb on `&self` or `&mut self`); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:68:12
+   |
+68 |     pub fn pinned(self: Pin<&mut Self>) {} //~ its receiver is `self: Pin<&mut Self>`
+   |            ^^^^^^
+
+error: `#[verb]` `shared` cannot be a step of `Shapes`: its receiver is `self: Arc<Self>`, which a step cannot lend (a step calls a verb on `&self` or `&mut self`); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:70:12
+   |
+70 |     pub fn shared(self: Arc<Self>) -> u32 { //~ its receiver is `self: Arc<Self>`
+   |            ^^^^^^
+
+error: `#[verb]` `boxed_self` cannot be a step of `Shapes`: its receiver is `self: Box<Self>`, which a step cannot lend (a step calls a verb on `&self` or `&mut self`); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:74:12
+   |
+74 |     pub fn boxed_self(self: Box<Self>) {} //~ its receiver is `self: Box<Self>`
+   |            ^^^^^^^^^^
+
+error: `#[verb]` `find` cannot be a step of `Shapes`: its argument `name` is `Option<&str>`, which holds a borrow, so a step cannot own it; change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:76:12
+   |
+76 |     pub fn find(&self, name: Option<&str>) -> u32 { //~ its argument `name` is `Option<&str>`, which holds a borrow
+   |            ^^^^
+
+error: `#[verb]` `on` cannot be a step of `Shapes`: its argument `f` is `&dyn Fn(u32)`, a trait object, which no script can write (perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:80:12
+   |
+80 |     pub fn on(&mut self, f: &dyn Fn(u32)) { //~ its argument `f` is `&dyn Fn(u32)`, a trait object
+   |            ^^
+
+error: `#[verb]` `on_box` cannot be a step of `Shapes`: its argument `f` is `Box<dyn Fn(u32)>`, a trait object, which no script can write (perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:84:12
+   |
+84 |     pub fn on_box(&mut self, f: Box<dyn Fn(u32)>) { //~ its argument `f` is `Box<dyn Fn(u32)>`, a trait object
+   |            ^^^^^^
+
+error: `#[verb]` `on_fn` cannot be a step of `Shapes`: its argument `f` is `fn(u32)`, a function, which no script can write (perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:88:12
+   |
+88 |     pub fn on_fn(&mut self, f: fn(u32)) { //~ its argument `f` is `fn(u32)`, a function
+   |            ^^^^^
+
+error: `#[verb]` `on_impl` cannot be a step of `Shapes`: its argument `f` is an `impl Trait`, which has no type a step can store (a function is not data: perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:92:12
+   |
+92 |     pub fn on_impl(&mut self, f: impl Fn(u32)) { //~ its argument `f` is an `impl Trait`
+   |            ^^^^^^^
+
+error: `#[verb]` `on_ref_impl` cannot be a step of `Shapes`: its argument `f` is an `impl Trait`, which has no type a step can store (a function is not data: perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/verb_syntax.rs:96:12
+   |
+96 |     pub fn on_ref_impl(&mut self, f: &impl Fn(u32)) { //~ its argument `f` is an `impl Trait`
+   |            ^^^^^^^^^^^
+
+error: `#[verb]` `generic` cannot be a step of `Shapes`: it is generic, and a step stores each argument by its type; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:100:12
+    |
+100 |     pub fn generic<T: Into<u32>>(&mut self, x: T) { //~ it is generic
+    |            ^^^^^^^
+
+error: `#[verb]` `two_wild` cannot be a step of `Shapes`: its argument 2 has no name, and a step of several arguments names each (`{ a: 1, b: 2 }`); change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:104:12
+    |
+104 |     pub fn two_wild(&mut self, a: u32, _: u32) { //~ its argument 2 has no name
+    |            ^^^^^^^^
+
+error: `#[verb]` `raw` cannot be a step of `Shapes`: its argument `p` is `*const u8`, a pointer, which no script can write; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:108:12
+    |
+108 |     pub fn raw(&mut self, p: *const u8) { //~ its argument `p` is `*const u8`, a pointer
+    |            ^^^
+
+error: `#[verb]` `iter` cannot be a step of `Shapes`: it returns an `impl Trait`, which no report can show; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:112:12
+    |
+112 |     pub fn iter(&self) -> impl Iterator<Item = &u8> + '_ { //~ it returns an `impl Trait`
+    |            ^^^^
+
+error: `#[verb]` `io` cannot be a step of `Shapes`: its `Result` is an alias, which hides the refusal type: write `Result<T, E>` in full; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:116:12
+    |
+116 |     pub fn io(&mut self) -> io::Result<u32> { //~ its `Result` is an alias
+    |            ^^
+
+error: `#[verb]` `try_self` cannot be a step of `Shapes`: it takes `self`, and an ordinary SUT's value lives through its scenario; a step that consumes the value or moves it to another type is a typestate's (`#[sut(states = ..)]`); change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:120:12
+    |
+120 |     pub fn try_self(self) -> Result<Self, Refused> { //~ it takes `self`
+    |            ^^^^^^^^
+
+error: `#[verb]` `tag` cannot be a step of `Shapes`: its argument `what` is `&'static str`, a borrow that must outlive the step, and a step lends its argument for the call only: take `&str`; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:124:12
+    |
+124 |     pub fn tag(&mut self, what: &'static str) { //~ its argument `what` is `&'static str`, a borrow that must outlive the step
+    |            ^^^
+
+error: `#[verb]` `danger` cannot be a step of `Shapes`: an `unsafe fn` needs its caller's proof, which a script cannot give; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:128:19
+    |
+128 |     pub unsafe fn danger(&mut self) {} //~ an `unsafe fn`
+    |                   ^^^^^^
+
+error: `#[verb]` `expect` cannot be a step of `Shapes`: `expect` is a word of the scenario language (`- expect:` is a checkpoint), so a step naming it is read as that word, never as this method. A step's name is its method's name (no key renames a step), so remove `#[verb]` and make this call from a step in code
+   --> tests/compile_fail/verb_syntax.rs:130:12
+    |
+130 |     pub fn expect(&self, why: String) -> u32 { //~ `expect` is a word of the scenario language
+    |            ^^^^^^
+
+error: `#[verb]` `out` cannot be a step of `Shapes`: `out` is a word of the scenario language (`out:` is a step's output), so a step naming it is read as that word, never as this method. A step's name is its method's name (no key renames a step), so remove `#[verb]` and make this call from a step in code
+   --> tests/compile_fail/verb_syntax.rs:134:12
+    |
+134 |     pub fn out(&self) -> u32 { //~ `out` is a word of the scenario language
+    |            ^^^
+
+error: `#[verb]` `never` cannot be a step of `Shapes`: it never returns, so a step has no outcome to show; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:138:12
+    |
+138 |     pub fn never(&self) -> ! { //~ it never returns
+    |            ^^^^^
+
+error: `#[verb]` `push` cannot be a step of `GRing`: its argument `x` names a parameter of the impl, and the step enum `#[sut]` writes is not generic over it; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:151:12
+    |
+151 |     pub fn push(&mut self, x: T) { //~ its argument `x` names a parameter of the impl
+    |            ^^^^
+
+error: `#[verb]` `world` cannot be a step of `Pacer`: its output names the world `W`, which is the SUT's door to the outside and never a step's value; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:166:12
+    |
+166 |     pub fn world(&self) -> &W { //~ its output names the world `W`
+    |            ^^^^^
+
+error: `#[verb]` `join` cannot be a step of `Pacer`: its argument `_w` names the world `W`, which is the SUT's door to the outside and never a step's value; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:170:12
+    |
+170 |     pub fn join(&mut self, _w: &W) {} //~ its argument `_w` names the world `W`
+    |            ^^^^
+
+error: `#[verb]` `swap` cannot be a step of `View`: its argument `b` borrows for `'a`, the type's own lifetime, which no step's value lives for; change the signature, or remove `#[verb]` and leave the method unscripted
+   --> tests/compile_fail/verb_syntax.rs:180:12
+    |
+180 |     pub fn swap(&mut self, b: &'a [u8]) { //~ its argument `b` borrows for `'a`
+    |            ^^^^

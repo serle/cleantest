@@ -1,0 +1,29 @@
+[package]
+name = "coexist"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# A test binary holding both fork-server constructors: cleantest's (`enable!`, for isolated tests)
+# and worldports-host's (`enable_workers!`, for `Host`'s workers). It lives apart from the runner's
+# tier binary, so that binary's isolated tests see only cleantest's own server start (the static
+# lane's check), and this one shows the two constructors sharing one server.
+[dev-dependencies]
+cleantest = { path = "../../../../crates/cleantest" }
+worldports = { workspace = true, features = ["std"] }
+worldports-host.workspace = true
+forkserver.workspace = true
+childsafe.workspace = true
+libc.workspace = true
+
+[lints]
+workspace = true

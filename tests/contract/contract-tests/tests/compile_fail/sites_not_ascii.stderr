@@ -1,0 +1,5 @@
+error: `sauvé` is not ASCII: a test names a site in its own data (a fault on `quotes.save`), so a site takes ASCII letters, digits and `_`
+ --> tests/compile_fail/sites_not_ascii.rs:6:10
+  |
+6 |     desk.sauvé: fs.sync_all, //~ `sauvé` is not ASCII
+  |          ^^^^^

@@ -1,0 +1,14 @@
+# manpages-dev 6.17-1; sources: munlockall.2
+# calls: munlockall.2: mlock mlock2 munlock mlockall munlockall
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	munlockall.2	( mlock (), mlock2 (), and munlock ()) Some or all of the specified address range could not be locked.
+EINVAL/1	munlockall.2	( mlock (), mlock2 (), and munlock ()) The result of the addition addr + size was less than addr (e.g., the addition may have resulted in an overflow).
+EINVAL/2	munlockall.2	( mlock2 ()) Unknown flags were specified.
+EINVAL/3	munlockall.2	( mlockall ()) Unknown flags were specified or MCL_ONFAULT was specified without either MCL_FUTURE or MCL_CURRENT .
+EINVAL/4	munlockall.2	(Not on Linux) addr was not a multiple of the page size.
+ENOMEM/1	munlockall.2	( mlock (), mlock2 (), and munlock ()) Some of the specified address range does not correspond to mapped pages in the address space of the process.
+ENOMEM/2	munlockall.2	( mlock (), mlock2 (), and munlock ()) Locking or unlocking a region would result in the total number of mappings with distinct attributes (e.g., locked versus unlocked) exceeding the allowed maximum. (For example, unlocking a range in the middle of a currently locked mapping would result in three mappings: two locked mappings at each end and an unlocked mapping in the middle.)
+ENOMEM/3	munlockall.2	(Linux 2.6.9 and later) the caller had a nonzero RLIMIT_MEMLOCK soft resource limit, but tried to lock more memory than the limit permitted. This limit is not enforced if the process is privileged ( CAP_IPC_LOCK ).
+ENOMEM/4	munlockall.2	(Linux 2.4 and earlier) the calling process tried to lock more than half of RAM.
+EPERM/1	munlockall.2	The caller is not privileged, but needs privilege ( CAP_IPC_LOCK ) to perform the requested operation.
+EPERM/2	munlockall.2	( munlockall ()) (Linux 2.6.8 and earlier) The caller was not privileged ( CAP_IPC_LOCK ).

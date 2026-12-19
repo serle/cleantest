@@ -1,0 +1,5 @@
+thread 'goldens::mismatch' failed at tests/runner/runner-tests/tests/goldens.rs:32:84:
+---- goldens::mismatch (tests/runner/runner-tests/tests/goldens.rs:32 (inline)) ----
+failed: a value differs from its expectation
+  expect.strikes[1]: expected 5100, got 5050
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::mismatch)'

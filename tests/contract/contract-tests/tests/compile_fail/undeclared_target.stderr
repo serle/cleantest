@@ -1,0 +1,76 @@
+warning: unused import: `invariants`
+ --> tests/compile_fail/undeclared_target.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `Probe<Spare>` is not one of the states of `AnyProbe`
+  --> tests/compile_fail/undeclared_target.rs:6:17
+   |
+ 6 | #[sut(states = [Raw, Calibrated])]
+   |                 ^^^ a `#[sut]` block of this state moves the value to a state outside the combinations
+   |
+help: the trait `cleantest_contract::__private::typestate::Declares<Probe<Spare>>` is not implemented for `AnyProbe`
+  --> tests/compile_fail/undeclared_target.rs:6:1
+   |
+ 6 | #[sut(states = [Raw, Calibrated])]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: add its values to the struct's `#[sut(states ..)]`, or remove the verb's `#[verb]`
+help: `AnyProbe` implements trait `cleantest_contract::__private::typestate::Declares<T>`
+  --> tests/compile_fail/undeclared_target.rs:6:1
+   |
+ 6 | #[sut(states = [Raw, Calibrated])]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `cleantest_contract::__private::typestate::Declares<Probe<Calibrated>>`
+   | `cleantest_contract::__private::typestate::Declares<Probe<Raw>>`
+note: required for `Probe<Raw>` to implement `cleantest_contract::__private::typestate::StateBlock<AnyProbe, 0, 0, 0>`
+  --> tests/compile_fail/undeclared_target.rs:10:1
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn spare(self) -> Probe<Spare> { Probe { offset: self.offset, _s: PhantomData } } }
+   | ^^^^^^^^^^^^^      ^^^^^^^^^^
+   | |
+   | unsatisfied trait bound introduced here
+note: required by a bound in `cleantest_contract::__private::typestate::Present::<S, M, MASK, PART, SUB>::fns`
+  --> $WORKSPACE/crates/cleantest-report/src/__private/typestate/blocks.rs
+   |
+   | impl<S, M, const MASK: u32, const PART: u32, const SUB: u32> Present<S, M, MASK, PART, SUB> {
+...
+   |     pub fn fns(&self) -> Fns<S, M>
+   |     where
+   |         S: StateBlock<M, MASK, PART, SUB>,
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Present::<S, M, MASK, PART, SUB>::fns`
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Probe<Spare>` is not a combination of the typestate's declared values
+  --> tests/compile_fail/undeclared_target.rs:10:63
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn spare(self) -> Probe<Spare> { Probe { offset: self.offset, _s: PhantomData } } }
+   |                                                               ^^^^^^^^^^^^ not one of the values the struct's `#[sut(states ..)]` or `kinds(..)` lists for this parameter
+   |
+help: the trait `cleantest_contract::__private::typestate::Holds<0>` is not implemented for `Probe<Spare>`
+  --> tests/compile_fail/undeclared_target.rs:8:1
+   |
+ 8 | pub struct Probe<S> { offset: f64, _s: PhantomData<S> }
+   | ^^^^^^^^^^^^^^^^^^^
+   = note: add the value to its parameter's array in the struct's attribute (`states(..)` for a state, `kinds(..)` for a kind the scenarios script), or remove the verb's `#[verb]`
+help: the following other types implement trait `cleantest_contract::__private::typestate::Holds<POS>`
+  --> tests/compile_fail/undeclared_target.rs:6:1
+   |
+ 6 | #[sut(states = [Raw, Calibrated])]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `Probe<Calibrated>`
+   | `Probe<Raw>`
+note: required by a bound in `_::__cleantest_holds`
+  --> tests/compile_fail/undeclared_target.rs:10:1
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn spare(self) -> Probe<Spare> { Probe { offset: self.offset, _s: PhantomData } } }
+   | ^^^^^^^^^^^^^ required by this bound in `__cleantest_holds`
+   |
+  ::: $WORKSPACE/crates/cleantest-contract/src/macros.rs
+   |
+   |     ([$($item:tt)*] [$($attr:tt)*] [$($given:tt)*]) => { $crate::__sut_expand! { [$($attr)*] $($given)* } };
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

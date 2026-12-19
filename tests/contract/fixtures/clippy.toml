@@ -1,0 +1,12 @@
+# The fixtures' clippy configuration: clippy reads the nearest clippy.toml above a crate, so this
+# file, not the root one, applies to every fixture below it (a fixture with its own clippy.toml
+# repeats these lines). Clippy treats every source under the workspace's top-level `tests/` as
+# test code, library targets included, so the root's `allow-*-in-tests = true` would switch the
+# restriction lints off in fixture libraries, which are written as production code; a fixture's
+# own tests follow the same lints (`expect` stating the invariant, not `unwrap`). The root
+# file sets nothing else, so nothing else needs repeating. `cargo xtask fixture-lints` plants a
+# probe under each fixture's configuration and fails if a lint goes quiet.
+allow-unwrap-in-tests = false
+allow-expect-in-tests = false
+allow-print-in-tests = false
+allow-dbg-in-tests = false

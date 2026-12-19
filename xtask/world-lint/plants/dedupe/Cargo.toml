@@ -1,0 +1,7 @@
+# A planted SUT that reaches a crate twice: under a world end, where the walk skips it, and
+# directly. The crate depends on `socket2` (wrapped), so the check must refuse it on the direct
+# edge, which `cargo tree` prints bare (`(*)`) unless it runs with `--no-dedupe`
+# (`cargo xtask world-lint --plants`). Read from a copy under the target directory.
+[workspace]
+members = ["world", "shared", "sut"]
+resolver = "3"

@@ -1,0 +1,10 @@
+$ cargo cleantest coverage
+library: desk
+binaries: [desk/links, desk/machine, desk/processes, desk/race, desk/sweeps]
+sites:
+  declared: { count: 3, calls: 2, points: 1 }
+  hit: { count: 3, of: 3, never: [] }
+  armed: { count: 2, of: 2, never: [] }
+pairs:
+  reached: { count: 33, of: 33 }
+  not reached: {}

@@ -1,0 +1,2 @@
+runner-tests::runner	guide_skip::an_spx_price_on_the_fpga	skip	no FPGA card on this host
+runner-tests::runner	guide_skip::a_scenario_that_needs_the_fpga	requires	requires fpga, which this host lacks

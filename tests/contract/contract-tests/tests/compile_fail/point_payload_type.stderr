@@ -1,0 +1,5 @@
+error: a payload point names one type, its payload's: `point(QuoteBatch)`
+ --> tests/compile_fail/point_payload_type.rs:6:34
+  |
+6 |         desk.before_quote: point(u64, u32), //~ a payload point names one type
+  |                                  ^^^^^^^^

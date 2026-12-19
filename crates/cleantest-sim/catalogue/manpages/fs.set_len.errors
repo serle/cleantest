@@ -1,0 +1,24 @@
+# manpages-dev 6.17-1; sources: truncate.2
+# calls: truncate.2: truncate ftruncate
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	truncate.2	Search permission is denied for a component of the path prefix, or the named file is not writable by the user. (See also path_resolution (7).)
+EFAULT/1	truncate.2	The argument path points outside the process's allocated address space.
+EFBIG/1	truncate.2	The argument length is larger than the maximum file size. (XSI)
+EINTR/1	truncate.2	While blocked waiting to complete, the call was interrupted by a signal handler; see fcntl (2) and signal (7).
+EINVAL/1	truncate.2	The argument length is negative or larger than the maximum file size.
+EIO/1	truncate.2	An I/O error occurred updating the inode.
+EISDIR/1	truncate.2	The named file is a directory.
+ELOOP/1	truncate.2	Too many symbolic links were encountered in translating the pathname.
+ENAMETOOLONG/1	truncate.2	A component of a pathname exceeded 255 characters, or an entire pathname exceeded 1023 characters.
+ENOENT/1	truncate.2	The named file does not exist.
+ENOTDIR/1	truncate.2	A component of the path prefix is not a directory.
+EPERM/1	truncate.2	The underlying filesystem does not support extending a file beyond its current size.
+EPERM/2	truncate.2	The operation was prevented by a file seal; see fcntl (2).
+EROFS/1	truncate.2	The named file resides on a read-only filesystem.
+ETXTBSY/1	truncate.2	The file is an executable file that is being executed.
+EBADF/1	truncate.2	fd is not a valid file descriptor.
+EBADF/2	truncate.2	fd is not open for writing.
+EINVAL/2	truncate.2	fd is not open for writing.
+EINVAL/3	truncate.2	fd does not reference a regular file or a POSIX shared memory object.
+EINVAL/4	truncate.2	The file descriptor fd is not open for writing. POSIX permits, and portable applications should handle, either error for this case. (Linux produces EINVAL .)
+EBADF/3	truncate.2	The file descriptor fd is not open for writing. POSIX permits, and portable applications should handle, either error for this case. (Linux produces EINVAL .)

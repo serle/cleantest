@@ -1,0 +1,6 @@
+# manpages-dev 6.17-1; sources: kill.2
+# calls: kill.2: kill
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	kill.2	An invalid signal was specified.
+EPERM/1	kill.2	The calling process does not have permission to send the signal to any of the target processes.
+ESRCH/1	kill.2	The target process or process group does not exist. Note that an existing process might be a zombie, a process that has terminated execution, but has not yet been wait (2)ed for.

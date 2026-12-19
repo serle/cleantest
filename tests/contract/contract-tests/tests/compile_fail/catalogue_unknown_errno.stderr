@@ -1,0 +1,26 @@
+error[E0425]: cannot find value `EBADFS` in module `::cleantest_contract::__private::catalogue::errno`
+  --> tests/compile_fail/catalogue_unknown_errno.rs:12:41
+   |
+12 |     fs.sync_all: { environmental: [EIO, EBADFS] }, //~ cannot find value `EBADFS`
+   |                                         ^^^^^^ not found in `::cleantest_contract::__private::catalogue::errno`
+   |
+note: similarly named constant `EBADF` defined here
+  --> $WORKSPACE/crates/cleantest-sim/src/catalogue/errno.rs
+   |
+   |               pub const $name: i32 = libc::$name;
+   |               ^^^^^^^^^^^^^^^^^^^^
+...
+   | / errnos! {
+   | |     E2BIG EACCES EAGAIN EBUSY EDQUOT EEXIST EFBIG EINTR EINVAL EIO EISDIR ELOOP EMFILE EMLINK
+   | |     ENAMETOOLONG ENFILE ENODATA ENODEV ENOENT ENOLCK ENOMEM ENOSPC ENOSYS ENOTDIR ENOTEMPTY ENOTSUP
+   | |     ENXIO EOPNOTSUPP EOVERFLOW EPERM ERANGE EROFS ESTALE ETXTBSY EWOULDBLOCK EXDEV EBADF EFAULT
+...  |
+   | |     ERESTARTNOINTR = 513
+   | | }
+   | |_- in this macro invocation
+   = note: this error originates in the macro `errnos` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: a constant with a similar name exists
+   |
+12 -     fs.sync_all: { environmental: [EIO, EBADFS] }, //~ cannot find value `EBADFS`
+12 +     fs.sync_all: { environmental: [EIO, EBADF] }, //~ cannot find value `EBADFS`
+   |

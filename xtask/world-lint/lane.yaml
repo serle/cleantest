@@ -1,0 +1,131 @@
+# `cargo xtask world-lint` over cleantest's own workspace.
+#
+# A consumer runs the same lane over its workspace with its own lane file:
+#   cargo run --manifest-path <cleantest>/xtask/Cargo.toml -- \
+#     --manifest-path <consumer>/Cargo.toml world-lint --config <consumer>/world-lint.yaml
+# and reads the shipped deny-list (`clippy.toml` here), exclusions and allowlist from this folder.
+
+# Every crate tested through cleantest is a SUT; here, the sample SUTs and the world-only library.
+# Their production code (library and binaries, default features, no `cfg(test)`) is linted and
+# scanned.
+suts: [programs, worldonly]
+
+# The world's own crates: the production world (`Host`) lives in `worldports-host`, and the test
+# world (`SimWorld`) in `cleantest-sim` over `cleantest-process`, behind `cleantest-contract` and
+# the `cleantest-report` it re-exports, the only code allowed to make the denied calls
+# (no other module is exempt). The dependency walk ends
+# here, and these crates are never scanned. `cleantest-process` is on the list for two reasons:
+# it holds the kernel calls the test world's parts are
+# built on, and it holds the run process (`run`), which makes its calls around every world on
+# purpose: the binary started again under a system-call filter, with two `syscall` instructions
+# of its own, so that any call the program makes that its parent does not serve is trapped and
+# named at run time. Its tests hold that code to account, and `run_process:` below lists each
+# kernel call it makes.
+# The contract itself, `worldports`, is not one: it is
+# to make no call (`deny(unsafe_code)`, and no libc; `contract_calls:` names the few it makes),
+# so the walk reads it like any dependency
+# (`pure` on the allowlist, its own dependencies walked wherever a SUT reaches it), and a
+# dependency that reaches the kernel added to it fails the lane instead of passing as the world's.
+world: [worldports-host, cleantest-contract, cleantest-report, cleantest-process, cleantest-sim]
+
+# The contract crates, which are to make no call: each is linted with the generated list like a
+# SUT, from a copy of the resolved release with every feature on, so a call that crept into one
+# fails the lane.
+contract: [worldports]
+
+# The calls `worldports` makes all the same, each file and call with its reason. They are of two
+# kinds: the conformance suite's simulator cases, which make a call around the world on purpose
+# for a simulator to trap, with the suite's watchdog; and two places where the contract's own
+# code asks the process a question. An entry that names no call fails the lane.
+contract_calls:
+  - crate: worldports
+    file: src/conformance/sim.rs
+    calls: [std::thread::spawn, std::sync::Condvar::wait_timeout_while]
+    why: "the conformance suite's watchdog: a thread of the test process, on real time, that ends a simulator case whose run does not report within its bound; it is the suite's harness, and no SUT runs it"
+  - crate: worldports
+    file: src/conformance/sim_trap.rs
+    calls: [std::thread::spawn, std::time::Instant::now, std::time::Instant::elapsed, std::io::stdin]
+    why: "the trap cases' programs: each makes one call around the world on purpose, which a simulator must trap and name"
+  - crate: worldports
+    file: src/conformance/sim_waits.rs
+    calls: [std::process::Command::new, std::process::Command::status]
+    why: "the fork-refused case's program: it starts a process around the world on purpose, which a scheduled world must refuse"
+  - crate: worldports
+    file: src/world/processes/none.rs
+    calls: [std::process::exit]
+    why: "`NoProcesses::exit`: a world with no processes part still ends its process, and the stand-in has only std to do it with"
+  - crate: worldports
+    file: src/world/ring/claims.rs
+    calls: [std::process::id]
+    why: "a ring's claims remember which process made the latest ring, so a claim dropped in a forked child is not reported as lost; the contract reads the process id itself there, in a debug check and at a ring's making"
+
+# Adapter crates (`cleantest-<lib>`, one per library): each wraps a library behind a world door
+# (`cleantest-quinn`'s `WorldRuntime`), so a runtime crate's kernel features (tokio's
+# `net`, `time`, ...) may reach a SUT through one, and the dependency walk ends there. None in
+# this workspace yet.
+adapters: []
+
+# SUTs whose graph turns on a runtime crate's kernel features outside an adapter crate, each
+# cleared by an `nm` proof: its release binary `bin` instantiates none of the crate's entry
+# points (`allowlist.yaml`). None in this workspace: the sample turns on tokio's `time` only
+# through `worldports-host` (`Host<TokioClock>`), a world crate.
+nm_proofs: []
+
+# Provider crates with a simulated-library module; none in this workspace.
+providers: []
+
+# The sample snippet the README quotes must be an excerpt of the generated list.
+excerpts: [tests/runner/fixtures/programs/clippy.toml]
+
+# cleantest's own CI regenerates the list and fails on any difference.
+regen: true
+
+# The door-pair check. What there is to answer is not written here: it is worldports' own table
+# of every part's methods, for the release this workspace builds on.
+doors:
+  sim_src: crates/cleantest-sim/src
+  # `impl World for SimWorld`: the type it names for a part says whose the part is.
+  world: world/contract.rs
+  # `SimKernel`, which `Host`'s typed parts run over in a test world, and its `ADMITTED` list.
+  kernel: [os/kernel]
+  # What the test world does not serve, and what it serves with no case yet, each with its reason.
+  served: crates/cleantest-sim/served.yaml
+  cases:
+    - tests/contract/contract-tests/tests/world
+    - tests/contract/contract-tests/tests/clock.rs
+  # Where each part's own type answers its trait, with the helpers its methods call.
+  parts:
+    - { part: clock, sim: [clock/sim] }
+    - { part: fs, sim: [fs] }
+    - { part: env, sim: [env.rs] }
+    - { part: os, sim: [os] }
+    - { part: net, sim: [sockets.rs] }
+    - { part: signals, sim: [signals.rs] }
+    - { part: processes, sim: [processes.rs] }
+    - { part: shm, sim: [shm] }
+    - { part: loader, sim: [loader.rs] }
+    - { part: threads, sim: [threads] }
+
+# The run process (`cleantest-process`'s `run`) is never linted like a SUT: it makes its calls
+# around every world on purpose. It is held to this list instead: each file names every call it
+# makes to the kernel by path (`libc::`, the crate's `kernel::` and `sys::` wrappers, `asm!`),
+# with the reason. A call not listed fails the lane, and so does a listed call no longer made.
+run_process:
+  dir: crates/cleantest-process/src/run
+  calls:
+    - file: entry.rs
+      calls: [kernel::fstat, kernel::futex_wait, kernel::futex_wake, kernel::getppid, kernel::mmap, kernel::mprotect, libc::close, libc::dlsym, libc::execve, libc::getrlimit, libc::mallopt, libc::prctl, libc::pthread_attr_init, libc::pthread_attr_setstack, libc::pthread_create, libc::setrlimit, libc::signal, libc::unsetenv, libc::write]
+      why: "the entry, unarmed and before main: pins the stack limit (and executes the binary again for it), reserves the window and maps the ring, runs the later constructors, ties the process to its parent, sets one malloc arena, makes the warm-up thread and the entering thread on stacks it mapped, waits for the listener's hand-over, and reports a failed set-up on standard error"
+    - file: listener.rs
+      calls: [kernel::futex_wait, kernel::futex_wake, kernel::poll, libc::ioctl, libc::kill, libc::syscall, sys::ended, sys::ended_status, sys::readable, sys::reap]
+      why: "the parent's side of the trap, in the test process: receives each trapped call (`SECCOMP_IOCTL_NOTIF_*`), answers or continues it, kills the run's group on a bypass, and reaps the run process by its pidfd"
+    - file: mod.rs
+      calls: [kernel::getpid]
+      why: "the parent's own pid, written into the ring so the run process can check its parent"
+    - file: raw.rs
+      calls: ["asm!"]
+      why: "the two `syscall` instructions of the run process's own: the trampoline the filter allows by address, and the `gettid` that always reaches the listener"
+    - file: trap.rs
+      calls: [libc::mprotect, libc::prctl, libc::sigaction, libc::sigaltstack, libc::sigemptyset, libc::syscall, libc::write]
+      why: "arming the trap: the fault handler on an alternate stack, `PR_SET_TSC` and `ARCH_SET_CPUID`, the vDSO made unreadable, the filter installed last; and the panic hook's and fault handler's write to standard error"
+

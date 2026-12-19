@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: get_mempolicy.2
+# calls: get_mempolicy.2: get_mempolicy
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	get_mempolicy.2	Part of all of the memory range specified by nodemask and maxnode points outside your accessible address space.
+EINVAL/1	get_mempolicy.2	The value specified by maxnode is less than the number of node IDs supported by the system.
+EINVAL/2	get_mempolicy.2	flags specified values other than MPOL_F_NODE or MPOL_F_ADDR ; or flags specified MPOL_F_ADDR and addr is NULL, or flags did not specify MPOL_F_ADDR and addr is not NULL.
+EINVAL/3	get_mempolicy.2	flags specified MPOL_F_NODE but not MPOL_F_ADDR and the current thread policy is neither MPOL_INTERLEAVE nor MPOL_WEIGHTED_INTERLEAVE .
+EINVAL/4	get_mempolicy.2	flags specified MPOL_F_MEMS_ALLOWED with either MPOL_F_ADDR or MPOL_F_NODE . (And there are other EINVAL cases.)

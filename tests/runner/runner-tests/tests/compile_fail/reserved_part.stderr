@@ -1,0 +1,71 @@
+error: a part may not be named `child`: the name is reserved, and the `child.` steps are for the world's children; rename the part
+  --> tests/compile_fail/reserved_part.rs:26:13
+   |
+26 |     Child { child }
+   |             ^^^^^
+
+error: a part may not be named `clock`: the name is reserved, and the `clock.` steps are for the scenario's clock, as `clock.advance:` is; rename the part
+  --> tests/compile_fail/reserved_part.rs:27:13
+   |
+27 |     Clock { clock }
+   |             ^^^^^
+
+error: a part may not be named `device`: the name is reserved, and the `device.` steps are for the machine's cards; rename the part
+  --> tests/compile_fail/reserved_part.rs:28:14
+   |
+28 |     Device { device }
+   |              ^^^^^^
+
+error: a part may not be named `disk`: the name is reserved, and the `disk.` steps are for the machine's disks; rename the part
+  --> tests/compile_fail/reserved_part.rs:29:12
+   |
+29 |     Disk { disk }
+   |            ^^^^
+
+error: a part may not be named `link`: the name is reserved, and the `link.` steps are for the links between a cluster's machines; rename the part
+  --> tests/compile_fail/reserved_part.rs:30:12
+   |
+30 |     Link { link }
+   |            ^^^^
+
+error: a part may not be named `machine`: the name is reserved, and the `machine.` steps are for the world's machine; rename the part
+  --> tests/compile_fail/reserved_part.rs:31:15
+   |
+31 |     Machine { machine }
+   |               ^^^^^^^
+
+error: a part may not be named `network`: the name is reserved, and the `network.` steps are for the world's simulated network; rename the part
+  --> tests/compile_fail/reserved_part.rs:32:15
+   |
+32 |     Network { network }
+   |               ^^^^^^^
+
+error: a part may not be named `port`: the name is reserved, and the `port.` steps are for the world's simulated network; rename the part
+  --> tests/compile_fail/reserved_part.rs:33:12
+   |
+33 |     Port { port }
+   |            ^^^^
+
+error: a part may not be named `process`: the name is reserved, and the `process.` steps are for the machine's processes; rename the part
+  --> tests/compile_fail/reserved_part.rs:34:15
+   |
+34 |     Process { process }
+   |               ^^^^^^^
+
+error: a part may not be named `program`: the name is reserved, and the `program.` steps are for the programs of a cluster; rename the part
+  --> tests/compile_fail/reserved_part.rs:35:15
+   |
+35 |     Program { program }
+   |               ^^^^^^^
+
+error: a part may not be named `service`: the name is reserved, and the `service.` steps are for the world's services; rename the part
+  --> tests/compile_fail/reserved_part.rs:36:15
+   |
+36 |     Service { service }
+   |               ^^^^^^^
+
+error: a part may not be named `thread`: the name is reserved, and the `thread.` steps are for a process's threads; rename the part
+  --> tests/compile_fail/reserved_part.rs:37:14
+   |
+37 |     Thread { thread }
+   |              ^^^^^^

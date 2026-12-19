@@ -1,0 +1,5 @@
+thread 'goldens::never_run' failed at tests/runner/runner-tests/tests/goldens.rs:114:5:
+---- goldens::never_run (tests/runner/runner-tests/tests/goldens.rs:114 (inline)) ----
+failed: the test never checked part of its scenario
+  the scenario was loaded but never run: call `.run()` (a `return` or `?` before `.run()` drops it unrun, and the test's own `Err` is then not shown: run the scenario before the fallible call)
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::never_run)'

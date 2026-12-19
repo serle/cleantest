@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: poll.2
+# calls: poll.2: poll ppoll
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	poll.2	fds points outside the process's accessible address space. The array given as argument was not contained in the calling program's address space.
+EINTR/1	poll.2	A signal occurred before any requested event; see signal (7).
+EINVAL/1	poll.2	The nfds value exceeds the RLIMIT_NOFILE value.
+EINVAL/2	poll.2	( ppoll ()) The timeout value expressed in *tmo_p is invalid (negative).
+ENOMEM/1	poll.2	Unable to allocate memory for kernel data structures.

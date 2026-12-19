@@ -1,0 +1,17 @@
+# manpages-dev 6.17-1; sources: utimensat.2
+# calls: utimensat.2: utimensat futimens
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	utimensat.2	times is NULL, or both tv_nsec values are UTIME_NOW , and the effective user ID of the caller does not match the owner of the file, the caller does not have write access to the file, and the caller is not privileged (Linux: does not have either the CAP_FOWNER or the CAP_DAC_OVERRIDE capability).
+EBADF/1	utimensat.2	( futimens ()) fd is not a valid file descriptor.
+EBADF/2	utimensat.2	( utimensat ()) path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EFAULT/1	utimensat.2	times pointed to an invalid address; or, dirfd was AT_FDCWD , and path is NULL or an invalid address.
+EINVAL/1	utimensat.2	Invalid value in flags .
+EINVAL/2	utimensat.2	Invalid value in one of the tv_nsec fields (value outside range [0, 999,999,999], and not UTIME_NOW or UTIME_OMIT ); or an invalid value in one of the tv_sec fields.
+EINVAL/3	utimensat.2	path is NULL, dirfd is not AT_FDCWD , and flags contains AT_SYMLINK_NOFOLLOW .
+ELOOP/1	utimensat.2	( utimensat ()) Too many symbolic links were encountered in resolving path .
+ENAMETOOLONG/1	utimensat.2	( utimensat ()) path is too long.
+ENOENT/1	utimensat.2	( utimensat ()) A component of path does not refer to an existing directory or file, or path is an empty string.
+ENOTDIR/1	utimensat.2	( utimensat ()) path is relative, but dirfd is neither AT_FDCWD nor a file descriptor referring to a directory; or, one of the prefix components of path is not a directory.
+EPERM/1	utimensat.2	The caller attempted to change one or both timestamps to a value other than the current time, or to change one of the timestamps to the current time while leaving the other timestamp unchanged, (i.e., times is not NULL, neither tv_nsec field is UTIME_NOW , and neither tv_nsec field is UTIME_OMIT ) and either: [bu] 3 the caller's effective user ID does not match the owner of file, and the caller is not privileged (Linux: does not have the CAP_FOWNER capability); or, [bu] the file is marked append-only or immutable (see chattr (1)).
+EROFS/1	utimensat.2	The file is on a read-only filesystem.
+ESRCH/1	utimensat.2	( utimensat ()) Search permission is denied for one of the prefix components of path .

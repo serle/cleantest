@@ -1,0 +1,5 @@
+sut: { capacity: 0 }
+steps:
+  - add: 5000
+    expect_error: Full
+expect: { capacity: 0, strikes: [] }

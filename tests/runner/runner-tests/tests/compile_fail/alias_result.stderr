@@ -1,0 +1,31 @@
+error: `#[verb]` `calibrate` cannot be a step of `Probe`: it returns `R<Probe<Raw>>`, a state of `Probe` inside another type (an `Option`, a `Box`, a tuple), so the walk cannot tell where the value goes: return the state, or `Result<State, E>` with the refusal; change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/alias_result.rs:15:48
+   |
+15 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn calibrate(self) -> R<Probe<Raw>> { Ok(self) } }
+   |                                                ^^^^^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/alias_result.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `cleantest::prelude::*`
+ --> tests/compile_fail/alias_result.rs:3:5
+  |
+3 | use cleantest::prelude::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `worldports::World`
+ --> tests/compile_fail/alias_result.rs:5:5
+  |
+5 | use worldports::World;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `worldports_host::Host`
+ --> tests/compile_fail/alias_result.rs:6:5
+  |
+6 | use worldports_host::Host;
+  |     ^^^^^^^^^^^^^^^^^^^^^

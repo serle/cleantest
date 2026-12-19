@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: epoll_create1.2
+# calls: epoll_create1.2: epoll_create epoll_create1
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	epoll_create1.2	size is not positive.
+EINVAL/2	epoll_create1.2	( epoll_create1 ()) Invalid value specified in flags .
+EMFILE/1	epoll_create1.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	epoll_create1.2	The system-wide limit on the total number of open files has been reached.
+ENOMEM/1	epoll_create1.2	There was insufficient memory to create the kernel object.

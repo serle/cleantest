@@ -1,0 +1,9 @@
+# A crate both the world end and the SUT depend on, which reaches the kernel through `socket2`.
+[package]
+name = "world-lint-plant-shared"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+socket2 = "0.6"

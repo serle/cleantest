@@ -1,0 +1,12 @@
+# manpages-dev 6.17-1; sources: set_mempolicy.2
+# calls: set_mempolicy.2: set_mempolicy
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	set_mempolicy.2	Part of all of the memory range specified by nodemask and maxnode points outside your accessible address space.
+EINVAL/1	set_mempolicy.2	mode is invalid.
+EINVAL/2	set_mempolicy.2	mode is MPOL_DEFAULT and nodemask is nonempty, or mode is MPOL_BIND or MPOL_INTERLEAVE and nodemask is empty.
+EINVAL/3	set_mempolicy.2	maxnode specifies more than a page worth of bits.
+EINVAL/4	set_mempolicy.2	nodemask specifies one or more node IDs that are greater than the maximum supported node ID.
+EINVAL/5	set_mempolicy.2	none of the node IDs specified by nodemask are on-line and allowed by the process's current cpuset context, or none of the specified nodes contain memory.
+EINVAL/6	set_mempolicy.2	the mode argument specified both MPOL_F_STATIC_NODES and MPOL_F_RELATIVE_NODES .
+EINVAL/7	set_mempolicy.2	the MPOL_F_NUMA_BALANCING isn't supported by the kernel, or is used with mode other than MPOL_BIND .
+ENOMEM/1	set_mempolicy.2	Insufficient kernel memory was available.

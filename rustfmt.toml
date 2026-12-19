@@ -1,0 +1,17 @@
+# The workspace's formatting: the `rust` skill's options (references/style.md) that the pinned
+# stable toolchain (1.100) accepts.
+#
+# Four of the standard's options are left out because stable rustfmt refuses them ("unstable
+# features are only available in nightly channel"), and the toolchain is pinned to stable:
+# - `imports_granularity = "Crate"` and `group_imports = "StdExternalCrate"`: imports are merged
+#   per crate and grouped std / external / crate by hand instead (`reorder_imports` still sorts
+#   within each group);
+# - `format_code_in_doc_comments = true`: doc examples are formatted by hand;
+# - `wrap_comments = false`: already rustfmt's default, so nothing is lost.
+edition            = "2024"
+max_width          = 200
+tab_spaces         = 4
+newline_style      = "Unix"
+use_small_heuristics = "Default"
+reorder_imports     = true
+reorder_modules     = true

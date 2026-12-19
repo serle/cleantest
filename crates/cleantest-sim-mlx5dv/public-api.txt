@@ -1,0 +1,11 @@
+pub mod cleantest_sim_mlx5dv
+pub mod cleantest_sim_mlx5dv::conformance
+pub use cleantest_sim_mlx5dv::conformance::Identity
+pub use cleantest_sim_mlx5dv::conformance::Port
+pub use cleantest_sim_mlx5dv::conformance::Rig
+pub use cleantest_sim_mlx5dv::conformance::simulated
+pub struct cleantest_sim_mlx5dv::conformance::Suite
+impl cleantest_sim_mlx5dv::conformance::Suite
+pub const fn cleantest_sim_mlx5dv::conformance::Suite::new(cleantest_sim_ibverbs::conformance::rig::Rig) -> Self
+pub fn cleantest_sim_mlx5dv::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub static cleantest_sim_mlx5dv::PROVIDERS: cleantest_sim::provider::rows::Providers

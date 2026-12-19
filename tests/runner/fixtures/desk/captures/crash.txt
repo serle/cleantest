@@ -1,0 +1,30 @@
+$ cargo nextest run -E 'test(=a_crash_while_writing_in_place_leaves_a_whole_quote)'
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+────────────
+ Nextest run ID bca5692e-0460-44c2-8299-90871eeb7c71 with nextest profile: default
+    Starting 1 test across 7 binaries (15 tests skipped)
+        FAIL [   0.011s] (1/1) desk::sweeps a_crash_while_writing_in_place_leaves_a_whole_quote
+  stdout ───
+
+    running 1 test
+    test a_crash_while_writing_in_place_leaves_a_whole_quote ... FAILED
+
+    failures:
+
+    failures:
+        a_crash_while_writing_in_place_leaves_a_whole_quote
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+  stderr ───
+
+    thread 'a_crash_while_writing_in_place_leaves_a_whole_quote' (1377126) panicked at tests/sweeps.rs:58:9:
+    the survivor after a kill at fs.write /desk/quote: the quote file holds Ok("48")
+      reproduce with: world.faults: { fs.write: { kill: true, of: victim, thread: 0, nth: 2, optional: true } }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.011s] 1 test run: 0 passed, 1 failed, 15 skipped
+        FAIL [   0.011s] (1/1) desk::sweeps a_crash_while_writing_in_place_leaves_a_whole_quote
+error: test run failed

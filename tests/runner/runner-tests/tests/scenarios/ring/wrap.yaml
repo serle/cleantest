@@ -1,0 +1,17 @@
+# The write index wraps: pop one, push two, so the third push lands at slot 0. Checked against
+# the model, and against the values written here.
+sut: { capacity: 3 }
+steps:
+  - push: 7
+  - push: 8
+  - pop: ~
+    out: 7
+  - push: 9
+  - push: 10
+  - pop: ~
+    out: 8
+  - pop: ~
+    out: 9
+  - pop: ~
+    out: 10
+expect: { capacity: 3, len: 0 }

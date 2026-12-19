@@ -1,0 +1,55 @@
+[package]
+name = "cleantest-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The test world of cleantest: `SimWorld` and its parts, the test's clock, faults and the OS catalogue. A test build only; `cleantest-contract` re-exports it under its `sim` feature."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "surface"
+
+[features]
+# Each `sites!` table is linked into one slice (a link section) the test world reads to check a
+# site's fault or `expect_sites:` key at load, and the isolated tests' table with it. `cleantest`
+# turns it on; a binary built on its own (`-p <package>`) does not reach `cleantest` (a
+# dev-dependency), so it links no table.
+sites = ["dep:linkme", "worldports/site_tables", "cleantest-process/sites"]
+
+[dependencies]
+thiserror = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"] }
+zerocopy = { workspace = true }
+# A library file's keys, between the scenario's document and the type its simulated crate reads them into.
+serde_json = { workspace = true }
+# `catalogue!` writes the OS catalogue's rows. Pinned exactly: the macros expand to hidden items.
+cleantest-macros = { path = "../cleantest-macros", version = "=0.1.0" }
+# `Report`, which the world's journal, its declined calls and a child's outcome are.
+cleantest-report = { path = "../cleantest-report", version = "=0.1.0", default-features = false, features = ["std", "serde", "zerocopy"] }
+# Children, isolated tests and the shared blocks of a world of several processes.
+cleantest-process = { path = "../cleantest-process", version = "=0.1.0" }
+# The host model a test world answers from; internal, no semver promise.
+cleantest-machine = { path = "../cleantest-machine", version = "=0.1.0" }
+# The world contract the test world implements.
+worldports = { workspace = true, features = ["std", "serde"] }
+# The production world and the typed system calls the test world makes.
+worldports-host = { workspace = true }
+# The census of a process's threads before a fork: forktools' `forkserver`, pinned in the
+# workspace manifest.
+forkserver = { workspace = true }
+
+# The test world's own system calls: the kernel's ABI, a host dependency of every Linux build
+# (never behind a feature).
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+# The site tables' link section (`sites` only); ELF, like every host build.
+linkme = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+# The timing rule's scenarios.
+serde_yaml_ng = { workspace = true }
+
+[lints]
+workspace = true

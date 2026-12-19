@@ -1,0 +1,5 @@
+sut: { asks: [[12.10, 2]] }
+steps:
+  - buy: { qty: 5, limit: 12.10 }
+    out: [{ price: 12.10, qty: 2, .. }]
+expect: { asks: [], .. }

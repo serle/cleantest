@@ -1,0 +1,10 @@
+thread 'goldens::region_leak' failed at tests/runner/runner-tests/tests/goldens.rs:359:13:
+---- goldens::region_leak (tests/runner/runner-tests/tests/goldens.rs:359 (inline)) ----
+failed: the test never checked part of its scenario
+  region `orders` is still mapped when its world ends (a leak): drop it before the test ends, or keep it on purpose with `region.leak()`
+--- world
+  test: goldens::region_leak
+  evidence: target/cleantest/goldens-region_leak-dacd36862474313b-0/ (kept when the test fails)
+  journal (1 of 1 events, the last):
+    shm.create orders 4096B Base @0s
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::region_leak)'

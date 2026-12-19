@@ -1,0 +1,16 @@
+error: unused `Scenario` that must be used
+ --> tests/compile_fail/forgot_run.rs:8:5
+  |
+8 |     Watchlist::scenario("sut: { capacity: 1 }"); //~ unused `Scenario` that must be used
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: a scenario checks nothing until it runs: call `.run()` (or, in code, make its checks)
+note: the lint level is defined here
+ --> tests/compile_fail/forgot_run.rs:3:9
+  |
+3 | #![deny(unused_must_use)]
+  |         ^^^^^^^^^^^^^^^
+help: use `let _ = ...` to ignore the resulting value
+  |
+8 |     let _ = Watchlist::scenario("sut: { capacity: 1 }"); //~ unused `Scenario` that must be used
+  |     +++++++

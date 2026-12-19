@@ -1,0 +1,3 @@
+# The second post finds the book busy: on the simulated library and on the real one alike.
+faults:
+  quote.cq_post: { fail: EAGAIN, nth: 2 }

@@ -1,0 +1,15 @@
+# manpages-dev 6.17-1; sources: FUTEX_WAIT.2const futex.2
+# calls: FUTEX_WAIT.2const: FUTEX_WAIT; futex.2: futex
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	FUTEX_WAIT.2const	The value pointed to by uaddr was not equal to the expected value val at the time of the call.
+EWOULDBLOCK/1	FUTEX_WAIT.2const	The value pointed to by uaddr was not equal to the expected value val at the time of the call.
+EFAULT/1	FUTEX_WAIT.2const	timeout did not point to a valid user-space address.
+EINTR/1	FUTEX_WAIT.2const	The operation was interrupted by a signal (see signal (7)). Before Linux 2.6.22, this error could also be returned for a spurious wakeup; since Linux 2.6.22, this no longer happens.
+EINVAL/1	FUTEX_WAIT.2const	The supplied timeout argument was invalid ( tv_sec was less than zero, or tv_nsec was not less than 1,000,000,000).
+ETIMEDOUT/1	FUTEX_WAIT.2const	The timeout expired before the operation completed.
+EACCES/1	futex.2	No read access to the memory of a futex word.
+EFAULT/2	futex.2	uaddr did not point to a valid user-space address.
+EINVAL/2	futex.2	uaddr does not point to a valid object[em]that is, the address is not four-byte-aligned.
+EINVAL/3	futex.2	Invalid argument.
+ENOSYS/1	futex.2	Invalid operation specified in op .
+ENOSYS/2	futex.2	The FUTEX_CLOCK_REALTIME option was specified in op , but the accompanying operation was neither FUTEX_WAIT_BITSET (2const), FUTEX_WAIT_REQUEUE_PI (2const), nor FUTEX_LOCK_PI2 (2const).

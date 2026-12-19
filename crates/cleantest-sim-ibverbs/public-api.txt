@@ -1,0 +1,139 @@
+pub mod cleantest_sim_ibverbs
+pub mod cleantest_sim_ibverbs::conformance
+pub struct cleantest_sim_ibverbs::conformance::Identity
+pub cleantest_sim_ibverbs::conformance::Identity::firmware: core::option::Option<alloc::string::String>
+pub cleantest_sim_ibverbs::conformance::Identity::part: u32
+pub cleantest_sim_ibverbs::conformance::Identity::vendor: u32
+pub struct cleantest_sim_ibverbs::conformance::Port
+pub cleantest_sim_ibverbs::conformance::Port::device: alloc::string::String
+pub cleantest_sim_ibverbs::conformance::Port::gid: u8
+pub struct cleantest_sim_ibverbs::conformance::Rig
+pub cleantest_sim_ibverbs::conformance::Rig::a: cleantest_sim_ibverbs::conformance::Port
+pub cleantest_sim_ibverbs::conformance::Rig::b: cleantest_sim_ibverbs::conformance::Port
+pub cleantest_sim_ibverbs::conformance::Rig::identity: cleantest_sim_ibverbs::conformance::Identity
+impl cleantest_sim_ibverbs::conformance::Rig
+pub fn cleantest_sim_ibverbs::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_ibverbs::conformance::Suite
+impl cleantest_sim_ibverbs::conformance::Suite
+pub const fn cleantest_sim_ibverbs::conformance::Suite::new(cleantest_sim_ibverbs::conformance::Rig) -> Self
+pub fn cleantest_sim_ibverbs::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub const cleantest_sim_ibverbs::conformance::DEVICE_FATAL: &str
+pub const cleantest_sim_ibverbs::conformance::PORT_DOWN: &str
+pub const cleantest_sim_ibverbs::conformance::PORT_UP: &str
+pub const fn cleantest_sim_ibverbs::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub mod cleantest_sim_ibverbs::driven
+pub enum cleantest_sim_ibverbs::driven::Arming
+pub cleantest_sim_ibverbs::driven::Arming::Next
+pub cleantest_sim_ibverbs::driven::Arming::Solicited
+pub enum cleantest_sim_ibverbs::driven::DrivenData
+pub cleantest_sim_ibverbs::driven::DrivenData::Inline(alloc::vec::Vec<u8>)
+pub cleantest_sim_ibverbs::driven::DrivenData::Registered(alloc::vec::Vec<cleantest_sim_ibverbs::driven::Piece>)
+pub enum cleantest_sim_ibverbs::driven::DrivenVerb
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Add
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Add::add: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Add::addr: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Add::key: u32
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Read
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Read::addr: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Read::key: u32
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Send
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Send::immediate: core::option::Option<u32>
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Swap
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Swap::addr: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Swap::compare: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Swap::key: u32
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Swap::swap: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Write
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Write::addr: u64
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Write::immediate: core::option::Option<u32>
+pub cleantest_sim_ibverbs::driven::DrivenVerb::Write::key: u32
+pub struct cleantest_sim_ibverbs::driven::CompletionsAt
+pub cleantest_sim_ibverbs::driven::CompletionsAt::entries: u32
+pub cleantest_sim_ibverbs::driven::CompletionsAt::number: u32
+pub cleantest_sim_ibverbs::driven::CompletionsAt::receives: bool
+pub cleantest_sim_ibverbs::driven::CompletionsAt::taken: u32
+pub struct cleantest_sim_ibverbs::driven::DrivenCompletion<'a>
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::block: u16
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::byte_len: u32
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::carried: core::option::Option<&'a [u8]>
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::opcode: devlib_ibverbs::abi::work::ibv_wc_opcode
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::pair: u32
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::status: devlib_ibverbs::abi::work::ibv_wc_status
+pub cleantest_sim_ibverbs::driven::DrivenCompletion::vendor_err: u32
+pub struct cleantest_sim_ibverbs::driven::DrivenRequest
+pub cleantest_sim_ibverbs::driven::DrivenRequest::blocks: u32
+pub cleantest_sim_ibverbs::driven::DrivenRequest::data: cleantest_sim_ibverbs::driven::DrivenData
+pub cleantest_sim_ibverbs::driven::DrivenRequest::signalled: bool
+pub cleantest_sim_ibverbs::driven::DrivenRequest::solicited: bool
+pub cleantest_sim_ibverbs::driven::DrivenRequest::verb: cleantest_sim_ibverbs::driven::DrivenVerb
+pub struct cleantest_sim_ibverbs::driven::Piece
+pub cleantest_sim_ibverbs::driven::Piece::addr: u64
+pub cleantest_sim_ibverbs::driven::Piece::key: u32
+pub cleantest_sim_ibverbs::driven::Piece::len: u32
+pub struct cleantest_sim_ibverbs::driven::Rung
+pub cleantest_sim_ibverbs::driven::Rung::broken: core::option::Option<alloc::string::String>
+pub cleantest_sim_ibverbs::driven::Rung::requests: alloc::vec::Vec<cleantest_sim_ibverbs::driven::DrivenRequest>
+pub struct cleantest_sim_ibverbs::driven::SendsAt
+pub cleantest_sim_ibverbs::driven::SendsAt::blocks: u32
+pub cleantest_sim_ibverbs::driven::SendsAt::pair: u32
+pub cleantest_sim_ibverbs::driven::SendsAt::posted: u32
+pub cleantest_sim_ibverbs::driven::SendsAt::receive_bytes: u32
+pub cleantest_sim_ibverbs::driven::SendsAt::received: u32
+pub cleantest_sim_ibverbs::driven::SendsAt::receives: u32
+pub trait cleantest_sim_ibverbs::driven::DrivenCompletions: core::marker::Send
+pub fn cleantest_sim_ibverbs::driven::DrivenCompletions::armed(&mut self) -> core::option::Option<cleantest_sim_ibverbs::driven::Arming>
+pub fn cleantest_sim_ibverbs::driven::DrivenCompletions::told(&mut self)
+pub fn cleantest_sim_ibverbs::driven::DrivenCompletions::waits(&self) -> bool
+pub fn cleantest_sim_ibverbs::driven::DrivenCompletions::write(&mut self, &cleantest_sim_ibverbs::driven::DrivenCompletion<'_>) -> bool
+pub trait cleantest_sim_ibverbs::driven::DrivenSends: core::marker::Send
+pub fn cleantest_sim_ibverbs::driven::DrivenSends::posted(&mut self, u32) -> bool
+pub fn cleantest_sim_ibverbs::driven::DrivenSends::reset(&mut self)
+pub fn cleantest_sim_ibverbs::driven::DrivenSends::rung(&mut self) -> cleantest_sim_ibverbs::driven::Rung
+pub enum cleantest_sim_ibverbs::Device
+pub cleantest_sim_ibverbs::Device::Fatal
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_ibverbs::Device
+pub const cleantest_sim_ibverbs::Device::NAME: &'static str
+pub const cleantest_sim_ibverbs::Device::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_ibverbs::Device::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_ibverbs::Port
+pub cleantest_sim_ibverbs::Port::Down
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_ibverbs::Port
+pub const cleantest_sim_ibverbs::Port::NAME: &'static str
+pub const cleantest_sim_ibverbs::Port::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_ibverbs::Port::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_ibverbs::Wc
+pub cleantest_sim_ibverbs::Wc::Delay(core::time::Duration)
+pub cleantest_sim_ibverbs::Wc::Drop
+pub cleantest_sim_ibverbs::Wc::Ends(devlib_ibverbs::abi::work::ibv_wc_status)
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_ibverbs::Wc
+pub const cleantest_sim_ibverbs::Wc::NAME: &'static str
+pub const cleantest_sim_ibverbs::Wc::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_ibverbs::Wc::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_ibverbs::Keys
+pub struct cleantest_sim_ibverbs::RdmaNic
+impl cleantest_sim_ibverbs::RdmaNic
+pub fn cleantest_sim_ibverbs::RdmaNic::completions_at(&self, *mut devlib_ibverbs::abi::objects::ibv_cq) -> core::option::Option<cleantest_sim_ibverbs::driven::CompletionsAt>
+pub fn cleantest_sim_ibverbs::RdmaNic::drive_completions(&mut self, *mut devlib_ibverbs::abi::objects::ibv_cq, alloc::boxed::Box<dyn cleantest_sim_ibverbs::driven::DrivenCompletions>)
+pub fn cleantest_sim_ibverbs::RdmaNic::drive_sends(&mut self, *mut devlib_ibverbs::abi::objects::ibv_qp, alloc::boxed::Box<dyn cleantest_sim_ibverbs::driven::DrivenSends>)
+pub const fn cleantest_sim_ibverbs::RdmaNic::driver(&self) -> &'static str
+pub fn cleantest_sim_ibverbs::RdmaNic::sends_at(&self, *mut devlib_ibverbs::abi::objects::ibv_qp) -> core::option::Option<cleantest_sim_ibverbs::driven::SendsAt>
+impl cleantest_sim_ibverbs::RdmaNic
+pub fn cleantest_sim_ibverbs::RdmaNic::die(&mut self, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_ibverbs::RdmaNic::set_port(&mut self, bool, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl cleantest_sim::device::engine::Engine for cleantest_sim_ibverbs::RdmaNic
+pub type cleantest_sim_ibverbs::RdmaNic::Keys = cleantest_sim_ibverbs::Keys
+pub type cleantest_sim_ibverbs::RdmaNic::Work = cleantest_sim_ibverbs::Work
+pub const cleantest_sim_ibverbs::RdmaNic::ADDRESS: core::option::Option<cleantest_sim::device::engine::AddressKind>
+pub const cleantest_sim_ibverbs::RdmaNic::DRIVERS: &'static [&'static str]
+pub const cleantest_sim_ibverbs::RdmaNic::KIND: &'static str
+pub const cleantest_sim_ibverbs::RdmaNic::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub const cleantest_sim_ibverbs::RdmaNic::SPEAKS: &'static [&'static str]
+pub fn cleantest_sim_ibverbs::RdmaNic::arrive(&mut self, cleantest_sim::fabric::LinkEnd, cleantest_sim::fabric::parcel::Parcel, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::option::Option<cleantest_sim::fabric::parcel::Parcel>
+pub fn cleantest_sim_ibverbs::RdmaNic::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_ibverbs::RdmaNic::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_ibverbs::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_ibverbs::RdmaNic::run(&mut self, cleantest_sim_ibverbs::Work, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl core::fmt::Debug for cleantest_sim_ibverbs::RdmaNic
+pub fn cleantest_sim_ibverbs::RdmaNic::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_ibverbs::Work(_)
+pub static cleantest_sim_ibverbs::PROVIDERS: cleantest_sim::provider::rows::Providers
+pub fn cleantest_sim_ibverbs::card_of_device(&cleantest_sim::provider::handle::Provider<'_>, *mut devlib_ibverbs::abi::types::ibv_device) -> core::option::Option<cleantest_sim::device::outbox::Card<cleantest_sim_ibverbs::RdmaNic>>

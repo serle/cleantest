@@ -1,0 +1,9 @@
+# Planted SUTs for the runtime crates' kernel features (`cargo xtask world-lint --plants`, section
+# 3): tokio's `net` and `time` turned on by an adapter crate (passes when the lane lists it under
+# `adapters:`), by a third-party crate (hyper-util's `client-legacy`: refused), and by the SUT
+# itself (refused, unless the `nm` proof of its release binary finds none of tokio's entry
+# points: `clean` passes, `sleeps` calls `tokio::time::sleep` and is refused). Read from a copy
+# under the target directory.
+[workspace]
+members = ["adapter", "via-adapter", "thirdparty", "direct"]
+resolver = "3"

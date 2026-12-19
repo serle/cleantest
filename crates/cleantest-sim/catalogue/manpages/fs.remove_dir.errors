@@ -1,0 +1,16 @@
+# manpages-dev 6.17-1; sources: rmdir.2
+# calls: rmdir.2: rmdir
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	rmdir.2	Write access to the directory containing path was not allowed, or one of the directories in the path prefix of path did not allow search permission. (See also path_resolution (7).)
+EBUSY/1	rmdir.2	path is currently in use by the system or some process that prevents its removal. On Linux, this means path is currently used as a mount point or is the root directory of the calling process.
+EFAULT/1	rmdir.2	path points outside your accessible address space.
+EINVAL/1	rmdir.2	path has . as last component.
+ELOOP/1	rmdir.2	Too many symbolic links were encountered in resolving path .
+ENAMETOOLONG/1	rmdir.2	path was too long.
+ENOENT/1	rmdir.2	A directory component in path does not exist or is a dangling symbolic link.
+ENOMEM/1	rmdir.2	Insufficient kernel memory was available.
+ENOTDIR/1	rmdir.2	path , or a component used as a directory in path , is not, in fact, a directory.
+ENOTEMPTY/1	rmdir.2	path contains entries other than . and .. ; or, path has .. as its final component. POSIX.1 also allows EEXIST for this condition.
+EPERM/1	rmdir.2	The directory containing path has the sticky bit ( S_ISVTX ) set and the process's effective user ID is neither the user ID of the file to be deleted nor that of the directory containing it, and the process is not privileged (Linux: does not have the CAP_FOWNER capability).
+EPERM/2	rmdir.2	The filesystem containing path does not support the removal of directories.
+EROFS/1	rmdir.2	path refers to a directory on a read-only filesystem.

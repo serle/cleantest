@@ -1,0 +1,10 @@
+thread 'goldens::variant_yaml' failed at tests/runner/runner-tests/tests/goldens.rs:100:130:
+---- goldens::variant_yaml (tests/runner/runner-tests/tests/goldens.rs:100 (inline)) ----
+failed: a value differs from its expectation
+  at steps[2] `add`: steps[2].expect_error: expected Full, got Listed { strike: 5050 }
+--- sut after steps[2]
+  capacity: 2
+  strikes:
+  - 5000
+  - 5050
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::variant_yaml)'

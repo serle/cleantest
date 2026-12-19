@@ -1,0 +1,23 @@
+[package]
+name = "renamed"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# `cleantest-contract` under another name: the crate root's `extern crate` restores the name
+# the macros' expansions use.
+[dependencies]
+ct = { package = "cleantest-contract", path = "../../../../crates/cleantest-contract" }
+serde = { workspace = true, features = ["derive"] }
+
+[lints]
+workspace = true

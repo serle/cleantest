@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    env:
+      # A test that finds its hardware missing fails here, where it would be skipped on a laptop.
+      CLEANTEST_SKIPS: fail
+      # Every push waits for the sweeps: each runs at most 50 seeds here.
+      CLEANTEST_SEEDS: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - run: cargo nextest run --profile ci
+      - name: Keep the schedules of the seeds that failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schedules
+          path: target/cleantest/schedules/
+          if-no-files-found: ignore
+      - run: cargo install --git https://github.com/serle/cleantest cargo-cleantest
+      - run: cargo cleantest coverage

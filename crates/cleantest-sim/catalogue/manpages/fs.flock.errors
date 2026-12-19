@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: flock.2
+# calls: flock.2: flock
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	flock.2	fd is not an open file descriptor.
+EINTR/1	flock.2	While waiting to acquire a lock, the call was interrupted by delivery of a signal caught by a handler; see signal (7).
+EINVAL/1	flock.2	op is invalid.
+ENOLCK/1	flock.2	The kernel ran out of memory for allocating lock records.
+EWOULDBLOCK/1	flock.2	The file is locked and the LOCK_NB flag was selected.

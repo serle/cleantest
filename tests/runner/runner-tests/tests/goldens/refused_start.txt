@@ -1,0 +1,10 @@
+thread 'goldens::refused_start' failed at tests/runner/runner-tests/tests/goldens.rs:187:71:
+---- goldens::refused_start (tests/runner/runner-tests/tests/goldens.rs:187 (inline)) ----
+failed: a step was refused
+  the start: `Desk::in_world` refused with Unreadable { errno: 2 }, and a refused start ends the run
+--- world
+  test: goldens::refused_start
+  evidence: target/cleantest/goldens-refused_start-3e2e5e361a50b390-0/ (kept when the test fails)
+  journal (1 of 1 events, the last):
+    fs.read_to_string /etc/desk/limit.txt @0s
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::refused_start)'

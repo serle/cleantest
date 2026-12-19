@@ -1,0 +1,31 @@
+[package]
+name = "cleantest-sim-dpdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Simulated Ethernet cards and the DPDK that drives them, for a cleantest world, with the conformance cases the simulated and the real cards both pass"
+
+[package.metadata.cleantest]
+tier = "families"
+role = "surface"
+
+[features]
+# `conformance`: the cases, written once against any world, and the suite that runs them.
+conformance = ["dep:cleantest-conformance"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0" }
+cleantest-conformance = { path = "../cleantest-conformance", version = "=0.1.0", features = ["sim"], optional = true }
+devlib = { workspace = true }
+# The C types, the entries and the layouts: the simulated library answers the same declarations
+# the real one is bound by.
+devlib-dpdk = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"] }
+worldports = { workspace = true, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+
+[lints]
+workspace = true

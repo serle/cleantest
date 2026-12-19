@@ -1,0 +1,5 @@
+error[E0080]: evaluation panicked: the part `probe` is a typestate (`#[sut(states = ..)]`), and a typestate cannot be a composite's part: the walk that checks each step against its state runs for a scenario's SUT only. Script the typestate as the scenario's SUT
+  --> tests/compile_fail/composite_typestate.rs:12:27
+   |
+12 | pub struct Bench { probe: AnyProbe, counter: Counter }
+   |                           ^^^^^^^^ evaluation of `_` failed here

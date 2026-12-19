@@ -1,0 +1,3 @@
+# manpages-dev 6.17-1; sources: gettid.2
+# calls: gettid.2: gettid
+# errno/condition<TAB>page<TAB>the page's text for that condition

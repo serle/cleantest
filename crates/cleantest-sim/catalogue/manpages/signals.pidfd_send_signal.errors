@@ -1,0 +1,10 @@
+# manpages-dev 6.17-1; sources: pidfd_send_signal.2
+# calls: pidfd_send_signal.2: pidfd_send_signal
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	pidfd_send_signal.2	pidfd is not a valid PID file descriptor.
+EINVAL/1	pidfd_send_signal.2	sig is not a valid signal.
+EINVAL/2	pidfd_send_signal.2	The calling process is not in a PID namespace from which it can send a signal to the target process.
+EINVAL/3	pidfd_send_signal.2	flags is not valid.
+EPERM/1	pidfd_send_signal.2	The calling process does not have permission to send the signal to the target process.
+EPERM/2	pidfd_send_signal.2	pidfd doesn't refer to the calling process, and info.si_code is invalid (see rt_sigqueueinfo (2)).
+ESRCH/1	pidfd_send_signal.2	The target process does not exist (i.e., it has terminated and been waited on).

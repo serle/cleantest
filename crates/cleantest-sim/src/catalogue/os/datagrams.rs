@@ -1,0 +1,142 @@
+//! The sockets' calls on datagrams and messages, and a TCP socket not yet connected.
+
+use crate::{__sim, catalogue};
+
+catalogue! {
+    gate: __sim,
+    rows: pub(crate) DATAGRAMS,
+    net.tcp_socket: {
+        sources: ["socket.2"],
+        environmental: [EACCES/1, EAFNOSUPPORT/1, EMFILE/1, ENFILE/1, ENOBUFS/1, ENOMEM/1],
+        misuse: [],
+        excluded: {
+            EINVAL/1: "the method passes an IP family with protocol 0, which the kernel knows",
+            EINVAL/2: "the method passes only SOCK_NONBLOCK and SOCK_CLOEXEC in type",
+            EPROTONOSUPPORT/1: "the method passes protocol 0, the family's own",
+        },
+    },
+    net.udp_bind: {
+        sources: ["socket.2", "bind.2"],
+        environmental: [EACCES/1, EAFNOSUPPORT/1, EMFILE/1, ENFILE/1, ENOBUFS/1, ENOMEM/1, EACCES/2, EADDRINUSE/1, EADDRINUSE/2, EADDRNOTAVAIL/1],
+        misuse: [],
+        excluded: {
+            EINVAL/1: "the method passes an IP family with protocol 0, which the kernel knows",
+            EINVAL/2: "the method passes only SOCK_NONBLOCK and SOCK_CLOEXEC in type",
+            EPROTONOSUPPORT/1: "the method passes protocol 0, the family's own",
+            EBADF/1: "bind is made on the socket the method just made",
+            EINVAL/3: "the socket the method just made is unbound",
+            EINVAL/4: "the method builds an IP address of the right length",
+            ENOTSOCK/1: "bind is made on the socket the method just made",
+            EACCES/3: "an AF_UNIX socket's: a directory",
+            EFAULT/1: "the method passes its own address",
+            ELOOP/1: "an AF_UNIX socket's: a symbolic link",
+            ENAMETOOLONG/1: "an AF_UNIX socket's: a path",
+            ENOENT/1: "an AF_UNIX socket's: a directory",
+            ENOMEM/2: "an AF_UNIX socket's: its inode",
+            ENOTDIR/1: "an AF_UNIX socket's: a directory",
+            EROFS/1: "an AF_UNIX socket's: its inode",
+        },
+    },
+    net.udp_connect: {
+        sources: ["connect.2"],
+        environmental: [EACCES/2, EPERM/1, EACCES/3, EADDRNOTAVAIL/1, EAGAIN/1, EINTR/1, ENETUNREACH/1],
+        misuse: [EAFNOSUPPORT/1],
+        excluded: {
+            EACCES/1: "an AF_UNIX socket's: a socket file",
+            EADDRINUSE/1: "a UDP socket shares no port by connecting",
+            EALREADY/1: "a stream socket's: a connect under way",
+            EBADF/1: "the method takes a socket the world made",
+            ECONNREFUSED/1: "a UDP connect sends nothing: the next call answers it",
+            EFAULT/1: "the method passes its own address",
+            EINPROGRESS/1: "a UDP connect is done at once",
+            EISCONN/1: "a UDP socket may be connected again",
+            ENOTSOCK/1: "the method takes a socket",
+            EPROTOTYPE/1: "an AF_UNIX socket's: its type",
+            ETIMEDOUT/1: "a UDP connect sends nothing",
+        },
+    },
+    net.send_to: {
+        sources: ["send.2"],
+        environmental: [EAGAIN/2, ECONNRESET/1, EINTR/1, ENOBUFS/1, ENOMEM/1, EPIPE/1],
+        misuse: [EBADF/1, EDESTADDRREQ/1, EINVAL/1, EISCONN/1, EMSGSIZE/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EACCES/1: "an AF_UNIX socket's, sent to by its path: the method's address is an IP one",
+            EAGAIN/1: "answered as `None`: the send buffer is full",
+            EWOULDBLOCK/1: "answered as `None`: the send buffer is full",
+            EALREADY/1: "a TCP socket's: Fast Open, which no option of the contract asks for",
+            EFAULT/1: "the method passes a slice",
+            EOPNOTSUPP/1: "the method passes only flags that suit every socket type",
+        },
+        beyond: {
+            ECONNREFUSED: { class: environmental, source: "udp.7: ECONNREFUSED, no receiver was associated with the destination address", what: "an earlier datagram found nobody at its port" },
+            ENETUNREACH: { class: environmental, source: "ip.7 and connect.2: ENETUNREACH, network is unreachable", what: "no route to the address" },
+        },
+    },
+    net.recv_from: {
+        sources: ["recv.2"],
+        environmental: [ECONNREFUSED/1, EINTR/1, ENOMEM/1],
+        misuse: [EBADF/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EAGAIN/1: "answered as `None`: nothing has arrived",
+            EWOULDBLOCK/1: "answered as `None`: nothing has arrived",
+            EFAULT/1: "the method passes a slice",
+            EINVAL/1: "the method passes a slice, and flags every socket knows",
+        },
+    },
+    net.send_msg: {
+        sources: ["sendmsg.2"],
+        environmental: [EAGAIN/2, ECONNRESET/1, EINTR/1, ENOBUFS/1, ENOMEM/1, EPIPE/1],
+        misuse: [EBADF/1, EDESTADDRREQ/1, EINVAL/1, EISCONN/1, EMSGSIZE/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EACCES/1: "an AF_UNIX socket's, sent to by its path: the method's address is an IP one",
+            EAGAIN/1: "answered as `None`: the send buffer is full",
+            EWOULDBLOCK/1: "answered as `None`: the send buffer is full",
+            EALREADY/1: "a TCP socket's: Fast Open, which no option of the contract asks for",
+            EFAULT/1: "the method passes a slice",
+            EOPNOTSUPP/1: "the method passes only flags that suit every socket type",
+        },
+        beyond: {
+            ECONNREFUSED: { class: environmental, source: "udp.7: ECONNREFUSED, no receiver was associated with the destination address", what: "an earlier datagram found nobody at its port" },
+            ENETUNREACH: { class: environmental, source: "ip.7 and connect.2: ENETUNREACH, network is unreachable", what: "no route to the address" },
+        },
+    },
+    net.recv_msg: {
+        sources: ["recvmsg.2"],
+        environmental: [ECONNREFUSED/1, EINTR/1, ENOMEM/1],
+        misuse: [EBADF/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EAGAIN/1: "answered as `None`: nothing has arrived",
+            EWOULDBLOCK/1: "answered as `None`: nothing has arrived",
+            EFAULT/1: "the method passes a slice",
+            EINVAL/1: "the method passes a slice, and flags every socket knows",
+        },
+    },
+    net.send_batch: {
+        sources: ["sendmsg.2"],
+        environmental: [EAGAIN/2, ECONNRESET/1, EINTR/1, ENOBUFS/1, ENOMEM/1, EPIPE/1],
+        misuse: [EBADF/1, EDESTADDRREQ/1, EINVAL/1, EISCONN/1, EMSGSIZE/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EACCES/1: "an AF_UNIX socket's, sent to by its path: the method's address is an IP one",
+            EAGAIN/1: "answered as `None`: the send buffer is full",
+            EWOULDBLOCK/1: "answered as `None`: the send buffer is full",
+            EALREADY/1: "a TCP socket's: Fast Open, which no option of the contract asks for",
+            EFAULT/1: "the method passes a slice",
+            EOPNOTSUPP/1: "the method passes only flags that suit every socket type",
+        },
+        beyond: {
+            ECONNREFUSED: { class: environmental, source: "udp.7: ECONNREFUSED, no receiver was associated with the destination address", what: "an earlier datagram found nobody at its port" },
+            ENETUNREACH: { class: environmental, source: "ip.7 and connect.2: ENETUNREACH, network is unreachable", what: "no route to the address" },
+        },
+    },
+    net.recv_batch: {
+        sources: ["recvmsg.2"],
+        environmental: [ECONNREFUSED/1, EINTR/1, ENOMEM/1],
+        misuse: [EBADF/1, ENOTCONN/1, ENOTSOCK/1],
+        excluded: {
+            EAGAIN/1: "answered as `None`: nothing has arrived",
+            EWOULDBLOCK/1: "answered as `None`: nothing has arrived",
+            EFAULT/1: "the method passes a slice",
+            EINVAL/1: "the method passes a slice, and flags every socket knows",
+        },
+    },
+}

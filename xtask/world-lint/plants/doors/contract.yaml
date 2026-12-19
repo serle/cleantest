@@ -1,0 +1,66 @@
+# The planted contract: what the door check reads from worldports for the real world, written
+# out for a planted one. `os` is the world's own part, `random` is the host's whole over the
+# planted kernel, and `net` is left to the contract's stand-in.
+parts:
+  - { part: os, trait: Os }
+  - { part: random, trait: Random }
+  - { part: net, trait: Net }
+methods:
+  - { entry: os.alpha, given: required }
+  - { entry: os.beta, given: required }
+  - { entry: os.gamma, given: required }
+  - { entry: os.delta, given: required }
+  - { entry: os.epsilon, given: required }
+  - { entry: os.iota, given: required }
+  - { entry: os.kappa, given: required }
+  - { entry: os.mu, given: required }
+  - { entry: os.nu, given: required }
+  - { entry: os.xi, given: required }
+  - { entry: os.pi, given: required }
+  - { entry: os.rho, given: required }
+  - { entry: os.sigma, given: required }
+  - { entry: os.tau, given: required }
+  - { entry: os.phi, given: required }
+  - { entry: os.upsilon, given: required }
+  - { entry: os.chi, given: required }
+  - { entry: os.psi, given: required }
+  - { entry: os.lambda, given: required }
+  - { entry: os.omicron, given: required }
+  - { entry: os.omega, given: required }
+  - { entry: os.digamma, given: required }
+  - { entry: os.koppa, given: required }
+  - { entry: os.sampi, given: required }
+  - { entry: os.heta, given: required }
+  - { entry: os.san, given: required }
+  - { entry: os.provided, given: provided }
+  - { entry: os.eta, given: unsupported }
+  - { entry: random.theta, given: unsupported }
+  - { entry: random.stigma, given: unsupported }
+  - { entry: net.one, given: required }
+  - { entry: net.two, given: unsupported }
+# `os.zeta` is no method of the part. `os.psi` is a method no kernel is told of.
+catalogue:
+  [os.alpha, os.iota, os.kappa, os.mu, os.nu, os.xi, os.pi, os.rho, os.sigma, os.tau, os.phi, os.chi, os.zeta, random.theta, random.stigma]
+# `knock` is a method the planted kernel leaves out; `ring` and `leak` it writes; `wave` it
+# admits. `os.mu`, `os.pi`, `os.rho`, `os.sigma`, `os.tau` and `os.phi` have no row.
+raw_calls:
+  os.iota: [knock]
+  os.kappa: [ring]
+  os.nu: [knock]
+  os.xi: [ring]
+  os.chi: [wave]
+  random.theta: [leak]
+  random.stigma: [knock]
+raw_names:
+  Wave: wave
+# The suite's own cases: one that runs (and makes `os.heta` without requiring it), one that
+# waits on the clock, one that forks, one that needs a call the second declaration says is
+# unserved, and one that takes a probe from its caller.
+listed:
+  - { name: suite_plain, requires: [os.omega], exercises: [os.omega, os.heta] }
+  - { name: suite_waits, requires: [os.digamma], waits: true }
+  - { name: suite_forks, requires: [os.koppa], forks: true, alone: true }
+  - { name: suite_needs_eta, requires: [os.eta, os.sampi] }
+  - { name: suite_probe, requires: [os.san], probe: true }
+# The methods of the world and of what a part hands out.
+resources: [mapping.zero, mapping.len, world.cached]

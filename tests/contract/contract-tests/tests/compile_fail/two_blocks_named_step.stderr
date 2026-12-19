@@ -1,0 +1,21 @@
+error[E0119]: conflicting implementations of trait `Sut` for type `Tally`
+  --> tests/compile_fail/two_blocks_named_step.rs:21:1
+   |
+13 | #[sut]
+   | ------ first implementation here
+...
+21 | #[sut(step = MoreTallyStep)] //~ duplicate definitions with name `Tally_has_one_sut_block__put_every_verb_in_it`
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `Tally`
+   |
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0592]: duplicate definitions with name `Tally_has_one_sut_block__put_every_verb_in_it`
+  --> tests/compile_fail/two_blocks_named_step.rs:13:1
+   |
+13 | #[sut]
+   | ^^^^^^ duplicate definitions for `Tally_has_one_sut_block__put_every_verb_in_it`
+...
+21 | #[sut(step = MoreTallyStep)] //~ duplicate definitions with name `Tally_has_one_sut_block__put_every_verb_in_it`
+   | ---------------------------- other definition for `Tally_has_one_sut_block__put_every_verb_in_it`
+   |
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

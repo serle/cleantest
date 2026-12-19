@@ -1,0 +1,29 @@
+[package]
+name = "nostd"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# The derives on a `no_std` crate without an allocator; each feature passes one of
+# `cleantest-contract`' own through, so the hack lane builds it with each alone.
+[features]
+alloc = ["cleantest-contract/alloc"]
+std = ["cleantest-contract/std"]
+serde = ["cleantest-contract/serde"]
+sim = ["cleantest-contract/sim"]
+
+[dependencies]
+cleantest-contract = { path = "../../../../crates/cleantest-contract", default-features = false, features = ["derive", "zerocopy"] }
+zerocopy = { workspace = true, features = ["derive"] }
+
+[lints]
+workspace = true

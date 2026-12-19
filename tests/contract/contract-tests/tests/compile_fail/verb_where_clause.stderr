@@ -1,0 +1,36 @@
+error: `T` is neither a state parameter nor the world: list the values a scenario scripts, `kinds(T = [..])`, so the machine finds each one's blocks, invariants and start at a concrete type
+ --> tests/compile_fail/verb_where_clause.rs:8:21
+  |
+8 | pub struct Probe<S, T = f64> { #[report(skip)] offset: T, _s: PhantomData<S> }
+  |                     ^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/verb_where_clause.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `Probe<Raw, T>` is not a combination of the typestate's declared values
+ --> tests/compile_fail/verb_where_clause.rs:9:23
+  |
+9 | #[sut(state)] impl<T> Probe<Raw, T> { #[verb] pub fn zero(&mut self) where T: Default { self.offset = T::default(); } }
+  |                       ^^^^^^^^^^^^^ not one of the values the struct's `#[sut(states ..)]` or `kinds(..)` lists for this parameter
+  |
+help: the trait `cleantest_contract::__private::typestate::Holds<0>` is not implemented for `Probe<Raw, T>`
+ --> tests/compile_fail/verb_where_clause.rs:8:1
+  |
+8 | pub struct Probe<S, T = f64> { #[report(skip)] offset: T, _s: PhantomData<S> }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = note: add the value to its parameter's array in the struct's attribute (`states(..)` for a state, `kinds(..)` for a kind the scenarios script), or remove the verb's `#[verb]`
+note: required by a bound in `__cleantest_holds`
+ --> tests/compile_fail/verb_where_clause.rs:9:1
+  |
+9 | #[sut(state)] impl<T> Probe<Raw, T> { #[verb] pub fn zero(&mut self) where T: Default { self.offset = T::default(); } }
+  | ^^^^^^^^^^^^^ required by this bound in `__cleantest_holds`
+  |
+ ::: $WORKSPACE/crates/cleantest-contract/src/macros.rs
+  |
+  |     ([$($item:tt)*] [$($attr:tt)*] [$($given:tt)*]) => { $crate::__sut_expand! { [$($attr)*] $($given)* } };
+  = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

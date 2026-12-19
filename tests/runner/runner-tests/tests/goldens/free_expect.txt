@@ -1,0 +1,5 @@
+thread 'goldens::free_expect' failed at tests/runner/runner-tests/tests/goldens.rs:94:5:
+---- goldens::free_expect (tests/runner/runner-tests/tests/goldens.rs:94 (inline)) ----
+failed: a value differs from its expectation
+  alarms[1]: expected 130, got 120
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::free_expect)'

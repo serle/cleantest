@@ -1,0 +1,106 @@
+# The dependency check's allowlist. Every crate a
+# SUT's production code depends on (normal edges, transitively, for the target) is listed here with
+# its class and reason, or the lane fails: an unlisted crate that reaches the kernel is never passed
+# silently. The walk ends at the world's own crates (their dependencies are the worlds'), at a
+# proc-macro crate (it runs in the compiler) and at another SUT. A consumer adds its own entries
+# under `allow:` in its lane file.
+#
+# Classes: `pure` (no system call), `call-site-denied` (every system call it makes is a function
+# on the generated deny-list, so clippy flags each call a SUT writes), `runtime` (its runtime
+# features allowed; each of its `kernel_features` on in a SUT's graph only through an adapter
+# crate or with an `nm` proof that the release binary defines none of its `entry_points`, the
+# names as `nm -C` prints them with `<` and `>` dropped), `wrapped` (it reaches the kernel; only
+# the world's own crates may depend on it, behind a world door).
+
+- crate: libc
+  class: call-site-denied
+  why: "types and constants for the world's doors (`MAP_SHARED`, `pid_t`, `WIFEXITED`); every libc function that makes a system call is on the generated list"
+- crate: rustix
+  class: call-site-denied
+  why: "rustix's types and constants (`MapFlags`, `Errno`, `page_size`); every rustix function that makes a system call is on the generated list"
+- crate: nix
+  class: call-site-denied
+  why: "types and constants; every nix function that makes a system call is on the generated list"
+- crate: linux-raw-sys
+  class: pure
+  why: "the kernel's ABI as Rust types and constants (rustix's backend); declares no function"
+- crate: errno
+  class: pure
+  why: "reads and sets the thread's errno: no system call"
+- crate: bitflags
+  class: pure
+  why: "flag types; no system call"
+- crate: cfg-if
+  class: pure
+  why: "a macro over cfgs; no code"
+- crate: worldports
+  class: pure
+  why: "the world contract: the part traits a SUT names (`World`, `Os`, `Fs`, ...), their types and the `sites!` tables; it makes no system call, and a world (`Host`, `SimWorld`) answers each"
+- crate: worldports-macros
+  class: pure
+  why: "`sites!`, the site tables' macro: it runs in the compiler"
+- crate: serde
+  class: pure
+  why: "serialisation traits; no system call"
+- crate: serde_core
+  class: pure
+  why: "serde's core traits; no system call"
+- crate: zerocopy
+  class: pure
+  why: "byte-layout traits; no system call"
+- crate: thiserror
+  class: pure
+  why: "derives `Display` and `Error` for the sample programs' typed errors; it writes impls and makes no system call"
+- crate: thiserror-impl
+  class: pure
+  why: "thiserror's derive; a proc-macro, so it runs in the compiler"
+- crate: pin-project-lite
+  class: pure
+  why: "a pinning macro; no code that runs"
+- crate: memchr
+  class: pure
+  why: "byte search; no system call"
+- crate: tokio
+  class: runtime
+  kernel_features: [fs, net, process, signal, time, io-std]
+  entry_points:
+    - tokio::time::sleep::sleep
+    - tokio::time::sleep::sleep_until
+    - tokio::time::timeout::timeout
+    - tokio::time::timeout::timeout_at
+    - tokio::time::interval::interval
+    - tokio::time::interval::interval_at
+    - tokio::time::instant::Instant::now
+    - tokio::net::tcp::stream::TcpStream::connect
+    - tokio::net::tcp::listener::TcpListener::bind
+    - tokio::net::tcp::socket::TcpSocket::connect
+    - tokio::net::udp::UdpSocket::bind
+    - tokio::net::unix::stream::UnixStream::connect
+    - tokio::net::unix::listener::UnixListener::bind
+    - tokio::net::unix::datagram::socket::UnixDatagram::bind
+    - tokio::net::lookup_host::lookup_host
+    - "tokio::fs::"
+    - tokio::process::Command::spawn
+    - tokio::process::Command::output
+    - tokio::process::Command::status
+    - tokio::signal::unix::signal
+    - tokio::signal::ctrl_c::ctrl_c
+    - tokio::io::stdin::stdin
+    - tokio::io::stdout::stdout
+    - tokio::io::stderr::stderr
+  why: "tokio's runtime (`rt`, `rt-multi-thread`, `sync`, `macros`) is the runtime boundary's; its `fs`, `net`, `process`, `signal`, `time` and `io-std` reach the kernel, so a SUT has them only through an adapter crate (`cleantest-<lib>`) or with an `nm` proof that its release binary instantiates none of the entry points above (`Host<TokioClock>` holds tokio's time in `worldports-host`, a world crate)"
+- crate: mio
+  class: wrapped
+  why: "event-loop sockets: wrap behind a world door"
+- crate: socket2
+  class: wrapped
+  why: "raw sockets: reach a service through `w.endpoint(..)`, sockets through `w.os()`"
+- crate: memmap2
+  class: wrapped
+  why: "maps files: map through `w.os().mmap_file(..)` or `w.shm()`"
+- crate: io-uring
+  class: wrapped
+  why: "submits I/O to the kernel: wrap behind a world door"
+- crate: libloading
+  class: wrapped
+  why: "opens libraries: open them through `w.loader()`; devlib's `dl` module may depend on it, but its calls go through `Loader`'s methods"

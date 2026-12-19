@@ -1,0 +1,6 @@
+steps:
+  - place_sell: { price: 12.50, qty: 2 }
+    out: { id: 1, .. }
+  - buy: { qty: 1, limit: 12.00 }
+    expect_error: { NoLiquidity: { limit: 12.00 } }
+expect: { fills: [], .. }

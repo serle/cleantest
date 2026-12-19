@@ -1,0 +1,27 @@
+warning: unused import: `invariants`
+ --> tests/compile_fail/same_pattern.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0119]: conflicting implementations of trait `cleantest_contract::__private::typestate::VerbBlock<0, 0, 0>` for type `Probe<Raw>`
+  --> tests/compile_fail/same_pattern.rs:11:1
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn zero(&mut self) { self.offset = 0.0; } }
+   | ------------- first implementation here
+11 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn one(&mut self) { self.offset = 1.0; } }
+   | ^^^^^^^^^^^^^ conflicting implementation for `Probe<Raw>`
+   |
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0119]: conflicting implementations of trait `cleantest_contract::__private::typestate::StateBlock<_, 0, 0, 0>` for type `Probe<Raw>`
+  --> tests/compile_fail/same_pattern.rs:11:1
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn zero(&mut self) { self.offset = 0.0; } }
+   | ------------- first implementation here
+11 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn one(&mut self) { self.offset = 1.0; } }
+   | ^^^^^^^^^^^^^ conflicting implementation for `Probe<Raw>`
+   |
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

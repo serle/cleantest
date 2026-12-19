@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+────────────
+ Nextest run ID 7a0302b1-7f38-4d18-8da9-5ee38ee5fabd with nextest profile: default
+    Starting 1 test across 2 binaries (770 tests skipped)
+       START [         ] (1/1) runner-tests::runner guide_failure::a_report_names_every_difference_and_the_state
+
+running 1 test
+---- guide_failure::a_report_names_every_difference_and_the_state (tests/runner/runner-tests/tests/guide_failure.rs:7 (inline)) ----
+failed: a value differs from its expectation (and 1 more)
+  at steps[0] `buy`: steps[0].out: expected length 1, got 2 items:
+      - { price: 12.1, qty: 2, seq: 1 }
+      - { price: 12.2, qty: 1, seq: 2 }
+  at steps[1] `buy`: steps[1].out[0].price: expected 12.1, got 12.2
+--- sut after steps[0]
+  bid: 0.0
+  ask: 0.0
+  asks:
+  - - 12.2
+    - 3
+  fills:
+  - price: 12.1
+    qty: 2
+    seq: 1
+  - price: 12.2
+    qty: 1
+    seq: 2
+  seq: 2
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=guide_failure::a_report_names_every_difference_and_the_state)'
+
+test guide_failure::a_report_names_every_difference_and_the_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 770 filtered out; finished in 0.00s
+
+        PASS [   0.004s] (1/1) runner-tests::runner guide_failure::a_report_names_every_difference_and_the_state
+────────────
+     Summary [   0.005s] 1 test run: 1 passed, 770 skipped

@@ -1,0 +1,15 @@
+# The ring's steps, drawn: each case checked against the model after every step, the first
+# failure shrunk and saved to `regressions/`; the batch must wrap the ring and fill it,
+# and never overwrite a value not yet popped.
+sut: { capacity: 3 }
+generate:
+  steps:
+    - push: { $int: 0..100 }
+      weight: 3
+    - pop
+  len: 0..24
+invariants: [len_le_capacity]
+cover:
+  ring.wrapped: ">= 5%"
+  refused.full: ">= 1"
+  never: [ring.overwrote_live]

@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: getxattr.2
+# calls: getxattr.2: getxattr lgetxattr fgetxattr
+# errno/condition<TAB>page<TAB>the page's text for that condition
+E2BIG/1	getxattr.2	The size of the attribute value is larger than the maximum size allowed; the attribute cannot be retrieved. This can happen on filesystems that support very large attribute values such as NFSv4, for example.
+ENODATA/1	getxattr.2	The named attribute does not exist, or the process has no access to this attribute.
+ENOTSUP/1	getxattr.2	Extended attributes are not supported by the filesystem, or are disabled.
+ERANGE/1	getxattr.2	The size of the value buffer is too small to hold the result.

@@ -1,0 +1,29 @@
+error: `queue` is no parameter of `on_wrong`; it has `q`
+  --> tests/compile_fail/fake_attribute.rs:49:30
+   |
+49 | #[fake(entry = t::on_q, on = queue)]
+   |                              ^^^^^
+
+error: unknown key `refuse`; a fake has `entry`, `refused`, `on`, `convention`
+  --> tests/compile_fail/fake_attribute.rs:53:25
+   |
+53 | #[fake(entry = t::open, refuse = leaves)]
+   |                         ^^^^^^
+
+error: the first parameter of a fake is its handle on the world, `e: &Provider<'_>`; `#[fake]` writes the C function without it
+  --> tests/compile_fail/fake_attribute.rs:58:30
+   |
+58 | extern "C" fn first_wrong(q: u64) -> c_int {
+   |                              ^^^
+
+error: `entry` is written twice
+  --> tests/compile_fail/fake_attribute.rs:61:25
+   |
+61 | #[fake(entry = t::open, entry = t::open)]
+   |                         ^^^^^
+
+error: a fake is the C function the program calls: write `extern "C" fn`
+  --> tests/compile_fail/fake_attribute.rs:66:1
+   |
+66 | fn not_c(e: &Provider<'_>) -> c_int {
+   | ^^

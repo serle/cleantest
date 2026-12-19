@@ -1,0 +1,87 @@
+# Every way a test could pass without checking anything, and what plants it: tests of the runner
+# binary, each of which makes the mistake and asserts the failure it gets (`tests`), or the lane's
+# own plant (`plant`). A new way to pass silently gets a row here and a test. The lane fails on a
+# shape nothing plants or listed twice, a test that does not exist or does not pass, and a plant
+# that passes.
+- shape: a mode-1 scenario built and never run
+  tests: [must_fail::a_scenario_never_run_fails_at_drop, compile_fail::each_misuse_fails_with_its_recorded_error]
+- shape: a mode-2 `steps:` entry never performed
+  tests: [must_fail::a_step_never_performed_fails_at_drop]
+- shape: a mode-2 step performed under the wrong verb
+  tests: [must_fail::a_step_performed_out_of_order_fails]
+- shape: a mode-2 `expect:` never compared
+  tests: [must_fail::an_expectation_never_compared_fails_at_drop]
+- shape: a mode-2 scenario of test data only
+  tests: [must_fail::a_scenario_of_test_data_that_nothing_checks_fails]
+- shape: a declared `checks:` name never performed
+  tests: [sut::steps_in_code::a_declared_check_never_made_fails_at_the_end, sut::steps_in_code::a_check_made_twice_fails, sut::steps_in_code::an_unknown_check_names_the_declared_ones]
+- shape: an `expect(&x)` or `s.expect(&x)` with no matcher
+  tests: [fluent::chains::a_chain_with_no_matcher_fails, value::engine_variants::a_chain_with_no_matcher_checks_nothing]
+- shape: a `types:` input the test never read
+  tests: [must_fail::shapes::a_types_input_never_read_fails]
+- shape: a test that returns early with `?`
+  tests: [must_fail::an_early_question_mark_drops_a_live_scenario_and_says_so]
+- shape: a scenario whose run is dropped part-way
+  tests: [must_fail::shapes::a_run_dropped_part_way_fails]
+- shape: a key the scenario's mode cannot honour
+  tests: [must_fail::a_key_a_mode_cannot_honour_is_a_load_error, must_fail::types_in_a_mode_1_scenario_is_a_load_error]
+- shape: a key under `sut:` or `types.<name>` that the type's `Deserialize` ignored
+  tests: [value::engine_kinds::a_misspelt_key_under_sut_or_types_is_a_load_error]
+- shape: a misspelt `requires:` name
+  tests: [must_fail::shapes::a_misspelt_requires_name_is_a_load_error]
+- shape: a misspelt `invariants:` name
+  tests: [must_fail::shapes::a_misspelt_invariants_name_is_a_load_error]
+- shape: "`invariants: []`"
+  tests: [seven_programs::p4_refusal::invariants_narrows_the_set_or_opts_out]
+- shape: an unknown `$operator`
+  tests: [fluent::report_and_matchers::an_unknown_operator_fails, value::engine_operators::retired_and_unknown_operators_are_load_errors, must_fail::shapes::a_mapping_that_mixes_operators_with_plain_keys_is_refused]
+- shape: a mode-1 scenario with no `expect:`
+  tests: [must_fail::shapes::a_mode_1_scenario_that_checks_nothing_fails]
+- shape: a step that returns a value
+  tests: [must_fail::shapes::a_step_whose_value_nothing_checks_fails]
+- shape: an `as:` name that nothing reads
+  tests: [must_fail::shapes::an_as_name_nothing_reads_fails]
+- shape: an `as:` name that is a duplicate
+  tests: [must_fail::shapes::a_duplicate_as_name_is_a_load_error, must_fail::shapes::an_as_name_that_is_a_word_of_the_language_is_a_load_error, must_fail::shapes::an_as_name_that_is_a_key_of_the_report_is_a_load_error]
+- shape: a key cleantest keeps and does not read
+  tests: [must_fail::cases_in_a_mode_2_scenario_is_a_load_error, must_fail::a_later_key_is_refused_not_ignored]
+- shape: a table with no rows
+  tests: [must_fail::an_empty_table_fails]
+- shape: an expected refusal that succeeded
+  tests: [must_fail::an_expected_refusal_that_succeeds_fails]
+- shape: a call the world declined
+  tests: [world::world_rules::a_declined_call_a_fallback_catches_on_a_thread_fails_the_test, world::world_rules::a_world_in_code_with_an_untaken_declined_call_fails_at_its_end, guide_world_declined::a_declined_call_nobody_expects_fails_the_test]
+- shape: "`w.take_declined()` on a scenario's world"
+  tests: [world::world_lifetime::take_declined_on_a_scenarios_world_names_expect_declined]
+- shape: an `expect_declined:` that differs
+  tests: [world::world_rules::an_expected_declined_call_that_differs_fails]
+- shape: "`Some(())` or `Some(None)` checked against `null`"
+  tests: [must_fail::shapes::some_unit_checked_against_null_fails, fluent::chains::option_and_result]
+- shape: a world declared with no clock
+  tests: [world::world_rules::one_frozen_clock_from_the_scenario_and_its_world, time::sim_time::a_clock_key_the_world_cannot_honour_is_a_load_error]
+- shape: an invariant false from the start
+  tests: [must_fail::shapes::an_invariant_false_from_the_start_fails, must_fail::shapes::an_invariant_false_from_the_start_fails_with_no_steps]
+- shape: two integers that differ beyond 2^53
+  tests: [must_fail::shapes::two_integers_that_differ_beyond_2_53_differ]
+- shape: an enum outcome or refusal written as a YAML tag
+  tests: [must_fail::shapes::a_refusal_written_as_a_yaml_tag_is_refused]
+- shape: a step that emits items with no `out:`
+  tests: [must_fail::items_nobody_checked_fail]
+- shape: a skipped test
+  tests: [scenario::skip_and_names::a_skip_is_written_to_the_ledger, scenario::skip_and_names::the_ledger_holds_the_test_kind_and_reason]
+- shape: an `#[each_file]` directory with no scenario files
+  tests: [compile_fail::each_misuse_fails_with_its_recorded_error, compile_fail::each_marked_line_has_an_error_that_says_its_mark]
+- shape: a scenario file added after the binary was built
+  plant: added-file
+- shape: a misspelt `.set` path
+  tests: [sut::steps_in_code::a_misspelt_set_path_fails]
+- shape: a key inside a kind of a `#[serde(tag = "kind")]` enum
+  tests: [typestate::kind_dispatch::a_misspelt_key_inside_a_kind_is_a_load_error]
+- shape: an `#[each_file]` function that returns a `Result`
+  tests: [compile_fail::each_misuse_fails_with_its_recorded_error, compile_fail::each_marked_line_has_an_error_that_says_its_mark]
+- shape: "`cleantest::skip` called without `return`"
+  tests: [scenario::skip_and_names::a_scenario_call_after_a_forgotten_return_fails]
+- shape: a hand `Report` (or an `entry_with` closure) that drops its `Sink` unwritten
+  tests: [must_fail::shapes::a_hand_report_that_writes_nothing_equals_nothing]
+- shape: a `fork_with` beside a thread other than the caller and the main thread
+  tests: [must_fail::shapes::a_fork_beside_another_thread_is_refused]

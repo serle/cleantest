@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: dup.2
+# calls: dup.2: dup dup2 dup3
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	dup.2	oldfd isn't an open file descriptor.
+EBADF/2	dup.2	newfd is out of the allowed range for file descriptors (see the discussion of RLIMIT_NOFILE in getrlimit (2)).
+EBUSY/1	dup.2	(Linux only) This may be returned by dup2 () or dup3 () during a race condition with open (2) and dup ().
+EINTR/1	dup.2	The dup2 () or dup3 () call was interrupted by a signal; see signal (7).
+EINVAL/1	dup.2	( dup3 ()) flags contain an invalid value.
+EINVAL/2	dup.2	( dup3 ()) oldfd was equal to newfd .
+EMFILE/1	dup.2	The per-process limit on the number of open file descriptors has been reached (see the discussion of RLIMIT_NOFILE in getrlimit (2)).
+ENOMEM/1	dup.2	Insufficient kernel memory was available.

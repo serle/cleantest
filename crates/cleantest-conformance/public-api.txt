@@ -1,0 +1,50 @@
+pub mod cleantest_conformance
+#[non_exhaustive] pub enum cleantest_conformance::CaseEnd
+pub cleantest_conformance::CaseEnd::Passed
+pub cleantest_conformance::CaseEnd::Stopped(cleantest_conformance::Stop)
+#[non_exhaustive] pub enum cleantest_conformance::Stop
+pub cleantest_conformance::Stop::Absent(alloc::string::String)
+pub cleantest_conformance::Stop::Environment(alloc::string::String)
+pub cleantest_conformance::Stop::Failed(alloc::string::String)
+pub cleantest_conformance::Stop::Owed(alloc::string::String)
+#[non_exhaustive] pub struct cleantest_conformance::CaseReport
+pub cleantest_conformance::CaseReport::end: cleantest_conformance::CaseEnd
+pub cleantest_conformance::CaseReport::name: &'static str
+impl cleantest_conformance::CaseReport
+pub const fn cleantest_conformance::CaseReport::is_accepted(&self) -> bool
+pub struct cleantest_conformance::RigError
+pub struct cleantest_conformance::Simulated<'w>
+impl<'w> cleantest_conformance::Simulated<'w>
+pub const fn cleantest_conformance::Simulated<'w>::new(&'w cleantest_sim::world::SimWorld, cleantest_conformance::Provoke) -> Self
+impl cleantest_conformance::Armed for cleantest_conformance::Simulated<'_>
+pub type cleantest_conformance::Simulated<'_>::World = cleantest_sim::world::SimWorld
+pub fn cleantest_conformance::Simulated<'_>::provoke(&self, &str, &str) -> bool
+pub fn cleantest_conformance::Simulated<'_>::refuse_next(&self, &'static str, &'static str)
+pub fn cleantest_conformance::Simulated<'_>::told(&self, &'static str) -> cleantest_conformance::Told
+pub fn cleantest_conformance::Simulated<'_>::world(&self) -> &cleantest_sim::world::SimWorld
+pub struct cleantest_conformance::SuiteReport
+impl cleantest_conformance::SuiteReport
+pub fn cleantest_conformance::SuiteReport::assert_passed(&self)
+pub fn cleantest_conformance::SuiteReport::cases(&self) -> &[cleantest_conformance::CaseReport]
+pub fn cleantest_conformance::SuiteReport::record(&mut self, &'static str, core::result::Result<(), cleantest_conformance::Stop>)
+impl core::fmt::Display for cleantest_conformance::SuiteReport
+pub fn cleantest_conformance::SuiteReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_conformance::Told
+pub cleantest_conformance::Told::entered: u32
+pub cleantest_conformance::Told::failed: u32
+pub cleantest_conformance::Told::refused: u32
+pub cleantest_conformance::Told::succeeded: u32
+pub trait cleantest_conformance::Armed
+pub type cleantest_conformance::Armed::World: worldports::world::World
+pub fn cleantest_conformance::Armed::provoke(&self, &str, &str) -> bool
+pub fn cleantest_conformance::Armed::refuse_next(&self, &'static str, &'static str)
+pub fn cleantest_conformance::Armed::told(&self, &'static str) -> cleantest_conformance::Told
+pub fn cleantest_conformance::Armed::world(&self) -> &Self::World
+impl cleantest_conformance::Armed for cleantest_conformance::Simulated<'_>
+pub type cleantest_conformance::Simulated<'_>::World = cleantest_sim::world::SimWorld
+pub fn cleantest_conformance::Simulated<'_>::provoke(&self, &str, &str) -> bool
+pub fn cleantest_conformance::Simulated<'_>::refuse_next(&self, &'static str, &'static str)
+pub fn cleantest_conformance::Simulated<'_>::told(&self, &'static str) -> cleantest_conformance::Told
+pub fn cleantest_conformance::Simulated<'_>::world(&self) -> &cleantest_sim::world::SimWorld
+pub fn cleantest_conformance::from_yaml<R: serde_core::de::DeserializeOwned>(&str) -> core::result::Result<R, cleantest_conformance::RigError>
+pub type cleantest_conformance::Provoke = fn(&cleantest_sim::world::SimWorld, &str, &str) -> bool

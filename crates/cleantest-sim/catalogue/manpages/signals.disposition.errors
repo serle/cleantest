@@ -1,0 +1,5 @@
+# manpages-dev 6.17-1; sources: sigaction.2
+# calls: sigaction.2: sigaction rt_sigaction
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	sigaction.2	act or oldact points to memory which is not a valid part of the process address space.
+EINVAL/1	sigaction.2	An invalid signal was specified. This will also be generated if an attempt is made to change the action for SIGKILL or SIGSTOP , which cannot be caught or ignored.

@@ -1,0 +1,5 @@
+thread 'goldens::variant_rust' failed at tests/runner/runner-tests/tests/goldens.rs:107:5:
+---- goldens::variant_rust (tests/runner/runner-tests/tests/goldens.rs:107 (inline)) ----
+failed: a value differs from its expectation
+  r.Err: expected Full, got Listed { strike: 5050 }
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::variant_rust)'

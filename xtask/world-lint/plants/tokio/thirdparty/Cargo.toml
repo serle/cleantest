@@ -1,0 +1,9 @@
+[package]
+name = "world-lint-plant-thirdparty"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+hyper-util = { version = "0.1", default-features = false, features = ["client-legacy", "http1", "tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt"] }

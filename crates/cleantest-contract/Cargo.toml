@@ -1,0 +1,55 @@
+[package]
+name = "cleantest-contract"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "What a system under test implements and what production code links: the one cleantest crate in a production build."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "surface"
+
+[features]
+default = ["std", "serde", "zerocopy", "derive"]
+# `String`, `Vec`, `Box`, `BTreeMap` and the other alloc types report; `Matcher` and `Tree`.
+alloc = ["cleantest-report/alloc"]
+# `HashMap` and `HashSet` report. Linux only.
+std = ["alloc", "cleantest-report/std", "worldports/std"]
+# `Sut` and `Scripted`, whose steps read through serde, and `Sink::serde`.
+serde = ["alloc", "cleantest-report/serde", "worldports/serde"]
+# `Sink::pod`: a Pod value read through its `PodFields` layout.
+zerocopy = ["cleantest-report/zerocopy"]
+# Re-exports `#[derive(Report)]`, `#[derive(PodFields)]`, `#[sut]`, `#[verb]` and `invariants!`.
+derive = ["dep:cleantest-macros"]
+# The test build: `SimWorld` and its parts, and everything `#[sut]`, `sites!` and `catalogue!`
+# write, through the gates `__sim!` and `__scripted!`. Only `cleantest` (a dev-dependency) turns it on.
+sim = ["std", "serde", "zerocopy", "dep:cleantest-macros", "dep:cleantest-sim"]
+# Each `sites!` table is linked into one slice (a link section) the test world reads to check a
+# site's fault or `expect_sites:` key at load. `cleantest` turns it on; a binary built on its own
+# (`-p <package>`) does not reach `cleantest` (a dev-dependency), so it links no table. The tables
+# themselves are worldports' (`site_tables`); `linkme` also links the isolated tests' table.
+sites = ["std", "dep:linkme", "worldports/site_tables", "cleantest-sim?/sites"]
+
+[dependencies]
+# What a value reports and what a system under test implements: every build's items.
+cleantest-report = { path = "../cleantest-report", version = "=0.1.0", default-features = false }
+# Pinned exactly: the macros expand to hidden items of this crate (`__private`).
+cleantest-macros = { path = "../cleantest-macros", version = "=0.1.0", optional = true }
+# The test world (`sim` only).
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0", optional = true }
+# The world contract, which the expansions name through this crate, and whose site tables `sites`
+# turns on. `no_std` here; `std` turns its `std` on.
+worldports = { workspace = true }
+
+# The site tables' link section (`sites` only); ELF, like every host build.
+[target.'cfg(target_os = "linux")'.dependencies]
+linkme = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"] }
+zerocopy = { workspace = true, features = ["derive"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: eventfd.2
+# calls: eventfd.2: eventfd
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	eventfd.2	An unsupported value was specified in flags .
+EMFILE/1	eventfd.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	eventfd.2	The system-wide limit on the total number of open files has been reached.
+ENODEV/1	eventfd.2	Could not mount (internal) anonymous inode device.
+ENOMEM/1	eventfd.2	There was insufficient memory to create a new eventfd file descriptor.

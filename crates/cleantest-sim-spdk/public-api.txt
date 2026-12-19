@@ -1,0 +1,75 @@
+pub mod cleantest_sim_spdk
+pub mod cleantest_sim_spdk::conformance
+pub enum cleantest_sim_spdk::conformance::Start
+pub cleantest_sim_spdk::conformance::Start::Alone
+pub cleantest_sim_spdk::conformance::Start::OverDpdk
+pub cleantest_sim_spdk::conformance::Start::Pci
+pub struct cleantest_sim_spdk::conformance::Controller
+pub cleantest_sim_spdk::conformance::Controller::at: alloc::string::String
+pub cleantest_sim_spdk::conformance::Controller::block_size: u32
+pub cleantest_sim_spdk::conformance::Controller::blocks: u64
+pub cleantest_sim_spdk::conformance::Controller::may_write: bool
+pub cleantest_sim_spdk::conformance::Controller::name: alloc::string::String
+pub cleantest_sim_spdk::conformance::Controller::serial: alloc::string::String
+impl cleantest_sim_spdk::conformance::Controller
+pub fn cleantest_sim_spdk::conformance::Controller::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_spdk::conformance::Rig
+pub cleantest_sim_spdk::conformance::Rig::controller: core::option::Option<cleantest_sim_spdk::conformance::Controller>
+pub cleantest_sim_spdk::conformance::Rig::drive: core::option::Option<alloc::string::String>
+pub cleantest_sim_spdk::conformance::Rig::port: core::option::Option<alloc::string::String>
+pub cleantest_sim_spdk::conformance::Rig::start: cleantest_sim_spdk::conformance::Start
+impl cleantest_sim_spdk::conformance::Rig
+pub fn cleantest_sim_spdk::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_spdk::conformance::Suite
+impl cleantest_sim_spdk::conformance::Suite
+pub const fn cleantest_sim_spdk::conformance::Suite::new(cleantest_sim_spdk::conformance::Rig) -> Self
+pub fn cleantest_sim_spdk::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub const cleantest_sim_spdk::conformance::GONE: &str
+pub const fn cleantest_sim_spdk::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub enum cleantest_sim_spdk::AdminFault
+pub cleantest_sim_spdk::AdminFault::Fail(cleantest_sim_spdk::Status)
+pub cleantest_sim_spdk::AdminFault::Lose
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_spdk::AdminFault
+pub const cleantest_sim_spdk::AdminFault::NAME: &'static str
+pub const cleantest_sim_spdk::AdminFault::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_spdk::AdminFault::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_spdk::Io
+pub cleantest_sim_spdk::Io::Delay(core::time::Duration)
+pub cleantest_sim_spdk::Io::Fail(cleantest_sim_spdk::Status)
+pub cleantest_sim_spdk::Io::Lose
+pub cleantest_sim_spdk::Io::Remove
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_spdk::Io
+pub const cleantest_sim_spdk::Io::NAME: &'static str
+pub const cleantest_sim_spdk::Io::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_spdk::Io::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_spdk::Reset
+pub cleantest_sim_spdk::Reset::Stuck
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_spdk::Reset
+pub const cleantest_sim_spdk::Reset::NAME: &'static str
+pub const cleantest_sim_spdk::Reset::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_spdk::Reset::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_spdk::Keys
+pub struct cleantest_sim_spdk::NvmeDrive
+impl cleantest_sim_spdk::NvmeDrive
+pub fn cleantest_sim_spdk::NvmeDrive::blocks(&self, u64, u32) -> alloc::vec::Vec<u8>
+pub fn cleantest_sim_spdk::NvmeDrive::queues(&self) -> usize
+pub fn cleantest_sim_spdk::NvmeDrive::remove(&mut self, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl cleantest_sim::device::engine::Engine for cleantest_sim_spdk::NvmeDrive
+pub type cleantest_sim_spdk::NvmeDrive::Keys = cleantest_sim_spdk::Keys
+pub type cleantest_sim_spdk::NvmeDrive::Work = cleantest_sim_spdk::Work
+pub const cleantest_sim_spdk::NvmeDrive::KIND: &'static str
+pub const cleantest_sim_spdk::NvmeDrive::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub fn cleantest_sim_spdk::NvmeDrive::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_spdk::NvmeDrive::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_spdk::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_spdk::NvmeDrive::run(&mut self, cleantest_sim_spdk::Work, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl core::fmt::Debug for cleantest_sim_spdk::NvmeDrive
+pub fn cleantest_sim_spdk::NvmeDrive::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_spdk::Status
+pub cleantest_sim_spdk::Status::sc: u8
+pub cleantest_sim_spdk::Status::sct: u8
+pub struct cleantest_sim_spdk::Target
+pub cleantest_sim_spdk::Target::address: alloc::string::String
+pub cleantest_sim_spdk::Target::nqn: alloc::string::String
+pub cleantest_sim_spdk::Target::port: u16
+pub struct cleantest_sim_spdk::Work(_)
+pub static cleantest_sim_spdk::PROVIDERS: cleantest_sim::provider::rows::Providers

@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: socketpair.2
+# calls: socketpair.2: socketpair
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAFNOSUPPORT/1	socketpair.2	The specified address family is not supported on this machine.
+EFAULT/1	socketpair.2	The address sv does not specify a valid part of the process address space.
+EMFILE/1	socketpair.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/1	socketpair.2	The system-wide limit on the total number of open files has been reached.
+EOPNOTSUPP/1	socketpair.2	The specified protocol does not support creation of socket pairs.
+EPROTONOSUPPORT/1	socketpair.2	The specified protocol is not supported on this machine.

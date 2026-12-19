@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: capget.2
+# calls: capget.2: capget capset
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	capget.2	Bad memory address. hdrp must not be NULL. datap may be NULL only when the user is trying to determine the preferred capability version format supported by the kernel.
+EINVAL/1	capget.2	One of the arguments was invalid.
+EPERM/1	capget.2	An attempt was made to add a capability to the permitted set, or to set a capability in the effective set that is not in the permitted set.
+EPERM/2	capget.2	An attempt was made to add a capability to the inheritable set, and either: [bu] 3 that capability was not in the caller's bounding set; or [bu] the capability was not in the caller's permitted set and the caller lacked the CAP_SETPCAP capability in its effective set.
+EPERM/3	capget.2	The caller attempted to use capset () to modify the capabilities of a thread other than itself, but lacked sufficient privilege. For kernels supporting VFS capabilities, this is never permitted. For kernels lacking VFS support, the CAP_SETPCAP capability is required. (A bug in kernels before Linux 2.6.11 meant that this error could also occur if a thread without this capability tried to change its own capabilities by specifying the pid field as a nonzero value (i.e., the value returned by getpid (2)) instead of 0.)
+ESRCH/1	capget.2	No such thread.

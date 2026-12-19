@@ -1,0 +1,7 @@
+error: assert_fakes_conform! takes seven keys, in this order: `providers:`, the block, then `open:`, `create:`, `word:`, `walk:`, `pair:` and `crash:`, each the fixture's fake of that entry
+  --> tests/compile_fail/fakes_conform_keys.rs:15:1
+   |
+15 | cleantest_sim::assert_fakes_conform!(P);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `cleantest_sim::assert_fakes_conform` (in Nightly builds, run with -Z macro-backtrace for more info)

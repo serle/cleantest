@@ -1,0 +1,13 @@
+error: 80 combinations (5 × 4 × 4): a typestate's machine has a variant per combination of its values, and at most 64
+ --> tests/compile_fail/over_cap.rs:9:7
+  |
+9 | #[sut(states(S = [A1, A2, A3, A4, A5], H = [B1, B2, B3, B4], M = [C1, C2, C3, C4]))]
+  |       ^^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/over_cap.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

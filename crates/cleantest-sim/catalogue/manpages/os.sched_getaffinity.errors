@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: sched_getaffinity.2
+# calls: sched_getaffinity.2: sched_setaffinity sched_getaffinity
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	sched_getaffinity.2	A supplied memory address was invalid.
+EINVAL/1	sched_getaffinity.2	The affinity bit mask mask contains no processors that are currently physically on the system and permitted to the thread according to any restrictions that may be imposed by cpuset cgroups or the "cpuset" mechanism described in cpuset (7).
+EINVAL/2	sched_getaffinity.2	( sched_getaffinity () and, before Linux 2.6.9, sched_setaffinity ()) cpusetsize is smaller than the size of the affinity mask used by the kernel.
+EPERM/1	sched_getaffinity.2	( sched_setaffinity ()) The calling thread does not have appropriate privileges. The caller needs an effective user ID equal to the real user ID or effective user ID of the thread identified by pid , or it must possess the CAP_SYS_NICE capability in the user namespace of the thread pid .
+ESRCH/1	sched_getaffinity.2	The thread whose ID is pid could not be found.

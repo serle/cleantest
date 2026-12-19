@@ -1,0 +1,189 @@
+# The programs `cargo xtask ceremony` measures: the seven shapes a test takes, and the guide's
+# first program. For each: its `lines` as rustfmt lays it out (its comments left out), how many
+# cleantest `terms` a reader must know to read it, and the `names` those terms are written as. Each
+# program is its `block`, every item of which must be a run of lines of a runner test, or a
+# runner `file` as it stands.
+- name: one value
+  lines: 10
+  terms: 3
+  names: ["expect", ".is", ".eq"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::sensors::{Debounce, Reading};
+
+    #[test]
+    fn a_burst_inside_the_window_raises_one_alarm() {
+        let mut filter = Debounce::builder().window_ms(50).build().unwrap();
+        let readings = [(0, 71.5), (10, 72.0), (40, 72.4), (120, 70.1)];
+        let alarms: Vec<u64> = readings.into_iter().filter_map(|(at, celsius)| filter.offer(Reading { at, celsius })).collect();
+        expect(&alarms).is("[0, 120]");
+        expect(&filter.suppressed()).eq(2);
+    }
+- name: test data from YAML, named checks
+  lines: 20
+  terms: 4
+  names: ["Scenario::from_yaml", "types:", "build", "checks:", "check"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::sensors::{Debounce, Reading};
+
+    #[test]
+    fn a_burst_inside_the_window_raises_one_alarm() {
+        let s = Scenario::from_yaml(
+            r"
+            types:
+              filter: { window_ms: 50 }       # through Debounce's own builder
+              readings: [[0, 71.5], [10, 72.0], [40, 72.4], [120, 70.1]]
+            checks:
+              alarms: [0, 120]
+              suppressed: 2
+            ",
+        );
+        let mut filter: Debounce = s.build("filter");
+        let readings: Vec<(u64, f64)> = s.build("readings");
+        let alarms: Vec<u64> = readings.into_iter().filter_map(|(at, celsius)| filter.offer(Reading { at, celsius })).collect();
+        s.check("alarms", &alarms);
+        s.check("suppressed", &filter.suppressed());
+    }
+- name: steps as data
+  lines: 18
+  terms: 6
+  names: ["scenario", "run", "sut:", "steps:", "expect_error:", "expect:"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::watchlist::Watchlist;
+
+    #[test]
+    fn a_full_watchlist_refuses_and_keeps_its_strikes() {
+        Watchlist::scenario(
+            r"
+            sut: { capacity: 2 }
+            steps:
+              - add: 5000
+              - add: 5050
+              - add: 5100
+                expect_error: Full
+              - remove: 5000
+            expect: { capacity: 2, strikes: [5050] }
+            ",
+        )
+        .run();
+    }
+- name: table
+  lines: 31
+  terms: 3
+  names: ["table", "given", "expect"]
+  block: |
+    use cleantest::prelude::*;
+    use serde::Deserialize;
+
+    #[derive(Deserialize)]
+    enum Right {
+        Call,
+        Put,
+    }
+
+    #[derive(Deserialize)]
+    struct Contract {
+        right: Right,
+        strike: u32,
+        spot: u32,
+    }
+
+    /// Intrinsic value: what exercising now would pay, in index points, never below zero.
+    fn intrinsic(c: &Contract) -> u32 {
+        match c.right {
+            Right::Call => c.spot.saturating_sub(c.strike),
+            Right::Put => c.strike.saturating_sub(c.spot),
+        }
+    }
+
+    #[test]
+    fn intrinsic_value_of_spx_options() {
+        table(
+            |c: Contract| intrinsic(&c),
+            r"
+            - { given: { right: Call, strike: 5000, spot: 5100 }, expect: 100 }
+            - { given: { right: Call, strike: 5200, spot: 5100 }, expect: 0 }
+            - { given: { right: Put,  strike: 5200, spot: 5100 }, expect: 100 }
+            - { given: { right: Put,  strike: 5100, spot: 5100 }, expect: 0 }
+            ",
+        );
+    }
+- name: refusal
+  lines: 16
+  terms: 7
+  names: ["scenario", "run", "sut:", "steps:", "expect_error:", "..", "expect:"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::bank::Bank;
+
+    #[test]
+    fn a_reading_out_of_range_is_refused_with_the_reading() {
+        Bank::scenario(
+            r"
+            sut: { min: -40.0, max: 125.0 }
+            steps:
+              - read: { sensor: t1, celsius: 21.5 }
+              - read: { sensor: t2, celsius: 140.0 }
+                expect_error: { OutOfRange: { sensor: t2, celsius: 140.0, .. } }
+            expect: { accepted: 1, .. }
+            ",
+        )
+        .run();
+    }
+- name: Pod row
+  lines: 20
+  terms: 5
+  names: ["Scenario::from_yaml", "types:", "build_pod", "checks:", "check", "_…", "as_bytes", "PodFields"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::quote::QuoteRow;
+    use zerocopy::IntoBytes;
+
+    #[test]
+    fn a_quote_row_built_by_field_reads_back_by_field() {
+        let s = Scenario::from_yaml(
+            r"
+            types:
+              row: { strike: 5000, right: Call, bid_cents: 1250, ask_cents: 1270 }
+            checks:
+              row: { strike: 5000, right: Call, bid_cents: 1250, ask_cents: 1270 }
+              bytes: 24
+              mid_cents: 1260
+            ",
+        );
+        let row: QuoteRow = s.build_pod("row");
+        s.check("row", &row);
+        s.check("bytes", &row.as_bytes().len());
+        s.check("mid_cents", &row.mid_cents());
+    }
+- name: a typestate as data
+  lines: 18
+  terms: 9
+  names: ["AnyProbe", "scenario", "run", "sut:", "steps:", "- expect:", "state:", "out:", "expect:"]
+  block: |
+    use cleantest::prelude::*;
+    use programs::probe::AnyProbe;
+
+    #[test]
+    fn a_probe_calibrates_then_reads_corrected_values() {
+        AnyProbe::scenario(
+            r"
+            sut: { sensor: t1, offset: -0.5 }
+            steps:
+              - calibrate: 0.25
+              - expect: { state: Calibrated, sensor: t1, offset: -0.25 }
+              - read: 72.0
+                out: { sensor: t1, celsius: 71.75 }
+              - zero
+            expect: { state: Calibrated, sensor: t1, offset: 0.0 }
+            ",
+        )
+        .run();
+    }
+- name: the guide's first program
+  lines: 12
+  terms: 8
+  names: ["expect", "m", ".len", ".each", "m::is", "$le", "..", ".some"]
+  file: tests/runner/runner-tests/tests/guide_first.rs

@@ -1,0 +1,37 @@
+$ cargo nextest run -E 'test(=the_desk_reads_whole_chains)'
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+────────────
+ Nextest run ID 8154fdda-0aa8-47c1-8865-4b0c5d6b9d13 with nextest profile: default
+    Starting 1 test across 8 binaries (23 tests skipped)
+        FAIL [   0.009s] (1/1) desk::machines the_desk_reads_whole_chains
+  stdout ───
+
+    running 1 test
+    test the_desk_reads_whole_chains ... FAILED
+
+    failures:
+
+    failures:
+        the_desk_reads_whole_chains
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.01s
+
+  stderr ───
+
+    thread 'the_desk_reads_whole_chains' (1582916) panicked at tests/machines.rs:36:30:
+    cleantest: the_desk_reads_whole_chains failed (seed 0x1, strategy random, point 43)
+      the program `desk/main` failed at tests/machines.rs:43:17:
+      ---- the_desk_reads_whole_chains (tests/machines.rs:43 (inline)) ----
+      failed: a value differs from its expectation
+        chain[999]: expected == 1240, got 0
+      
+      schedule: /work/desk/target/cleantest/schedules/the_desk_reads_whole_chains/1-1582915-0.sched
+      replay:   CLEANTEST_REPLAY=/work/desk/target/cleantest/schedules/the_desk_reads_whole_chains/1-1582915-0.sched cargo nextest run -p desk -E 'binary_id(desk::machines) & test(=the_desk_reads_whole_chains)'
+      keep:     .set("cluster.threads.seed", 0x1_u64)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.010s] 1 test run: 0 passed, 1 failed, 23 skipped
+        FAIL [   0.009s] (1/1) desk::machines the_desk_reads_whole_chains
+error: test run failed

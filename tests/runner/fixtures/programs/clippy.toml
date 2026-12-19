@@ -1,0 +1,59 @@
+# The crate under test reaches the machine only through its world (`W: World`). An excerpt of
+# cleantest's generated list: the wall clock, real sleeps, and the common doors to
+# files, the environment, processes and the network, so a test's world sees every read.
+# Clippy treats sources under the top-level `tests/` as test code, library targets included, and
+# this file replaces `tests/runner/fixtures/clippy.toml` for this crate: the four lines below keep
+# the restriction lints on here too (`cargo xtask fixture-lints`).
+allow-unwrap-in-tests = false
+allow-expect-in-tests = false
+allow-print-in-tests = false
+allow-dbg-in-tests = false
+disallowed-methods = [
+    { path = "std::time::Instant::now", reason = "read time through the type's world: `w.clock()`" },
+    { path = "std::time::SystemTime::now", reason = "read time through the type's world: `w.clock()`" },
+    { path = "std::thread::sleep", reason = "wait through the type's world: `w.clock()` (`sleep_by`, `sleep_by_async`)" },
+    { path = "tokio::time::sleep", reason = "wait through the type's world: `w.clock()` (`sleep_by_async`)" },
+    { path = "tokio::time::interval", reason = "wait through the type's world: `w.clock()` (`sleep_by_async`)" },
+    { path = "tokio::time::Instant::now", reason = "read time through the type's world: `w.clock()`" },
+    { path = "std::fs::read", reason = "read files through the type's world: `w.fs()`" },
+    { path = "std::fs::read_to_string", reason = "read files through the type's world: `w.fs()`" },
+    { path = "std::fs::write", reason = "write files through the type's world: `w.fs()`" },
+    { path = "std::fs::read_dir", reason = "read a directory through the type's world: `w.fs()`" },
+    { path = "std::fs::metadata", reason = "read files through the type's world: `w.fs()`" },
+    { path = "std::fs::create_dir_all", reason = "make directories through the type's world: `w.fs()`" },
+    { path = "std::fs::remove_file", reason = "remove files through the type's world: `w.fs()`" },
+    { path = "std::fs::rename", reason = "rename files through the type's world: `w.fs()`" },
+    { path = "std::fs::copy", reason = "copy files through the type's world: `w.fs()`" },
+    { path = "std::fs::remove_dir_all", reason = "remove directories through the type's world: `w.fs()`" },
+    { path = "std::fs::remove_dir", reason = "remove directories through the type's world: `w.fs()`" },
+    { path = "std::fs::create_dir", reason = "make directories through the type's world: `w.fs()`" },
+    { path = "std::fs::canonicalize", reason = "resolve paths through the type's world: `w.fs()`" },
+    { path = "std::fs::symlink_metadata", reason = "read files through the type's world: `w.fs()`" },
+    { path = "std::fs::hard_link", reason = "link files through the type's world: `w.fs()`" },
+    { path = "std::os::unix::fs::symlink", reason = "link files through the type's world: `w.fs()`" },
+    { path = "std::fs::File::open", reason = "open files through the type's world: `w.fs()`" },
+    { path = "std::fs::File::create", reason = "open files through the type's world: `w.fs()`" },
+    { path = "std::fs::OpenOptions::open", reason = "open files through the type's world: `w.fs()`" },
+    { path = "std::env::var", reason = "read the environment through the type's world: `w.env()`" },
+    { path = "std::env::var_os", reason = "read the environment through the type's world: `w.env()`" },
+    { path = "std::env::vars", reason = "read the environment through the type's world: `w.env()`" },
+    { path = "std::env::temp_dir", reason = "find the temporary directory through the type's world: `w.env().temp_dir()`" },
+    { path = "std::process::Command::new", reason = "start a program through the type's world: `w.os().spawn(..)`; a verb of the test's own in a second process is a child (`w.child(name)`)" },
+    { path = "std::net::TcpStream::connect", reason = "reach a service through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "std::net::UdpSocket::bind", reason = "reach a service through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "std::net::TcpListener::bind", reason = "serve through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "std::os::unix::net::UnixStream::connect", reason = "reach a service through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "std::os::unix::net::UnixListener::bind", reason = "serve through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "std::os::unix::net::UnixDatagram::bind", reason = "reach a service through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "libc::getenv", reason = "read the environment through the type's world: `w.env()`" },
+    { path = "libc::shm_unlink", reason = "remove shared memory through the type's world: `w.shm()`" },
+    { path = "libc::unlink", reason = "remove files through the type's world: `w.fs()`" },
+    { path = "libc::socket", reason = "reach a service through the type's world: `w.endpoint(Port, addr)`" },
+    { path = "libc::shm_open", reason = "map shared memory through the type's world: `w.shm()`" },
+    { path = "libc::memfd_create", reason = "map shared memory through the type's world: `w.shm()`" },
+    { path = "libc::mmap", reason = "map shared memory through the type's world: `w.shm()`" },
+    { path = "libc::open", reason = "open files through the type's world: `w.fs()`" },
+    { path = "libc::dlopen", reason = "open a library through the type's world: `w.loader()`" },
+    { path = "libc::dlsym", reason = "find a symbol through the type's world: `w.loader()`" },
+    { path = "libc::syscall", reason = "make the system call through the type's world: `w.os()`" },
+]

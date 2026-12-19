@@ -1,0 +1,5 @@
+error: `#[sut(state)]` takes no state: the block's self type says which states it covers, and the states are declared once, on the struct
+ --> tests/compile_fail/state_marker_name.rs:7:7
+  |
+7 | #[sut(state = Raw)] impl Probe<Raw> { #[verb] pub fn zero(&mut self) { self.offset = 0.0; } }
+  |       ^^^^^

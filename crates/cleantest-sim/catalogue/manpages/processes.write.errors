@@ -1,0 +1,22 @@
+# manpages-dev 6.17-1; sources: readv.2 write.2
+# calls: readv.2: readv writev preadv pwritev preadv2 pwritev2; write.2: write
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	readv.2	The sum of the iov_len values overflows an ssize_t value.
+EINVAL/2	readv.2	If RWF_ATOMIC is specified, the combination of the sum of the iov_len values and the offset value does not comply with the length and offset torn-write protection rules.
+EINVAL/3	readv.2	The vector count, iovcnt , is less than zero or greater than the permitted maximum. If RWF_ATOMIC is specified, this maximum is given by the stx_atomic_write_segments_max value from statx.
+EOPNOTSUPP/1	readv.2	RWF_DONTCACHE was set in flags and the file doesn't support it.
+EOPNOTSUPP/2	readv.2	An unknown flag is specified in flags .
+EAGAIN/1	write.2	The file descriptor fd refers to a file other than a socket and has been marked nonblocking ( O_NONBLOCK ), and the write would block. See open (2) for further details on the O_NONBLOCK flag.
+EAGAIN/2	write.2	The file descriptor fd refers to a socket and has been marked nonblocking ( O_NONBLOCK ), and the write would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EWOULDBLOCK/1	write.2	The file descriptor fd refers to a socket and has been marked nonblocking ( O_NONBLOCK ), and the write would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EBADF/1	write.2	fd is not a valid file descriptor or is not open for writing.
+EDESTADDRREQ/1	write.2	fd refers to a datagram socket for which a peer address has not been set using connect (2).
+EDQUOT/1	write.2	The user's quota of disk blocks on the filesystem containing the file referred to by fd has been exhausted.
+EFAULT/1	write.2	buf is outside your accessible address space.
+EFBIG/1	write.2	An attempt was made to write a file that exceeds the implementation-defined maximum file size or the process's file size limit, or to write at a position past the maximum allowed offset.
+EINTR/1	write.2	The call was interrupted by a signal before any data was written; see signal (7).
+EINVAL/4	write.2	fd is attached to an object which is unsuitable for writing; or the file was opened with the O_DIRECT flag, and either the address specified in buf , the value specified in count , or the file offset is not suitably aligned.
+EIO/1	write.2	A low-level I/O error occurred while modifying the inode. This error may relate to the write-back of data written by an earlier write (), which may have been issued to a different file descriptor on the same file. Since Linux 4.13, errors from write-back come with a promise that they may be reported by subsequent. write () requests, and will be reported by a subsequent fsync (2) (whether or not they were also reported by write ()). An alternate cause of EIO on networked filesystems is when an advisory lock had been taken out on the file descriptor and this lock has been lost. See the Lost locks section of fcntl (2) for further details.
+ENOSPC/1	write.2	The device containing the file referred to by fd has no room for the data.
+EPERM/1	write.2	The operation was prevented by a file seal; see fcntl (2).
+EPIPE/1	write.2	fd is connected to a pipe or socket whose reading end is closed. When this happens the writing process will also receive a SIGPIPE signal. (Thus, the write return value is seen only if the program catches, blocks or ignores this signal.)

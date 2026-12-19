@@ -1,0 +1,5 @@
+error: this `#[sut(state)]` block marks no method `#[verb]` and holds no `in_world`, so it adds nothing to `Probe`'s machine: remove `#[sut(state)]` (a block with no step takes no attribute)
+  --> tests/compile_fail/state_no_verb.rs:31:6
+   |
+31 | impl Probe<Cal> { //~ this `#[sut(state)]` block marks no method `#[verb]` and holds no `in_world`
+   |      ^^^^^

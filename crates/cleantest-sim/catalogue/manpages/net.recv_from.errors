@@ -1,0 +1,13 @@
+# manpages-dev 6.17-1; sources: recv.2
+# calls: recv.2: recv recvfrom recvmsg
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EAGAIN/1	recv.2	The socket is marked nonblocking and the receive operation would block, or a receive timeout had been set and the timeout expired before data was received. POSIX.1 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EWOULDBLOCK/1	recv.2	The socket is marked nonblocking and the receive operation would block, or a receive timeout had been set and the timeout expired before data was received. POSIX.1 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.
+EBADF/1	recv.2	The argument sockfd is an invalid file descriptor.
+ECONNREFUSED/1	recv.2	A remote host refused to allow the network connection (typically because it is not running the requested service).
+EFAULT/1	recv.2	The receive buffer pointer(s) point outside the process's address space.
+EINTR/1	recv.2	The receive was interrupted by delivery of a signal before any data was available; see signal (7).
+EINVAL/1	recv.2	Invalid argument passed.
+ENOMEM/1	recv.2	Could not allocate memory for recvmsg ().
+ENOTCONN/1	recv.2	The socket is associated with a connection-oriented protocol and has not been connected (see connect (2) and accept (2)).
+ENOTSOCK/1	recv.2	The file descriptor sockfd does not refer to a socket.

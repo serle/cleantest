@@ -1,0 +1,47 @@
+# manpages-dev 6.17-1; sources: clone.2
+# calls: clone.2: clone __clone2 clone3
+# errno/condition<TAB>page<TAB>the page's text for that condition
+E2BIG/1	clone.2	The kernel does not support some functionality requested in this clone3 () call: The size argument is larger than what the kernel supports, and there are non-zero values in the struct after the kernel-supported size.
+E2BIG/2	clone.2	The size argument is larger than the page size.
+EACCES/1	clone.2	CLONE_INTO_CGROUP was specified in cl_args.flags , but the restrictions (described in cgroups (7)) on placing the child process into the version 2 cgroup referred to by cl_args.cgroup are not met.
+EAGAIN/1	clone.2	Too many processes are already running; see fork (2).
+EBUSY/1	clone.2	CLONE_INTO_CGROUP was specified in cl_args.flags , but the file descriptor specified in cl_args.cgroup refers to a version 2 cgroup in which a domain controller is enabled.
+EEXIST/1	clone.2	One (or more) of the PIDs specified in set_tid already exists in the corresponding PID namespace.
+EINVAL/1	clone.2	Both CLONE_SIGHAND and CLONE_CLEAR_SIGHAND were specified in the flags mask.
+EINVAL/2	clone.2	CLONE_SIGHAND was specified in the flags mask, but CLONE_VM was not. (Since Linux 2.6.0.)
+EINVAL/3	clone.2	CLONE_THREAD was specified in the flags mask, but CLONE_SIGHAND was not. (Since Linux 2.5.35.)
+EINVAL/4	clone.2	CLONE_THREAD was specified in the flags mask, but the current process previously called unshare (2) with the CLONE_NEWPID flag or used setns (2) to reassociate itself with a PID namespace.
+EINVAL/5	clone.2	Both CLONE_FS and CLONE_NEWNS were specified in the flags mask.
+EINVAL/6	clone.2	Both CLONE_NEWUSER and CLONE_FS were specified in the flags mask.
+EINVAL/7	clone.2	Both CLONE_NEWIPC and CLONE_SYSVSEM were specified in the flags mask.
+EINVAL/8	clone.2	CLONE_NEWPID and one (or both) of CLONE_THREAD or CLONE_PARENT were specified in the flags mask.
+EINVAL/9	clone.2	CLONE_NEWUSER and CLONE_THREAD were specified in the flags mask.
+EINVAL/10	clone.2	CLONE_PARENT was specified, and the caller is an init process.
+EINVAL/11	clone.2	Returned by the glibc clone () wrapper function when fn or stack is specified as NULL.
+EINVAL/12	clone.2	CLONE_NEWIPC was specified in the flags mask, but the kernel was not configured with the CONFIG_SYSVIPC and CONFIG_IPC_NS options.
+EINVAL/13	clone.2	CLONE_NEWNET was specified in the flags mask, but the kernel was not configured with the CONFIG_NET_NS option.
+EINVAL/14	clone.2	CLONE_NEWPID was specified in the flags mask, but the kernel was not configured with the CONFIG_PID_NS option.
+EINVAL/15	clone.2	CLONE_NEWUSER was specified in the flags mask, but the kernel was not configured with the CONFIG_USER_NS option.
+EINVAL/16	clone.2	CLONE_NEWUTS was specified in the flags mask, but the kernel was not configured with the CONFIG_UTS_NS option.
+EINVAL/17	clone.2	stack is not aligned to a suitable boundary for this architecture. For example, on aarch64, stack must be a multiple of 16.
+EINVAL/18	clone.2	CLONE_DETACHED was specified in the flags mask.
+EINVAL/19	clone.2	CLONE_PIDFD was specified together with CLONE_DETACHED in the flags mask.
+EINVAL/20	clone.2	CLONE_PIDFD was specified together with CLONE_THREAD in the flags mask.
+EINVAL/21	clone.2	CLONE_PIDFD was specified together with CLONE_PARENT_SETTID in the flags mask.
+EINVAL/22	clone.2	set_tid_size is greater than the number of nested PID namespaces.
+EINVAL/23	clone.2	One of the PIDs specified in set_tid was an invalid.
+EINVAL/24	clone.2	CLONE_THREAD or CLONE_PARENT was specified in the flags mask, but a signal was specified in exit_signal .
+EINVAL/25	clone.2	stack was not aligned to a 128-bit boundary.
+ENOMEM/1	clone.2	Cannot allocate sufficient memory to allocate a task structure for the child, or to copy those parts of the caller's context that need to be copied.
+ENOSPC/1	clone.2	CLONE_NEWPID was specified in the flags mask, but the limit on the nesting depth of PID namespaces would have been exceeded; see pid_namespaces (7).
+ENOSPC/2	clone.2	CLONE_NEWUSER was specified in the flags mask, and the call would cause the limit on the number of nested user namespaces to be exceeded. See user_namespaces (7). From Linux 3.11 to Linux 4.8, the error diagnosed in this case was EUSERS .
+EUSERS/1	clone.2	CLONE_NEWUSER was specified in the flags mask, and the call would cause the limit on the number of nested user namespaces to be exceeded. See user_namespaces (7). From Linux 3.11 to Linux 4.8, the error diagnosed in this case was EUSERS .
+ENOSPC/3	clone.2	One of the values in the flags mask specified the creation of a new user namespace, but doing so would have caused the limit defined by the corresponding file in /proc/sys/user to be exceeded. For further details, see namespaces (7).
+EOPNOTSUPP/1	clone.2	CLONE_INTO_CGROUP was specified in cl_args.flags , but the file descriptor specified in cl_args.cgroup refers to a version 2 cgroup that is in the domain invalid state.
+EPERM/1	clone.2	CLONE_NEWCGROUP , CLONE_NEWIPC , CLONE_NEWNET , CLONE_NEWNS , CLONE_NEWPID , or CLONE_NEWUTS was specified by an unprivileged process (process without CAP_SYS_ADMIN ).
+EPERM/2	clone.2	CLONE_PID was specified by a process other than process 0. (This error occurs only on Linux 2.5.15 and earlier.)
+EPERM/3	clone.2	CLONE_NEWUSER was specified in the flags mask, but either the effective user ID or the effective group ID of the caller does not have a mapping in the parent namespace (see user_namespaces (7)).
+EPERM/4	clone.2	CLONE_NEWUSER was specified in the flags mask and the caller is in a chroot environment (i.e., the caller's root directory does not match the root directory of the mount namespace in which it resides).
+EPERM/5	clone.2	set_tid_size was greater than zero, and the caller lacks the CAP_SYS_ADMIN capability in one or more of the user namespaces that own the corresponding PID namespaces.
+ERESTARTNOINTR/1	clone.2	System call was interrupted by a signal and will be restarted. (This can be seen only during a trace.)
+EUSERS/2	clone.2	CLONE_NEWUSER was specified in the flags mask, and the limit on the number of nested user namespaces would be exceeded. See the discussion of the ENOSPC error above.

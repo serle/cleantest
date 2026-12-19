@@ -1,0 +1,11 @@
+thread 'goldens::world' failed at tests/runner/runner-tests/tests/goldens.rs:128:13:
+---- goldens::world (tests/runner/runner-tests/tests/goldens.rs:128 (inline)) ----
+failed: a value differs from its expectation
+  expect.limit: expected 6, got 5
+--- world
+  test: goldens::world
+  evidence: target/cleantest/goldens-world-66621d147c40a161-0/ (kept when the test fails)
+  journal (2 of 2 events, the last):
+    env.var DESK_REGION "us-east" @0s
+    fs.read_to_string /etc/desk/limit.txt @0s
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::world)'

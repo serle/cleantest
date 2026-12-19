@@ -1,0 +1,13 @@
+error: `#[verb]` `prime` cannot be a step of `Probe`: its argument `f` is an `impl Trait`, which has no type a step can store (a function is not data: perform the step in code); change the signature, or remove `#[verb]` and leave the method unscripted
+  --> tests/compile_fail/fn_arg.rs:10:48
+   |
+10 | #[sut(state)] impl Probe<Raw> { #[verb] pub fn prime(&mut self, f: impl FnOnce(&mut f64)) { f(&mut self.offset) } }
+   |                                                ^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/fn_arg.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut, verb};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

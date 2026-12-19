@@ -1,0 +1,37 @@
+[package]
+name = "cleantest-sim-spdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Simulated NVMe drives and targets and the SPDK that drives them, for a cleantest world, with the conformance cases the simulated and the real ones both pass"
+
+[package.metadata.cleantest]
+tier = "families"
+role = "surface"
+
+[features]
+# `conformance`: the cases, written once against any world, and the suite that runs them.
+conformance = ["dep:cleantest-conformance", "dep:devlib-dpdk"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0" }
+cleantest-conformance = { path = "../cleantest-conformance", version = "=0.1.0", features = ["sim"], optional = true }
+# The environment SPDK starts, and the container its memory is mapped in.
+cleantest-sim-dpdk = { path = "../cleantest-sim-dpdk", version = "=0.1.0" }
+devlib = { workspace = true }
+# The C types, the entries and the layouts: the simulated library answers the same declarations
+# the real one is bound by.
+# As above; and, for the cases, the environment a start over the program's own runs on.
+devlib-dpdk = { workspace = true, optional = true }
+devlib-spdk = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"] }
+# The configuration a program gives the subsystems.
+serde_json = { workspace = true }
+worldports = { workspace = true, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+
+[lints]
+workspace = true

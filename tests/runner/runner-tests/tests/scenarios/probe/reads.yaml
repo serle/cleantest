@@ -1,0 +1,6 @@
+sut: { sensor: t1, offset: -0.5 }
+steps:
+  - calibrate: 0.25
+  - read: 72.0
+    out: { sensor: t1, celsius: 71.75 }
+expect: { state: Calibrated, sensor: t1, offset: -0.25 }

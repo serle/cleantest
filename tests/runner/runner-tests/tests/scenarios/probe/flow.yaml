@@ -1,0 +1,3 @@
+sut: { sensor: t1, offset: -0.5 }
+steps: [calibrate: 0.25, zero]
+expect: { state: Calibrated, offset: 0.0, .. }

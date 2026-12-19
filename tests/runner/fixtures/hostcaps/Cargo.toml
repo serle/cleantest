@@ -1,0 +1,22 @@
+[package]
+name = "hostcaps"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Probes of the host's devices for the runner's tests: what `requires:` asks of a linked crate."
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+[dependencies]
+# `library_fakes!` names this crate in what it writes.
+cleantest-sim = { path = "../../../../crates/cleantest-sim" }
+
+[lints]
+workspace = true

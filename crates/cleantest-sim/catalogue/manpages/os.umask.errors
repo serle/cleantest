@@ -1,0 +1,3 @@
+# manpages-dev 6.17-1; sources: umask.2
+# calls: umask.2: umask
+# errno/condition<TAB>page<TAB>the page's text for that condition

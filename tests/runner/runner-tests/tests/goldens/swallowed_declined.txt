@@ -1,0 +1,11 @@
+thread 'goldens::swallowed_declined' failed at tests/runner/runner-tests/tests/goldens.rs:194:13:
+---- goldens::swallowed_declined (tests/runner/runner-tests/tests/goldens.rs:194 (inline)) ----
+failed: the test never checked part of its scenario
+  the SUT's call `quotes.call "SPX"` (at tests/runner/runner-tests/tests/goldens.rs:198, thread quoter) was declined: cleantest simulates no endpoint, so a call to `quotes` has no answer: give the SUT a client that the test writes; nothing failed the test with it (a fallback, a spawned thread or task, a `catch_unwind` or a `Drop` caught its panic): a test that expects it takes it with `expect_declined:` in a scenario's YAML, `s.expect_declined()` in a scenario in code, or `w.take_declined()` on a world built in code
+--- world
+  test: goldens::swallowed_declined
+  evidence: target/cleantest/goldens-swallowed_declined-41f4fda3a835c7ac-0/ (kept when the test fails)
+  journal (2 of 2 events, the last):
+    quotes.connect 10.0.0.5:7000 @0s
+    quotes.declined call "SPX" @0s
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::swallowed_declined)'

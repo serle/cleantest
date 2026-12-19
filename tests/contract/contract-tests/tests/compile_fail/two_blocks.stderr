@@ -1,0 +1,23 @@
+error[E0428]: the name `Tally_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+  --> tests/compile_fail/two_blocks.rs:20:1
+   |
+12 | #[sut]
+   | ------ previous definition of the type `Tally_has_one_sut_block__put_every_verb_in_it` here
+...
+20 | #[sut] //~ the name `Tally_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+   | ^^^^^^ `Tally_has_one_sut_block__put_every_verb_in_it` redefined here
+   |
+   = note: `Tally_has_one_sut_block__put_every_verb_in_it` must be defined only once in the type namespace of this module
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0428]: the name `TallyStep` is defined multiple times
+  --> tests/compile_fail/two_blocks.rs:20:1
+   |
+12 | #[sut]
+   | ------ previous definition of the type `TallyStep` here
+...
+20 | #[sut] //~ the name `Tally_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+   | ^^^^^^ `TallyStep` redefined here
+   |
+   = note: `TallyStep` must be defined only once in the type namespace of this module
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

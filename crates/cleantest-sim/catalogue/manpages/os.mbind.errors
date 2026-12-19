@@ -1,0 +1,14 @@
+# manpages-dev 6.17-1; sources: mbind.2
+# calls: mbind.2: mbind
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	mbind.2	Part or all of the memory range specified by nodemask and maxnode points outside your accessible address space.
+EFAULT/2	mbind.2	there was an unmapped hole in the specified memory range specified by addr and size .
+EINVAL/1	mbind.2	An invalid value was specified for flags or mode ; or addr + size was less than addr ; or addr is not a multiple of the system page size.
+EINVAL/2	mbind.2	mode is MPOL_DEFAULT and nodemask specified a nonempty set; or mode is MPOL_BIND or MPOL_INTERLEAVE and nodemask is empty.
+EINVAL/3	mbind.2	maxnode exceeds a kernel-imposed limit.
+EINVAL/4	mbind.2	nodemask specifies one or more node IDs that are greater than the maximum supported node ID.
+EINVAL/5	mbind.2	none of the node IDs specified by nodemask are on-line and allowed by the thread's current cpuset context, or none of the specified nodes contain memory.
+EINVAL/6	mbind.2	the mode argument specified both MPOL_F_STATIC_NODES and MPOL_F_RELATIVE_NODES .
+EIO/1	mbind.2	MPOL_MF_STRICT was specified and an existing page was already on a node that does not follow the policy; or MPOL_MF_MOVE or MPOL_MF_MOVE_ALL was specified and the kernel was unable to move all existing pages in the range.
+ENOMEM/1	mbind.2	Insufficient kernel memory was available.
+EPERM/1	mbind.2	The flags argument included the MPOL_MF_MOVE_ALL flag and the caller does not have the CAP_SYS_NICE privilege.

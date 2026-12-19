@@ -1,0 +1,7 @@
+# The workspace's cleantest file. Only `real_mounts:` is read today: where the real
+# filesystems are for a test that declares `world.fs.mounts`. Each is a directory the
+# test user can write on a filesystem of that type. The contract tests that need one are ignored
+# by default (`--run-ignored only` runs them on a host that has it).
+real_mounts:
+  ext4: /mnt/ct-ext4              # a directory on an ext4
+  hugetlbfs: /mnt/ct-huge         # a directory on a hugetlbfs mount, e.g. pagesize=2M

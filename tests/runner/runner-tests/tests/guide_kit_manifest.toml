@@ -1,0 +1,14 @@
+[dependencies]
+cleantest-contract = { git = "https://github.com/serle/cleantest" }
+cleantest = { git = "https://github.com/serle/cleantest", optional = true }
+
+[features]
+# The public test kit, `programs::testkit`: a user turns it on in their dev-dependencies.
+testkit = ["dep:cleantest"]
+# The package's own harness: the kit plus internal seams, for its own tests only.
+harness = ["testkit"]
+
+[dev-dependencies]
+cleantest = { git = "https://github.com/serle/cleantest" }
+# This package's own integration tests see `programs::harness`.
+programs = { path = ".", features = ["harness"] }

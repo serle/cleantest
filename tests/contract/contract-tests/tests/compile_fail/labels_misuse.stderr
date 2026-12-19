@@ -1,0 +1,17 @@
+error: the label `a.reached` is listed twice
+ --> tests/compile_fail/labels_misuse.rs:6:30
+  |
+6 | #[sut(labels = ["a.reached", "a.reached"])] //~ the label `a.reached` is listed twice
+  |                              ^^^^^^^^^^^
+
+error: `labels` lists the label names as strings: `labels = ["ring.wrapped", "refused.full"]`
+  --> tests/compile_fail/labels_misuse.rs:11:17
+   |
+11 | #[sut(labels = [b_reached])] //~ `labels` lists the label names as strings
+   |                 ^^^^^^^^^
+
+error: a label is a name with no spaces (`ring.wrapped`), as `cover:` writes it
+  --> tests/compile_fail/labels_misuse.rs:16:17
+   |
+16 | #[sut(labels = ["c reached"])] //~ a label is a name with no spaces
+   |                 ^^^^^^^^^^^

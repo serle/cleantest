@@ -1,0 +1,24 @@
+error[E0080]: evaluation panicked: library_fakes!: a `fakes:` row names a function, by its name or its path
+  --> tests/compile_fail/fakes_row_not_a_function.rs:15:1
+   |
+15 | library_fakes! { name: P, "libt.so.1": { fakes: [NOT_A_FN] }, }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `P::__CT_FAKES_0` failed inside this call
+   |
+note: inside `cleantest_sim::provider::rows::__function::<usize>`
+  --> $RUST/core/src/panic.rs
+   |
+   |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+   |
+  ::: $WORKSPACE/crates/cleantest-sim/src/provider/rows.rs
+   |
+   |     assert!(size_of::<F>() == 0, "library_fakes!: a `fakes:` row names a function, by its name or its path");
+   |     -------------------------------------------------------------------------------------------------------- in this macro invocation
+
+note: erroneous constant encountered
+  --> tests/compile_fail/fakes_row_not_a_function.rs:15:1
+   |
+15 | library_fakes! { name: P, "libt.so.1": { fakes: [NOT_A_FN] }, }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this note originates in the macro `library_fakes` (in Nightly builds, run with -Z macro-backtrace for more info)

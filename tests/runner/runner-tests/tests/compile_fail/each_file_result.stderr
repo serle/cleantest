@@ -1,0 +1,5 @@
+error: an #[each_file] function returns nothing: a returned `Result` would be dropped and the test would pass; call `s.run()`, which fails the test
+ --> tests/compile_fail/each_file_result.rs:7:39
+  |
+7 | fn each_book_scenario(s: Scenario) -> Result<(), String> { //~ an #[each_file] function returns nothing
+  |                                       ^^^^^^

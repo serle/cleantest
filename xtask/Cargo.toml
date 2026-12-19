@@ -1,0 +1,29 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "tooling"
+role = "bin"
+leaf = true
+
+[dependencies]
+serde = { workspace = true, features = ["derive", "std"] }
+serde_json.workspace = true
+thiserror.workspace = true
+fancy-regex.workspace = true
+serde_yaml_ng.workspace = true
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+# The world contract as data: the door check reads its method table, its catalogue's entries,
+# the conformance suite's list, and the real calls each of `Host`'s typed calls may make.
+worldports = { workspace = true, features = ["std"] }
+worldports-host = { workspace = true }
+
+[lints]
+workspace = true

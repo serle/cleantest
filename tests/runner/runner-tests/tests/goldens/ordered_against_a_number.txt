@@ -1,0 +1,5 @@
+thread 'goldens::ordered_against_a_number' failed at tests/runner/runner-tests/tests/goldens.rs:229:5:
+---- goldens::ordered_against_a_number (tests/runner/runner-tests/tests/goldens.rs:229 (inline)) ----
+failed: a value differs from its expectation
+  v: expected the int 10200, got the text "10200" (`Version` reports as text, and equals the text it reports; YAML reads the expectation as an int: quote it, '10200')
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::ordered_against_a_number)'

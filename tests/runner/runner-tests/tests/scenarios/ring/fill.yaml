@@ -1,0 +1,4 @@
+# Fill the ring past its capacity and drain it: no expectation is written, because every step's
+# refusal, output and state are the model's (`.against::<Reference>()`).
+sut: { capacity: 3 }
+steps: [ { push: 1 }, { push: 2 }, { push: 3 }, { push: 4 }, pop, pop, pop, pop ]

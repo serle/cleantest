@@ -1,0 +1,9 @@
+error[E0038]: the trait `World` is not dyn compatible
+ --> tests/compile_fail/dyn_os.rs:6:14
+  |
+6 | fn tick(_w: &dyn World) {} //~ not dyn compatible
+  |              ^^^^^^^^^ `World` is not dyn compatible
+  |
+  = note: the trait is not dyn compatible because it requires `Self: Sized`
+  = note: for a trait to be dyn compatible it needs to allow building a vtable
+          for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>

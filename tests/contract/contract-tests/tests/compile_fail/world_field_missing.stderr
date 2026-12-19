@@ -1,0 +1,24 @@
+error[E0277]: `#[sut]` finds no world in `Hand<SimWorld>`: a world SUT's start built in another world could not be refused
+  --> tests/compile_fail/world_field_missing.rs:10:16
+   |
+ 9 | #[sut]
+   | ------ required by a bound introduced by this call
+10 | impl<W: World> Hand<W> {
+   |                ^^^^ holds no world `#[sut]` can find
+   |
+help: the trait `cleantest_contract::__private::WorldTie` is not implemented for `Hand<SimWorld>`
+  --> tests/compile_fail/world_field_missing.rs:5:1
+   |
+ 5 | pub struct Hand<W: World = Host> { w: W, n: u32 }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[derive(Report)]` finds the fields that hold the world; a type whose `Report` is written by hand names its world field, `#[sut(world = w)]`, whose type is `W`, a part's resource, or a type that derives `Report` and holds the world
+help: the following other types implement trait `cleantest_contract::__private::WorldTie`
+  --> $WORKSPACE/crates/cleantest-sim/src/__private.rs
+   |
+   | impl WorldTie for SimWorld {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ `SimWorld`
+   |
+  ::: $WORKSPACE/crates/cleantest-sim/src/os/kernel/shm.rs
+   |
+   | impl WorldTie for PosixRegion<SimKernel> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `PosixRegion<SimKernel>`

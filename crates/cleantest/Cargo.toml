@@ -1,0 +1,56 @@
+[package]
+name = "cleantest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Tests from YAML scenarios and a fluent API, over a simulated world: the runner and the umbrella crate."
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "surface"
+
+[features]
+default = ["zerocopy"]
+# `.that(m)` on the chain: a googletest matcher over a borrowed value. The 0.x coupling stays here.
+googletest = ["dep:googletest"]
+# `Bytes` reads a Pod value's fields; `PodFields` re-exported with its derive.
+zerocopy = ["cleantest-contract/zerocopy", "dep:zerocopy"]
+# Polled checks and scenarios over `TokioClock`: advancing tokio's paused time is
+# `tokio::time::advance`. cleantest depends on no runtime otherwise.
+tokio = ["dep:tokio", "worldports-host/tokio"]
+# `generate:`: scenarios whose steps are drawn from a distribution, checked against the
+# `.against` model, shrunk, and saved to `regressions/`. proptest is heavy, so it
+# is off by default; a `generate:` file run without it fails, naming this feature.
+generate = ["dep:proptest"]
+
+[dependencies]
+# Pinned exactly: the runner calls hidden items of `cleantest-contract` and the macros, which carry
+# no semver promise; the crates release in lockstep.
+cleantest-contract = { path = "../cleantest-contract", version = "=0.1.0", features = ["std", "serde", "derive", "sim", "sites"] }
+cleantest-macros = { path = "../cleantest-macros", version = "=0.1.0" }
+# The world contract the runner drives (`Clock`, `Timestamp`), and the process clocks it polls
+# (`TokioClock`). The test world turns on `site_tables` through `cleantest-contract`'s `sites`.
+worldports = { workspace = true, features = ["std"] }
+worldports-host = { workspace = true }
+# Named for their exact pins alone: `worldports-macros` comes through `worldports`' `macros`
+# feature, and `childsafe` through `forkserver` and `worldports-host`, whose requirements on it
+# are carets; naming them fixes the one release a test binary links.
+worldports-macros = { workspace = true }
+childsafe = { workspace = true }
+serde = { workspace = true, features = ["std", "derive"] }
+serde_yaml_ng.workspace = true
+serde_ignored.workspace = true
+regex.workspace = true
+thiserror.workspace = true
+zerocopy = { workspace = true, optional = true }
+googletest = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true, features = ["time", "test-util", "rt"] }
+proptest = { workspace = true, optional = true }
+
+# The tests label calls with a library's `sites!` table.
+[dev-dependencies]
+worldports = { workspace = true, features = ["std", "macros"] }
+
+[lints]
+workspace = true

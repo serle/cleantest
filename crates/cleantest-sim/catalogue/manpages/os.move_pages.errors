@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: move_pages.2
+# calls: move_pages.2: move_pages
+# errno/condition<TAB>page<TAB>the page's text for that condition
+E2BIG/1	move_pages.2	Too many pages to move. Since Linux 2.6.29, the kernel no longer generates this error.
+EACCES/1	move_pages.2	One of the target nodes is not allowed by the current cpuset.
+EFAULT/1	move_pages.2	Parameter array could not be accessed.
+EINVAL/1	move_pages.2	Flags other than MPOL_MF_MOVE and MPOL_MF_MOVE_ALL was specified or an attempt was made to migrate pages of a kernel thread.
+ENODEV/1	move_pages.2	One of the target nodes is not online.
+EPERM/1	move_pages.2	The caller specified MPOL_MF_MOVE_ALL without sufficient privileges ( CAP_SYS_NICE ).
+EPERM/2	move_pages.2	the caller attempted to move pages of a process belonging to another user but did not have privilege to do so ( CAP_SYS_NICE ).
+ESRCH/1	move_pages.2	Process does not exist.

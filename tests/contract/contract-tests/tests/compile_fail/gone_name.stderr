@@ -1,0 +1,13 @@
+error: `Gone` is how the machine reports a value a verb took: name this value otherwise, `rename(Value = Name)`
+ --> tests/compile_fail/gone_name.rs:7:22
+  |
+7 | #[sut(states = [Raw, Gone])]
+  |                      ^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/gone_name.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

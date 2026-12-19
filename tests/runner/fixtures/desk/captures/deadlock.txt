@@ -1,0 +1,37 @@
+$ cargo nextest run -E 'test(=both_books_are_updated)'
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+────────────
+ Nextest run ID b38a2ff8-0267-4531-87b5-45fdcc97d6fe with nextest profile: default
+    Starting 1 test across 7 binaries (15 tests skipped)
+        FAIL [   0.005s] (1/1) desk::deadlock both_books_are_updated
+  stdout ───
+
+    running 1 test
+    test both_books_are_updated ... FAILED
+
+    failures:
+
+    failures:
+        both_books_are_updated
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'both_books_are_updated' (1376994) panicked at tests/deadlock.rs:10:5:
+    cleantest: both_books_are_updated failed (seed 0x1, strategy random, point 7)
+      deadlock: no thread is runnable and nothing is pending
+        `main`: in `threads.lock_by`, waiting for mutex #2, held by `hedger` (no deadline before the horizon)
+        `hedger`: in `threads.lock_by`, waiting for mutex #1, held by `main` (no deadline before the horizon)
+        cycle: `hedger` waits for mutex #1, held by `main` (deadline never); `main` waits for mutex #2, held by `hedger` (deadline never): no wait of it can end
+        clock: t+0 ns; rule 1, step_growth: eighth, first_step: 1µs, idle_after: 128, force_after: 10000, stuck_after: 1000000, horizon: 3600s, max_unyielding: 100000000, ticks: clock
+      note: cycle: `hedger` waits for mutex #1, held by `main` (deadline never); `main` waits for mutex #2, held by `hedger` (deadline never): no wait of it can end
+      schedule: /work/desk/target/cleantest/schedules/both_books_are_updated/1-1376991-0.sched
+      replay:   CLEANTEST_REPLAY=/work/desk/target/cleantest/schedules/both_books_are_updated/1-1376991-0.sched cargo nextest run -p desk -E 'binary_id(desk::deadlock) & test(=both_books_are_updated)'
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.005s] 1 test run: 0 passed, 1 failed, 15 skipped
+        FAIL [   0.005s] (1/1) desk::deadlock both_books_are_updated
+error: test run failed

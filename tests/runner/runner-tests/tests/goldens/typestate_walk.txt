@@ -1,0 +1,5 @@
+thread 'goldens::typestate_walk' failed at tests/runner/runner-tests/tests/goldens.rs:265:6:
+---- goldens::typestate_walk (tests/runner/runner-tests/tests/goldens.rs:257 (inline)) ----
+failed: the scenario did not load
+  at steps[0] `read`: `read` is not a verb of state Raw (reached by the start); it is a verb of Calibrated
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::typestate_walk)'

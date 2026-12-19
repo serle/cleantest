@@ -1,0 +1,24 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/fakes_check_other_keys.rs:25:61
+   |
+25 | library_fakes! { name: P, "libt.so.1": { keys: Keys, check: accepts_other }, }
+   | ------------------------------------------------------------^^^^^^^^^^^^^-----
+   | |                                                           |
+   | |                                                           expected fn pointer, found fn item
+   | arguments to this enum variant are incorrect
+   |
+   = note: expected fn pointer `for<'a> fn(&'a Keys) -> Result<Accepted, KeysError>`
+                 found fn item `for<'a> fn(&'a OtherKeys) -> Result<Accepted, KeysError> {accepts_other}`
+help: the type constructed contains `for<'a> fn(&'a OtherKeys) -> Result<Accepted, KeysError> {accepts_other}` due to the type of the argument passed
+  --> tests/compile_fail/fakes_check_other_keys.rs:25:1
+   |
+25 | library_fakes! { name: P, "libt.so.1": { keys: Keys, check: accepts_other }, }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------^^^^^
+   |                                                             |
+   |                                                             this argument influences the type of `Some`
+note: tuple variant defined here
+  --> $RUST/core/src/option.rs
+   |
+   |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+   |     ^^^^
+   = note: this error originates in the macro `library_fakes` (in Nightly builds, run with -Z macro-backtrace for more info)

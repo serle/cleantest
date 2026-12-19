@@ -1,0 +1,5 @@
+error: `#[sut(world)]` is not needed: a SUT generic over its world (`impl<W: World> Desk<W>`) is found by that bound, and `#[derive(Report)]` finds the fields that hold it (a type whose `Report` is written by hand names its world field, `#[sut(world = w)]`)
+ --> tests/compile_fail/world_key.rs:6:7
+  |
+6 | #[sut(world)] impl<W: World> Desk<W> { pub fn in_world(w: W) -> Self { Self { w, n: 0 } } #[verb] pub fn bump(&mut self) { self.n += ...
+  |       ^^^^^

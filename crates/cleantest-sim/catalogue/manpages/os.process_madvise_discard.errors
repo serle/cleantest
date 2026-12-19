@@ -1,0 +1,11 @@
+# manpages-dev 6.17-1; sources: process_madvise.2
+# calls: process_madvise.2: process_madvise
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	process_madvise.2	pidfd is not a valid PID file descriptor.
+EFAULT/1	process_madvise.2	The memory described by iovec is outside the accessible address space of the process referred to by pidfd .
+EINVAL/1	process_madvise.2	flags is not 0.
+EINVAL/2	process_madvise.2	The sum of the iov_len values of iovec overflows a ssize_t value.
+EINVAL/3	process_madvise.2	n is too large.
+ENOMEM/1	process_madvise.2	Could not allocate memory for internal copies of the iovec structures.
+EPERM/1	process_madvise.2	The caller does not have permission to access the address space of the process pidfd .
+ESRCH/1	process_madvise.2	The target process does not exist (i.e., it has terminated and been waited on).

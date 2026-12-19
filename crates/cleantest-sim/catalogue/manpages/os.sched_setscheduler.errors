@@ -1,0 +1,8 @@
+# manpages-dev 6.17-1; sources: sched_setscheduler.2
+# calls: sched_setscheduler.2: sched_setscheduler sched_getscheduler
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	sched_setscheduler.2	Invalid arguments: pid is negative or param is NULL.
+EINVAL/2	sched_setscheduler.2	( sched_setscheduler ()) policy is not one of the recognized policies.
+EINVAL/3	sched_setscheduler.2	( sched_setscheduler ()) param does not make sense for the specified policy .
+EPERM/1	sched_setscheduler.2	The calling thread does not have appropriate privileges.
+ESRCH/1	sched_setscheduler.2	The thread whose ID is pid could not be found.

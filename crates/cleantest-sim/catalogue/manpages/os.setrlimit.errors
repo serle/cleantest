@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: setrlimit.2
+# calls: setrlimit.2: getrlimit setrlimit prlimit
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	setrlimit.2	A pointer argument points to a location outside the accessible address space.
+EINVAL/1	setrlimit.2	The value specified in resource is not valid; or, for setrlimit () or prlimit (): rlim->rlim_cur was greater than rlim->rlim_max .
+EPERM/1	setrlimit.2	An unprivileged process tried to raise the hard limit; the CAP_SYS_RESOURCE capability is required to do this.
+EPERM/2	setrlimit.2	The caller tried to increase the hard RLIMIT_NOFILE limit above the maximum defined by /proc/sys/fs/nr_open (see proc (5))
+EPERM/3	setrlimit.2	( prlimit ()) The calling process did not have permission to set limits for the process specified by pid .
+ESRCH/1	setrlimit.2	Could not find a process with the ID specified in pid .

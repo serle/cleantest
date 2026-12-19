@@ -1,0 +1,6 @@
+thread 'goldens::quoted_key' failed at tests/runner/runner-tests/tests/goldens.rs:374:5:
+---- goldens::quoted_key (tests/runner/runner-tests/tests/goldens.rs:374 (inline)) ----
+failed: a value differs from its expectation (and 1 more)
+  m."window.ms": expected 2, got 1
+  m."a b.c": expected 2, got 1
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::quoted_key)'

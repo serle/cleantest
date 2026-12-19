@@ -1,0 +1,29 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/fakes_conform_fixture_type.rs:27:66
+   |
+27 | library_fakes! { name: PROVIDERS, "libctconform.so.1": { fakes: [ctc_open] }, calls: [calls::CALLS], }
+   | -----------------------------------------------------------------^^^^^^^^-----------------------------
+   | |                                                                |
+   | |                                                                expected "C" fn, found "Rust" fn
+   | arguments to this function are incorrect
+   |
+   = note: expected fn pointer `extern "C" fn(String) -> String`
+                 found fn item `fn(String) -> String {ctc_open}`
+note: function defined here
+  --> $WORKSPACE/crates/cleantest-sim/src/provider/rows.rs
+   |
+   | pub fn __same_abi<P>(_: PhantomData<P>, _: P) {}
+   |        ^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/compile_fail/fakes_conform_fixture_type.rs:28:1
+   |
+28 | cleantest_sim::assert_fakes_conform! { providers: PROVIDERS, open: ctc_open, create: ctc_create, word: ctc_word, walk: ctc_walk, pair: ctc_pair, crash: ctc_crash }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | expected "C" fn, found "Rust" fn
+   | expected because of the type of the associated constant
+   |
+   = note: expected fn pointer `unsafe extern "C" fn(*mut *mut c_void) -> i32`
+                 found fn item `fn(String) -> String {ctc_open}`
+   = note: this error originates in the macro `cleantest_sim::assert_fakes_conform` (in Nightly builds, run with -Z macro-backtrace for more info)

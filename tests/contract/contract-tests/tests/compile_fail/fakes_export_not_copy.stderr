@@ -1,0 +1,13 @@
+error[E0277]: the trait bound `String: Copy` is not satisfied
+  --> tests/compile_fail/fakes_export_not_copy.rs:14:69
+   |
+14 | library_fakes! { name: P, "libt.so.1": { exports: { t_name: { type: String, value: String::new() } } }, }
+   |                                                                     ^^^^^^ the trait `Copy` is not implemented for `String`
+   |
+note: required by a bound in `cleantest_sim::provider::rows::DataRow::__of`
+  --> $WORKSPACE/crates/cleantest-sim/src/provider/rows.rs
+   |
+   | impl DataRow {
+...
+   |     pub const fn __of<T: Copy + 'static>(symbol: &'static str, node: Option<&'static str>, first: &'static First<T>) -> Self {
+   |                          ^^^^ required by this bound in `DataRow::__of`

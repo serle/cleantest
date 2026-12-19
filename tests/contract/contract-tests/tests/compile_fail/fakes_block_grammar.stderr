@@ -1,0 +1,77 @@
+error: unknown key `nod`; a fake's row has `symbol`, `node`, `default`, `function`
+  --> tests/compile_fail/fakes_block_grammar.rs:26:64
+   |
+26 | library_fakes! { name: P1, "libt.so.1": { fakes: [{ symbol: a, nod: "T_1" }] }, }
+   |                                                                ^^^
+
+error: unknown key `export`; a file has `keys`, `check`, `needs`, `fakes`, `exports`, `thread_locals`
+  --> tests/compile_fail/fakes_block_grammar.rs:27:55
+   |
+27 | library_fakes! { name: P2, "libt.so.1": { fakes: [a], export: {} }, }
+   |                                                       ^^^^^^
+
+error: `a` at node `T_1` is written twice
+  --> tests/compile_fail/fakes_block_grammar.rs:28:79
+   |
+28 | library_fakes! { name: P3, "libt.so.1": { fakes: [{ symbol: a, node: "T_1" }, { symbol: a, node: "T_1", function: a_old }] }, }
+   |                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `a` has two rows with `default: true`: a lookup without a node finds one
+  --> tests/compile_fail/fakes_block_grammar.rs:29:94
+   |
+29 | ...: a, node: "T_2", default: true }, { symbol: a, node: "T_1", default: true, function: a_old }] }, }
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `check:` judges the file's keys, and this file has no `keys:`
+  --> tests/compile_fail/fakes_block_grammar.rs:30:50
+   |
+30 | library_fakes! { name: P5, "libt.so.1": { check: accepts, fakes: [a] }, }
+   |                                                  ^^^^^^^
+
+error: `fakes` is written twice in this file
+  --> tests/compile_fail/fakes_block_grammar.rs:31:55
+   |
+31 | library_fakes! { name: P6, "libt.so.1": { fakes: [a], fakes: [a_old] }, }
+   |                                                       ^^^^^
+
+error: the top level has one order: `name:`, the files, `calls:`, `cards:`, `probes:`
+  --> tests/compile_fail/fakes_block_grammar.rs:32:48
+   |
+32 | library_fakes! { name: P7, probes: { t: has }, "libt.so.1": { fakes: [a] }, }
+   |                                                ^^^^^^^^^^^
+
+error: `a` has a row without a node and a row with one: a symbol is unversioned, or every row of it names its node
+  --> tests/compile_fail/fakes_block_grammar.rs:33:54
+   |
+33 | library_fakes! { name: P8, "libt.so.1": { fakes: [a, { symbol: a, node: "T_1", function: a_old }] }, }
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `a` is `default: true` and has no `node:`: a default is one of a symbol's versions
+  --> tests/compile_fail/fakes_block_grammar.rs:34:51
+   |
+34 | library_fakes! { name: P9, "libt.so.1": { fakes: [{ symbol: a, default: true }] }, }
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: a file does not need itself
+  --> tests/compile_fail/fakes_block_grammar.rs:35:52
+   |
+35 | library_fakes! { name: P10, "libt.so.1": { needs: ["libt.so.1"], fakes: [a] }, }
+   |                                                    ^^^^^^^^^^^
+
+error: `libu.so.1` is written twice in this list
+  --> tests/compile_fail/fakes_block_grammar.rs:36:65
+   |
+36 | library_fakes! { name: P11, "libt.so.1": { needs: ["libu.so.1", "libu.so.1"], fakes: [a] }, }
+   |                                                                 ^^^^^^^^^^^
+
+error: `libt.so.1` is written twice in this block
+  --> tests/compile_fail/fakes_block_grammar.rs:37:58
+   |
+37 | library_fakes! { name: P12, "libt.so.1": { fakes: [a] }, "libt.so.1": { fakes: [a_old] }, }
+   |                                                          ^^^^^^^^^^^
+
+error[E0080]: evaluation panicked: library_fakes!: `check:` stands in this build and `keys:` does not
+  --> tests/compile_fail/fakes_block_grammar.rs:38:76
+   |
+38 | library_fakes! { name: P13, "libt.so.1": { #[cfg(test)] keys: Keys, check: accepts, fakes: [a] }, }
+   |                                                                            ^^^^^^^ evaluation of `P13::_` failed here

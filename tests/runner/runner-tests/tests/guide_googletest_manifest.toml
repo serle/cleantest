@@ -1,0 +1,3 @@
+[dev-dependencies]
+cleantest = { git = "https://github.com/serle/cleantest", features = ["googletest"] }
+googletest = ">=0.14, <0.15"

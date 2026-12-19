@@ -1,0 +1,6 @@
+sut: { kind: Monthly, capacity: 2 }
+steps:
+  - add: 5000
+  - take_lowest:
+    out: 5000
+expect: { Monthly: { strikes: [], .. } }

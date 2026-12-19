@@ -1,0 +1,5 @@
+thread 'goldens::profile_gated' failed at tests/runner/runner-tests/tests/goldens.rs:418:5:
+---- goldens::profile_gated (tests/runner/runner-tests/tests/goldens.rs:418 (inline)) ----
+failed: a value differs from its expectation
+  strikes[1]: expected 5100, got 5050
+reproduce: cargo nextest run -p runner-tests --release --target x86_64-unknown-linux-gnu -E 'binary_id(runner-tests::runner) & test(=goldens::profile_gated)'

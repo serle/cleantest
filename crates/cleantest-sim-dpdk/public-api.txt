@@ -1,0 +1,74 @@
+pub mod cleantest_sim_dpdk
+pub mod cleantest_sim_dpdk::conformance
+pub struct cleantest_sim_dpdk::conformance::Rig
+pub cleantest_sim_dpdk::conformance::Rig::driver: alloc::string::String
+pub cleantest_sim_dpdk::conformance::Rig::far: core::option::Option<alloc::string::String>
+pub cleantest_sim_dpdk::conformance::Rig::options: core::option::Option<alloc::string::String>
+pub cleantest_sim_dpdk::conformance::Rig::port: alloc::string::String
+impl cleantest_sim_dpdk::conformance::Rig
+pub fn cleantest_sim_dpdk::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_dpdk::conformance::Suite
+impl cleantest_sim_dpdk::conformance::Suite
+pub const fn cleantest_sim_dpdk::conformance::Suite::new(cleantest_sim_dpdk::conformance::Rig) -> Self
+pub fn cleantest_sim_dpdk::conformance::Suite::run<A: cleantest_conformance::armed::Armed>(&self, &A) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_dpdk::conformance::Suite::run_over<A: cleantest_conformance::armed::Armed>(&self, &A, &mut dyn cleantest_sim_dpdk::conformance::Wire) -> cleantest_conformance::report::SuiteReport
+pub trait cleantest_sim_dpdk::conformance::Wire
+pub fn cleantest_sim_dpdk::conformance::Wire::next(&mut self, core::time::Duration) -> core::option::Option<alloc::vec::Vec<u8>>
+pub fn cleantest_sim_dpdk::conformance::Wire::send(&mut self, &[u8])
+pub const fn cleantest_sim_dpdk::conformance::simulated(&cleantest_sim::world::SimWorld) -> cleantest_conformance::simulated::Simulated<'_>
+pub mod cleantest_sim_dpdk::eal
+pub struct cleantest_sim_dpdk::eal::Reached(_)
+impl cleantest_sim_dpdk::eal::Reached
+pub fn cleantest_sim_dpdk::eal::Reached::is_mapped(&self) -> bool
+pub fn cleantest_sim_dpdk::eal::Reached::read(&self, &mut alloc::vec::Vec<u8>)
+pub fn cleantest_sim_dpdk::eal::Reached::write(&self, usize, &[u8])
+pub fn cleantest_sim_dpdk::eal::current_lcore(&cleantest_sim::provider::handle::Provider<'_>) -> core::option::Option<core::ffi::primitives::c_uint>
+pub fn cleantest_sim_dpdk::eal::has_bus(&cleantest_sim::provider::handle::Provider<'_>) -> bool
+pub fn cleantest_sim_dpdk::eal::has_huge_pages(&cleantest_sim::provider::handle::Provider<'_>) -> bool
+pub fn cleantest_sim_dpdk::eal::is_started(&cleantest_sim::provider::handle::Provider<'_>) -> bool
+pub unsafe fn cleantest_sim_dpdk::eal::map(&cleantest_sim::provider::handle::Provider<'_>, core::ptr::non_null::NonNull<u8>, core::num::nonzero::NonZeroUsize) -> core::result::Result<(), core::num::nonzero::NonZeroI32>
+pub fn cleantest_sim_dpdk::eal::reach(&cleantest_sim::provider::handle::Provider<'_>, usize, usize) -> core::option::Option<cleantest_sim_dpdk::eal::Reached>
+pub fn cleantest_sim_dpdk::eal::sees(&cleantest_sim::provider::handle::Provider<'_>, &str) -> bool
+pub fn cleantest_sim_dpdk::eal::start(&cleantest_sim::provider::handle::Provider<'_>, &[alloc::string::String]) -> core::result::Result<(), core::num::nonzero::NonZeroI32>
+pub fn cleantest_sim_dpdk::eal::unmap(&cleantest_sim::provider::handle::Provider<'_>, usize, core::num::nonzero::NonZeroUsize) -> usize
+pub enum cleantest_sim_dpdk::Link
+pub cleantest_sim_dpdk::Link::Down
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_dpdk::Link
+pub const cleantest_sim_dpdk::Link::NAME: &'static str
+pub const cleantest_sim_dpdk::Link::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_dpdk::Link::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_dpdk::Rx
+pub cleantest_sim_dpdk::Rx::Damage
+pub cleantest_sim_dpdk::Rx::Delay(core::time::Duration)
+pub cleantest_sim_dpdk::Rx::Drop
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_dpdk::Rx
+pub const cleantest_sim_dpdk::Rx::NAME: &'static str
+pub const cleantest_sim_dpdk::Rx::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_dpdk::Rx::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub enum cleantest_sim_dpdk::Tx
+pub cleantest_sim_dpdk::Tx::Delay(core::time::Duration)
+pub cleantest_sim_dpdk::Tx::Drop
+impl cleantest_sim::device::fault::FaultPoint for cleantest_sim_dpdk::Tx
+pub const cleantest_sim_dpdk::Tx::NAME: &'static str
+pub const cleantest_sim_dpdk::Tx::OUTCOMES: &'static [&'static str]
+pub fn cleantest_sim_dpdk::Tx::outcome<'de, D: serde_core::de::Deserializer<'de>>(&str, D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_dpdk::DpdkNic
+impl cleantest_sim_dpdk::DpdkNic
+pub const fn cleantest_sim_dpdk::DpdkNic::set_link(&mut self, bool)
+impl cleantest_sim::device::engine::Engine for cleantest_sim_dpdk::DpdkNic
+pub type cleantest_sim_dpdk::DpdkNic::Keys = cleantest_sim_dpdk::Keys
+pub type cleantest_sim_dpdk::DpdkNic::Work = cleantest_sim_dpdk::Work
+pub const cleantest_sim_dpdk::DpdkNic::ADDRESS: core::option::Option<cleantest_sim::device::engine::AddressKind>
+pub const cleantest_sim_dpdk::DpdkNic::DRIVERS: &'static [&'static str]
+pub const cleantest_sim_dpdk::DpdkNic::KIND: &'static str
+pub const cleantest_sim_dpdk::DpdkNic::POINTS: &'static [cleantest_sim::device::fault::PointRow]
+pub const cleantest_sim_dpdk::DpdkNic::SPEAKS: &'static [&'static str]
+pub fn cleantest_sim_dpdk::DpdkNic::arrive(&mut self, cleantest_sim::fabric::LinkEnd, cleantest_sim::fabric::parcel::Parcel, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::option::Option<cleantest_sim::fabric::parcel::Parcel>
+pub fn cleantest_sim_dpdk::DpdkNic::look(&mut self, &cleantest_sim::device::engine::Turn<'_>, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+pub fn cleantest_sim_dpdk::DpdkNic::plug(&cleantest_sim::device::engine::Declared, cleantest_sim_dpdk::Keys, &mut cleantest_sim::device::outbox::Outbox<'_, Self>) -> core::result::Result<Self, cleantest_sim::provider::KeysError>
+pub fn cleantest_sim_dpdk::DpdkNic::run(&mut self, cleantest_sim_dpdk::Work, &mut cleantest_sim::device::outbox::Outbox<'_, Self>)
+impl core::fmt::Debug for cleantest_sim_dpdk::DpdkNic
+pub fn cleantest_sim_dpdk::DpdkNic::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_dpdk::Keys
+pub struct cleantest_sim_dpdk::Work(_)
+pub static cleantest_sim_dpdk::PROVIDERS: cleantest_sim::provider::rows::Providers

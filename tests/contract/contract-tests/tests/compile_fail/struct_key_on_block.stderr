@@ -1,0 +1,11 @@
+error: `states` goes on the struct (`#[sut(states = [..], ..)]` on `struct Probe<..>`); each impl block of a typestate that holds a step says `#[sut(state)]`
+ --> tests/compile_fail/struct_key_on_block.rs:9:7
+  |
+9 | #[sut(states = [Raw, Calibrated])] impl Probe<Raw> { pub fn tare(&mut self) { self.offset = 0.0 } }
+  |       ^^^^^^
+
+error: unknown key `steps`; expected one of crate, step, capabilities, matchers, labels, seed, world = field, state (a typestate's block, first)
+  --> tests/compile_fail/struct_key_on_block.rs:10:7
+   |
+10 | #[sut(steps)] impl Probe<Calibrated> { #[verb] pub fn read(&self) -> f64 { self.offset } }
+   |       ^^^^^

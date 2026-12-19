@@ -1,0 +1,8 @@
+sut: { capacity: 2 }
+steps:
+  - add: 5000
+  - add: 5050
+  - add: 5100
+    expect_error: Full
+  - remove: 5000
+expect: { capacity: 2, strikes: [5050] }

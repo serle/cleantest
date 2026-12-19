@@ -1,0 +1,24 @@
+# The snippet the README ships: tags are name segments, so filters match real names.
+[test-groups]
+shm = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = 'test(/(^|::)shm::/)'
+test-group = 'shm'
+
+[[profile.default.overrides]]
+filter = 'test(/(^|::)hardware::/)'
+retries = 2
+flaky-result = "fail"
+
+# A test that is slow by design (a pack's populate tests) gets a longer limit.
+[[profile.default.overrides]]
+filter = 'test(/(^|::)slow::/)'
+slow-timeout = { period = "120s", terminate-after = 4 }
+
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 4 }
+
+# CI runs every test even after a failure or a timeout: `cargo nextest run --profile ci`.
+[profile.ci]
+fail-fast = false

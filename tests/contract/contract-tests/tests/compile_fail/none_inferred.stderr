@@ -1,0 +1,19 @@
+error: no type parameter of `Probe` appears only inside `PhantomData`, so none was inferred as its state (held in a field: S): name it with its values, `states(S = [..])`
+ --> tests/compile_fail/none_inferred.rs:8:17
+  |
+8 | pub struct Probe<S: Report> { stage: S }
+  |                 ^
+
+warning: unused import: `core::marker::PhantomData`
+ --> tests/compile_fail/none_inferred.rs:1:5
+  |
+1 | use core::marker::PhantomData;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/none_inferred.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^

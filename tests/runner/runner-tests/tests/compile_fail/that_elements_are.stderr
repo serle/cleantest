@@ -1,0 +1,13 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/that_elements_are.rs:11:5
+   |
+11 |     expect(&v).that(elements_are![eq(&3), eq(&2)]); //~ one type is more general than the other
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ one type is more general than the other
+   |
+   = note: expected reference `&'x u32`
+              found reference `&u32`
+note: the lifetime requirement is introduced here
+  --> $WORKSPACE/crates/cleantest/src/fluent/chain.rs
+   |
+   |         M: for<'x> Matcher<&'x T>,
+   |            ^^^^^^^^^^^^^^^^^^^^^^

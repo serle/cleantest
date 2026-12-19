@@ -1,0 +1,26 @@
+[package]
+name = "user"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+# A downstream user of `programs`: its tests depend on the library's public test kit, which
+# re-exports cleantest's prelude, and `#[each_file]` expands through the parameter's own type.
+# `cleantest` is the one line a package adds to derive `Report` on its own types: the prelude's
+# derive names the traits through it.
+[dev-dependencies]
+programs = { path = "../programs", features = ["testkit"] }
+cleantest = { path = "../../../../crates/cleantest" }
+serde = { workspace = true, features = ["derive", "std"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+thread 'goldens::env_as_written' failed at tests/runner/runner-tests/tests/goldens.rs:235:13:
+---- goldens::env_as_written (tests/runner/runner-tests/tests/goldens.rs:235 (inline)) ----
+failed: a value differs from its expectation (and 2 more)
+  checks.read[0]: expected the float 1.1, got the string "1.10" (YAML reads 1.10 as a float; for the text, quote it: '1.10')
+  checks.read[1]: expected the int 31, got the string "0x1F" (YAML reads 0x1F as an int; for the text, quote it: '0x1F')
+  checks.read[2]: expected the int 1000, got the string "1e3"
+--- world
+  test: goldens::env_as_written
+  evidence: target/cleantest/goldens-env_as_written-85fbefff04c65d13-0/ (kept when the test fails)
+  journal (3 of 3 events, the last):
+    env.var V "1.10" @0s
+    env.var H "0x1F" @0s
+    env.var E "1e3" @0s
+reproduce: cargo nextest run -p runner-tests -E 'binary_id(runner-tests::runner) & test(=goldens::env_as_written)'

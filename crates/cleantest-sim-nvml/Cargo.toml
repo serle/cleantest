@@ -1,0 +1,28 @@
+[package]
+name = "cleantest-sim-nvml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "A simulated libnvidia-ml.so.1 for a cleantest world: GPUs by their UUID and how much of each BAR1 is free, with the conformance cases the simulated and the real library both pass"
+
+[package.metadata.cleantest]
+tier = "families"
+role = "surface"
+
+[features]
+# `conformance`: the cases, written once against any world, and the suite that runs them.
+conformance = ["dep:cleantest-conformance", "dep:devlib"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0" }
+cleantest-conformance = { path = "../cleantest-conformance", version = "=0.1.0", features = ["sim"], optional = true }
+# The C types and the entries: the simulated library answers
+# the same declarations the real one is bound by.
+devlib-nvml = { workspace = true }
+devlib = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive", "std"] }
+worldports = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true

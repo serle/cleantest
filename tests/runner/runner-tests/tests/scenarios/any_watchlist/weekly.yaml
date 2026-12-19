@@ -1,0 +1,6 @@
+sut: { kind: Weekly, capacity: 1 }
+steps:
+  - add: 5000
+  - add: 5050
+    expect_error: Full
+expect: { Weekly: { capacity: 1, strikes: [5000] } }

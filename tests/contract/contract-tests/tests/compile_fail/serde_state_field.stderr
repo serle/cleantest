@@ -1,0 +1,5 @@
+error: a typestate reports its state as `state:` beside its fields, and this field reports as `state` too: rename it (or change its `#[serde(rename)]`), or leave it out of the report with `#[report(skip)]`
+ --> tests/compile_fail/serde_state_field.rs:6:23
+  |
+6 | pub struct Probe<S> { #[serde(rename = "state")] phase: u8, #[serde(skip)] _s: PhantomData<S> }
+  |                       ^

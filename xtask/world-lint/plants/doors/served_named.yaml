@@ -1,0 +1,15 @@
+# A second declaration of the same world: it names what the source leaves out (`os.eta`,
+# `os.lambda`, `os.epsilon`), and is wrong in every other way a declaration can be: a call it
+# says is unserved is answered (`os.alpha`), a call it says has no case has one (`os.beta`), a
+# name is no door (`os.nonesuch`), a call of an absent part is named (`net.two`), `net` is not
+# declared absent, and of the suite's cases it says make its uncovered calls, one is no case
+# (`suite_nonesuch`), one waits on the clock (`suite_waits`), one needs a call it leaves
+# unserved (`suite_needs_eta`), and only one runs (`suite_plain`).
+clock_moves: false
+unserved:
+  - why: "the planted world leaves these out on purpose"
+    doors: [os.eta, os.lambda, os.alpha, os.nonesuch, net.two]
+uncovered:
+  - why: "no case is written yet"
+    suite: [suite_plain, suite_nonesuch, suite_waits, suite_needs_eta]
+    doors: [os.epsilon, os.beta]

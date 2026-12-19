@@ -1,0 +1,78 @@
+error[E0277]: `Quote` has no `Report`, so cleantest cannot check it
+  --> tests/compile_fail/quote_no_report.rs:10:12
+   |
+10 |     expect(&q).is("{ bid: 12.40 }");
+   |     ------ ^^ needs `Report`
+   |     |
+   |     required by a bound introduced by this call
+   |
+help: the trait `cleantest::Report` is not implemented for `Quote`
+  --> tests/compile_fail/quote_no_report.rs:4:1
+   |
+ 4 | struct Quote {
+   | ^^^^^^^^^^^^
+   = note: derive it: `#[derive(Report)]` (a type that derives `Serialize` adds `#[report(serde)]`), or implement `Report` by hand
+   = note: a type of another crate cannot be given `Report` in yours: check what it shows (`expect(&x.to_string())`), or compare it with `assert_eq!`
+   = note: a type that derives `Report` and still has none derives another version's: the build holds two versions of `cleantest-contract` (`cargo tree -d` lists them), and every crate must depend on one
+   = help: the following other types implement trait `cleantest::Report`:
+             !
+             &T
+             &mut T
+             ()
+             (A, B)
+             (A, B, C)
+             (A, B, C, D)
+             (A, B, C, D, E)
+           and $N others
+note: required by a bound in `cleantest::expect`
+  --> $WORKSPACE/crates/cleantest/src/fluent/chain.rs
+   |
+   | pub fn expect<T: Report + ?Sized>(actual: &T) -> Expect<'_, T> {
+   |                  ^^^^^^ required by this bound in `expect`
+
+error[E0599]: the method `is` exists for struct `Expect<'_, Quote>`, but its trait bounds were not satisfied
+  --> tests/compile_fail/quote_no_report.rs:10:16
+   |
+ 4 | struct Quote {
+   | ------------ doesn't satisfy `Quote: cleantest::Report`
+...
+10 |     expect(&q).is("{ bid: 12.40 }");
+   |                ^^ method cannot be called on `Expect<'_, Quote>` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `Quote: cleantest::Report`
+note: the trait `cleantest::Report` must be implemented
+  --> $WORKSPACE/crates/cleantest-report/src/report/mod.rs
+   |
+   | pub trait Report {
+   | ^^^^^^^^^^^^^^^^
+
+error[E0277]: `Quote` has no `Report`, so cleantest cannot check it
+  --> tests/compile_fail/quote_no_report.rs:10:5
+   |
+10 |     expect(&q).is("{ bid: 12.40 }");
+   |     ^^^^^^^^^^ needs `Report`
+   |
+help: the trait `cleantest::Report` is not implemented for `Quote`
+  --> tests/compile_fail/quote_no_report.rs:4:1
+   |
+ 4 | struct Quote {
+   | ^^^^^^^^^^^^
+   = note: derive it: `#[derive(Report)]` (a type that derives `Serialize` adds `#[report(serde)]`), or implement `Report` by hand
+   = note: a type of another crate cannot be given `Report` in yours: check what it shows (`expect(&x.to_string())`), or compare it with `assert_eq!`
+   = note: a type that derives `Report` and still has none derives another version's: the build holds two versions of `cleantest-contract` (`cargo tree -d` lists them), and every crate must depend on one
+   = help: the following other types implement trait `cleantest::Report`:
+             !
+             &T
+             &mut T
+             ()
+             (A, B)
+             (A, B, C)
+             (A, B, C, D)
+             (A, B, C, D, E)
+           and $N others
+note: required by a bound in `Expect`
+  --> $WORKSPACE/crates/cleantest/src/fluent/chain.rs
+   |
+   | pub struct Expect<'a, T: Report + ?Sized> {
+   |                          ^^^^^^ required by this bound in `Expect`

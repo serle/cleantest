@@ -1,0 +1,107 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+────────────
+ Nextest run ID cbd99288-50b4-40ec-b676-55c7606db450 with nextest profile: default
+    Starting 8 tests across 2 binaries (752 tests skipped)
+        FAIL [   0.006s] (1/8) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::cap_0
+  stdout ───
+
+    running 1 test
+    test seven_programs::p2_watchlist::shm::watchlist::cap_0 ... FAILED
+
+    failures:
+
+    failures:
+        seven_programs::p2_watchlist::shm::watchlist::cap_0
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 759 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'seven_programs::p2_watchlist::shm::watchlist::cap_0' (2861672) panicked at tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs:58:5:
+    tests/scenarios/watchlist: the scenario files changed since this test binary was built (added ["zz_added_later.yaml"], removed []); tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs was touched, so the next `cargo test` rebuilds it: re-run
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure: 5 tests still running
+        FAIL [   0.006s] (2/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::full_refuses
+  stdout ───
+
+    running 1 test
+    test seven_programs::p2_watchlist::watchlist::full_refuses ... FAILED
+
+    failures:
+
+    failures:
+        seven_programs::p2_watchlist::watchlist::full_refuses
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 759 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'seven_programs::p2_watchlist::watchlist::full_refuses' (2861673) panicked at tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs:48:1:
+    tests/scenarios/watchlist: the scenario files changed since this test binary was built (added ["zz_added_later.yaml"], removed []); tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs was touched, so the next `cargo test` rebuilds it: re-run
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.007s] (3/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::take_lowest
+  stdout ───
+
+    running 1 test
+    test seven_programs::p2_watchlist::watchlist::take_lowest ... FAILED
+
+    failures:
+
+    failures:
+        seven_programs::p2_watchlist::watchlist::take_lowest
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 759 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'seven_programs::p2_watchlist::watchlist::take_lowest' (2861675) panicked at tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs:48:1:
+    tests/scenarios/watchlist: the scenario files changed since this test binary was built (added ["zz_added_later.yaml"], removed []); tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs was touched, so the next `cargo test` rebuilds it: re-run
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.007s] (4/8) runner-tests::runner seven_programs::p2_watchlist::a_full_watchlist_refuses_and_keeps_its_strikes
+        FAIL [   0.008s] (5/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::cap_0
+  stdout ───
+
+    running 1 test
+    test seven_programs::p2_watchlist::watchlist::cap_0 ... FAILED
+
+    failures:
+
+    failures:
+        seven_programs::p2_watchlist::watchlist::cap_0
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 759 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'seven_programs::p2_watchlist::watchlist::cap_0' (2861676) panicked at tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs:48:1:
+    tests/scenarios/watchlist: the scenario files changed since this test binary was built (added ["zz_added_later.yaml"], removed []); tests/runner/runner-tests/tests/seven_programs/p2_watchlist.rs was touched, so the next `cargo test` rebuilds it: re-run
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.008s] (6/8) runner-tests::runner seven_programs::p2_watchlist::a_returned_value_is_the_steps_out
+────────────
+     Summary [   0.010s] 6/8 tests run: 2 passed, 4 failed, 752 skipped
+        FAIL [   0.006s] (1/8) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::cap_0
+        FAIL [   0.006s] (2/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::full_refuses
+        FAIL [   0.007s] (3/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::take_lowest
+        FAIL [   0.008s] (5/8) runner-tests::runner seven_programs::p2_watchlist::watchlist::cap_0
+warning: 2/8 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.98s
+────────────
+ Nextest run ID a8dad35c-a7f7-4d62-99e1-003e27f61f85 with nextest profile: default
+    Starting 10 tests across 2 binaries (752 tests skipped)
+        PASS [   0.004s] ( 1/10) runner-tests::runner seven_programs::p2_watchlist::a_returned_value_is_the_steps_out
+        PASS [   0.004s] ( 2/10) runner-tests::runner seven_programs::p2_watchlist::watchlist::full_refuses
+        PASS [   0.005s] ( 3/10) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::cap_0
+        PASS [   0.005s] ( 4/10) runner-tests::runner seven_programs::p2_watchlist::watchlist::zz_added_later
+        PASS [   0.005s] ( 5/10) runner-tests::runner seven_programs::p2_watchlist::watchlist::take_lowest
+        PASS [   0.005s] ( 6/10) runner-tests::runner seven_programs::p2_watchlist::a_full_watchlist_refuses_and_keeps_its_strikes
+        PASS [   0.005s] ( 7/10) runner-tests::runner seven_programs::p2_watchlist::watchlist::cap_0
+        PASS [   0.004s] ( 8/10) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::full_refuses
+        PASS [   0.003s] ( 9/10) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::take_lowest
+        PASS [   0.003s] (10/10) runner-tests::runner seven_programs::p2_watchlist::shm::watchlist::zz_added_later
+────────────
+     Summary [   0.016s] 10 tests run: 10 passed, 752 skipped

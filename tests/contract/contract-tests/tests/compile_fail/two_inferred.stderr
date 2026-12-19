@@ -1,0 +1,13 @@
+error: `Probe` has 2 state parameters (S, A, the parameters that appear only inside `PhantomData`): give each its values, `states(S = [..], A = [..])`
+ --> tests/compile_fail/two_inferred.rs:6:7
+  |
+6 | #[sut(states = [Raw, Calibrated])]
+  |       ^^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/two_inferred.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

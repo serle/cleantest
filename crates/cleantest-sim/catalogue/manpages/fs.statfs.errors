@@ -1,0 +1,15 @@
+# manpages-dev 6.17-1; sources: statfs.2
+# calls: statfs.2: statfs fstatfs
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	statfs.2	( statfs ()) Search permission is denied for a component of the path prefix of path . (See also path_resolution (7).)
+EBADF/1	statfs.2	( fstatfs ()) fd is not a valid open file descriptor.
+EFAULT/1	statfs.2	buf or path points to an invalid address.
+EINTR/1	statfs.2	The call was interrupted by a signal; see signal (7).
+EIO/1	statfs.2	An I/O error occurred while reading from the filesystem.
+ELOOP/1	statfs.2	( statfs ()) Too many symbolic links were encountered in translating path .
+ENAMETOOLONG/1	statfs.2	( statfs ()) path is too long.
+ENOENT/1	statfs.2	( statfs ()) The file referred to by path does not exist.
+ENOMEM/1	statfs.2	Insufficient kernel memory was available.
+ENOSYS/1	statfs.2	The filesystem does not support this call.
+ENOTDIR/1	statfs.2	( statfs ()) A component of the path prefix of path is not a directory.
+EOVERFLOW/1	statfs.2	Some values were too large to be represented in the returned struct.

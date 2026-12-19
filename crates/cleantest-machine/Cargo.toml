@@ -1,0 +1,24 @@
+[package]
+name = "cleantest-machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The simulated machine of cleantest as data and answers: a sans-IO model, internal to cleantest."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "internal"
+leaf = true
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true }

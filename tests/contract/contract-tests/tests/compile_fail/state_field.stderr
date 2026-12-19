@@ -1,0 +1,13 @@
+error: a typestate reports its state as `state:` beside its fields, and this field reports as `state` too: rename it (or change its `#[serde(rename)]`), or leave it out of the report with `#[report(skip)]`
+ --> tests/compile_fail/state_field.rs:8:23
+  |
+8 | pub struct Probe<S> { state: u8, _s: PhantomData<S> }
+  |                       ^^^^^
+
+warning: unused import: `invariants`
+ --> tests/compile_fail/state_field.rs:2:34
+  |
+2 | use cleantest_contract::{Report, invariants, sut};
+  |                                  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

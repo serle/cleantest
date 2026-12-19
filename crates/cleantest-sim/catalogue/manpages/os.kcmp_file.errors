@@ -1,0 +1,9 @@
+# manpages-dev 6.17-1; sources: kcmp.2
+# calls: kcmp.2: kcmp
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBADF/1	kcmp.2	type is KCMP_FILE and fd1 or fd2 is not an open file descriptor.
+EFAULT/1	kcmp.2	The epoll slot addressed by idx2 is outside of the user's address space.
+EINVAL/1	kcmp.2	type is invalid.
+ENOENT/1	kcmp.2	The target file is not present in epoll (7) instance.
+EPERM/1	kcmp.2	Insufficient permission to inspect process resources. The CAP_SYS_PTRACE capability is required to inspect processes that you do not own. Other ptrace limitations may also apply, such as CONFIG_SECURITY_YAMA , which, when /proc/sys/kernel/yama/ptrace_scope is 2, limits kcmp () to child processes; see ptrace (2).
+ESRCH/1	kcmp.2	Process pid1 or pid2 does not exist.

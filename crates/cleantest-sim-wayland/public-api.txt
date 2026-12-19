@@ -1,0 +1,229 @@
+pub mod cleantest_sim_wayland
+pub mod cleantest_sim_wayland::conformance
+pub enum cleantest_sim_wayland::conformance::Restores
+pub cleantest_sim_wayland::conformance::Restores::AtFirst
+pub cleantest_sim_wayland::conformance::Restores::ForGood
+pub struct cleantest_sim_wayland::conformance::Rig
+pub cleantest_sim_wayland::conformance::Rig::restores: cleantest_sim_wayland::conformance::Restores
+pub cleantest_sim_wayland::conformance::Rig::tiled: core::option::Option<bool>
+impl cleantest_sim_wayland::conformance::Rig
+pub fn cleantest_sim_wayland::conformance::Rig::from_yaml(&str) -> core::result::Result<Self, cleantest_conformance::rig::RigError>
+pub struct cleantest_sim_wayland::conformance::SimPicture
+impl cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPicture::scribble(&self, usize, u32)
+impl cleantest_sim_wayland::conformance::Picture<cleantest_sim::world::SimWorld> for cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPicture::dma_buf(&self) -> worldports::world::os::dma_buf::DmaBuf<worldports::world::FdOf<cleantest_sim::world::SimWorld>>
+pub unsafe fn cleantest_sim_wayland::conformance::SimPicture::draw(&mut self, u64, devlib_wayland::types::Size) -> core::option::Option<worldports::world::os::sync_file::SyncFile<worldports::world::FdOf<cleantest_sim::world::SimWorld>>>
+pub fn cleantest_sim_wayland::conformance::SimPicture::spec(&self) -> devlib_wayland::types::ImageSpec
+impl core::ops::drop::Drop for cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPicture::drop(&mut self)
+pub struct cleantest_sim_wayland::conformance::SimPictures
+impl cleantest_sim_wayland::conformance::SimPictures
+pub fn cleantest_sim_wayland::conformance::SimPictures::new(&cleantest_sim::world::SimWorld, core::time::Duration) -> Self
+impl cleantest_sim_wayland::conformance::Pictures<cleantest_sim::world::SimWorld> for cleantest_sim_wayland::conformance::SimPictures
+pub type cleantest_sim_wayland::conformance::SimPictures::Picture = cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPictures::make(&self, &devlib_wayland::compositor::Compositor<cleantest_sim::world::SimWorld>, devlib_wayland::types::Size) -> core::result::Result<cleantest_sim_wayland::conformance::SimPicture, cleantest_conformance::report::Stop>
+pub struct cleantest_sim_wayland::conformance::Suite
+impl cleantest_sim_wayland::conformance::Suite
+pub fn cleantest_sim_wayland::conformance::Suite::in_a_window<W: worldports::world::World>(&self, &W, &impl cleantest_sim_wayland::conformance::Pictures<W>) -> cleantest_conformance::report::SuiteReport
+pub const fn cleantest_sim_wayland::conformance::Suite::new(cleantest_sim_wayland::conformance::Rig) -> Self
+pub fn cleantest_sim_wayland::conformance::Suite::quiet<W: worldports::world::World>(&self, &W, &impl cleantest_sim_wayland::conformance::Pictures<W>) -> cleantest_conformance::report::SuiteReport
+pub fn cleantest_sim_wayland::conformance::Suite::restores<W: worldports::world::World>(&self, &W, &impl cleantest_sim_wayland::conformance::Pictures<W>) -> cleantest_conformance::report::SuiteReport
+pub trait cleantest_sim_wayland::conformance::Picture<W: worldports::world::World>
+pub fn cleantest_sim_wayland::conformance::Picture::dma_buf(&self) -> worldports::world::os::dma_buf::DmaBuf<worldports::world::FdOf<W>>
+pub unsafe fn cleantest_sim_wayland::conformance::Picture::draw(&mut self, u64, devlib_wayland::types::Size) -> core::option::Option<worldports::world::os::sync_file::SyncFile<worldports::world::FdOf<W>>>
+pub fn cleantest_sim_wayland::conformance::Picture::spec(&self) -> devlib_wayland::types::ImageSpec
+impl cleantest_sim_wayland::conformance::Picture<cleantest_sim::world::SimWorld> for cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPicture::dma_buf(&self) -> worldports::world::os::dma_buf::DmaBuf<worldports::world::FdOf<cleantest_sim::world::SimWorld>>
+pub unsafe fn cleantest_sim_wayland::conformance::SimPicture::draw(&mut self, u64, devlib_wayland::types::Size) -> core::option::Option<worldports::world::os::sync_file::SyncFile<worldports::world::FdOf<cleantest_sim::world::SimWorld>>>
+pub fn cleantest_sim_wayland::conformance::SimPicture::spec(&self) -> devlib_wayland::types::ImageSpec
+pub trait cleantest_sim_wayland::conformance::Pictures<W: worldports::world::World>
+pub type cleantest_sim_wayland::conformance::Pictures::Picture: cleantest_sim_wayland::conformance::Picture<W>
+pub fn cleantest_sim_wayland::conformance::Pictures::make(&self, &devlib_wayland::compositor::Compositor<W>, devlib_wayland::types::Size) -> core::result::Result<Self::Picture, cleantest_conformance::report::Stop>
+impl cleantest_sim_wayland::conformance::Pictures<cleantest_sim::world::SimWorld> for cleantest_sim_wayland::conformance::SimPictures
+pub type cleantest_sim_wayland::conformance::SimPictures::Picture = cleantest_sim_wayland::conformance::SimPicture
+pub fn cleantest_sim_wayland::conformance::SimPictures::make(&self, &devlib_wayland::compositor::Compositor<cleantest_sim::world::SimWorld>, devlib_wayland::types::Size) -> core::result::Result<cleantest_sim_wayland::conformance::SimPicture, cleantest_conformance::report::Stop>
+#[non_exhaustive] pub enum cleantest_sim_wayland::Act
+pub cleantest_sim_wayland::Act::Click(cleantest_sim_wayland::Press)
+pub cleantest_sim_wayland::Act::CloseAsked(alloc::string::String)
+pub cleantest_sim_wayland::Act::Die(cleantest_sim_wayland::Die)
+pub cleantest_sim_wayland::Act::Error(cleantest_sim_wayland::Refuse)
+pub cleantest_sim_wayland::Act::Focus(alloc::string::String)
+pub cleantest_sim_wayland::Act::Hide(alloc::string::String)
+pub cleantest_sim_wayland::Act::InputFlood(u32)
+pub cleantest_sim_wayland::Act::Key(cleantest_sim_wayland::KeyPress)
+pub cleantest_sim_wayland::Act::Lift(cleantest_sim_wayland::Button)
+pub cleantest_sim_wayland::Act::Malformed(cleantest_sim_wayland::Malformed)
+pub cleantest_sim_wayland::Act::Ping(core::time::Duration)
+pub cleantest_sim_wayland::Act::Point(cleantest_sim_wayland::Point)
+pub cleantest_sim_wayland::Act::PointAway
+pub cleantest_sim_wayland::Act::Press(cleantest_sim_wayland::Press)
+pub cleantest_sim_wayland::Act::Rescale(f64)
+pub cleantest_sim_wayland::Act::Resize(cleantest_sim_wayland::Resize)
+pub cleantest_sim_wayland::Act::Scroll(cleantest_sim_wayland::Scroll)
+pub cleantest_sim_wayland::Act::SeatHas(cleantest_sim_wayland::SeatHas)
+pub cleantest_sim_wayland::Act::Show(alloc::string::String)
+pub cleantest_sim_wayland::Act::StopReading(core::time::Duration)
+pub cleantest_sim_wayland::Act::Unfocus(alloc::string::String)
+pub cleantest_sim_wayland::Act::Withdraw(alloc::string::String)
+pub enum cleantest_sim_wayland::Button
+pub cleantest_sim_wayland::Button::Left
+pub cleantest_sim_wayland::Button::Middle
+pub cleantest_sim_wayland::Button::Right
+pub enum cleantest_sim_wayland::Malformed
+pub cleantest_sim_wayland::Malformed::ExtraDescriptors
+pub cleantest_sim_wayland::Malformed::NoDescriptor
+pub cleantest_sim_wayland::Malformed::ShortLength
+pub cleantest_sim_wayland::Malformed::TableIndex
+pub cleantest_sim_wayland::Malformed::UnknownObject
+pub cleantest_sim_wayland::Malformed::UnknownOpcode
+pub enum cleantest_sim_wayland::Order
+pub cleantest_sim_wayland::Order::InOrder
+pub cleantest_sim_wayland::Order::Seeded
+pub enum cleantest_sim_wayland::ReleaseFault
+pub cleantest_sim_wayland::ReleaseFault::Early
+pub cleantest_sim_wayland::ReleaseFault::Late(u32)
+pub cleantest_sim_wayland::ReleaseFault::Never
+pub cleantest_sim_wayland::ReleaseFault::Reversed
+pub enum cleantest_sim_wayland::Scroll
+pub cleantest_sim_wayland::Scroll::Fingers([f32; 2])
+pub cleantest_sim_wayland::Scroll::Wheel([i32; 2])
+pub enum cleantest_sim_wayland::State
+pub cleantest_sim_wayland::State::Fullscreen
+pub cleantest_sim_wayland::State::Maximised
+pub cleantest_sim_wayland::State::Resizing
+pub enum cleantest_sim_wayland::TitleBar
+pub cleantest_sim_wayland::TitleBar::Granted
+pub cleantest_sim_wayland::TitleBar::Refused
+pub struct cleantest_sim_wayland::Desktop
+pub cleantest_sim_wayland::Desktop::absent: alloc::vec::Vec<alloc::string::String>
+pub cleantest_sim_wayland::Desktop::all_tiled: bool
+pub cleantest_sim_wayland::Desktop::first_size: [u32; 2]
+pub cleantest_sim_wayland::Desktop::refresh: cleantest_sim_wayland::Refresh
+pub cleantest_sim_wayland::Desktop::release: cleantest_sim_wayland::Release
+pub cleantest_sim_wayland::Desktop::scale: f64
+pub cleantest_sim_wayland::Desktop::screen: [u32; 2]
+pub cleantest_sim_wayland::Desktop::seat: cleantest_sim_wayland::Seat
+pub cleantest_sim_wayland::Desktop::seed: u64
+pub cleantest_sim_wayland::Desktop::title_bar: cleantest_sim_wayland::TitleBar
+impl core::default::Default for cleantest_sim_wayland::Desktop
+pub fn cleantest_sim_wayland::Desktop::default() -> Self
+pub struct cleantest_sim_wayland::Die
+pub cleantest_sim_wayland::Die::back_after: core::option::Option<core::time::Duration>
+pub cleantest_sim_wayland::Die::releases: bool
+pub struct cleantest_sim_wayland::DieAt
+pub cleantest_sim_wayland::DieAt::commit: u32
+pub cleantest_sim_wayland::DieAt::how: cleantest_sim_wayland::Die
+pub struct cleantest_sim_wayland::Faults
+pub cleantest_sim_wayland::Faults::die_at: core::option::Option<cleantest_sim_wayland::DieAt>
+pub cleantest_sim_wayland::Faults::import_failed: alloc::vec::Vec<u32>
+pub cleantest_sim_wayland::Faults::late_event_after_destroy: bool
+pub cleantest_sim_wayland::Faults::release: alloc::vec::Vec<cleantest_sim_wayland::FrameFault>
+pub cleantest_sim_wayland::Faults::split: core::option::Option<cleantest_sim_wayland::Span>
+pub cleantest_sim_wayland::Faults::stale_restore: bool
+pub struct cleantest_sim_wayland::FrameFault
+pub cleantest_sim_wayland::FrameFault::frame: u32
+pub cleantest_sim_wayland::FrameFault::is: cleantest_sim_wayland::ReleaseFault
+#[non_exhaustive] pub struct cleantest_sim_wayland::FrameSeen
+pub cleantest_sim_wayland::FrameSeen::app: alloc::string::String
+pub cleantest_sim_wayland::FrameSeen::committed: worldports::clock::timestamp::Timestamp
+pub cleantest_sim_wayland::FrameSeen::damage: u32
+pub cleantest_sim_wayland::FrameSeen::drawn: core::option::Option<worldports::clock::timestamp::Timestamp>
+pub cleantest_sim_wayland::FrameSeen::number: u32
+pub cleantest_sim_wayland::FrameSeen::part: core::option::Option<[f64; 4]>
+pub cleantest_sim_wayland::FrameSeen::picture: [i32; 2]
+pub cleantest_sim_wayland::FrameSeen::released: core::option::Option<worldports::clock::timestamp::Timestamp>
+pub cleantest_sim_wayland::FrameSeen::shown: core::option::Option<worldports::clock::timestamp::Timestamp>
+pub cleantest_sim_wayland::FrameSeen::size: [i32; 2]
+pub struct cleantest_sim_wayland::KeyName(pub u16)
+impl cleantest_sim_wayland::KeyName
+pub fn cleantest_sim_wayland::KeyName::named(&str) -> core::option::Option<Self>
+impl<'de> serde_core::de::Deserialize<'de> for cleantest_sim_wayland::KeyName
+pub fn cleantest_sim_wayland::KeyName::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_wayland::KeyPress
+pub cleantest_sim_wayland::KeyPress::held: core::time::Duration
+pub cleantest_sim_wayland::KeyPress::press: cleantest_sim_wayland::KeyName
+pub struct cleantest_sim_wayland::Point
+pub cleantest_sim_wayland::Point::on: core::option::Option<alloc::string::String>
+pub cleantest_sim_wayland::Point::to: cleantest_sim_wayland::At
+pub struct cleantest_sim_wayland::Press
+pub cleantest_sim_wayland::Press::at: cleantest_sim_wayland::At
+pub cleantest_sim_wayland::Press::button: cleantest_sim_wayland::Button
+pub cleantest_sim_wayland::Press::on: core::option::Option<alloc::string::String>
+pub struct cleantest_sim_wayland::Refresh(pub core::time::Duration)
+impl<'de> serde_core::de::Deserialize<'de> for cleantest_sim_wayland::Refresh
+pub fn cleantest_sim_wayland::Refresh::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_wayland::Refuse
+pub cleantest_sim_wayland::Refuse::code: u32
+pub cleantest_sim_wayland::Refuse::interface: alloc::string::String
+#[non_exhaustive] pub struct cleantest_sim_wayland::Refused
+pub cleantest_sim_wayland::Refused::code: u32
+pub cleantest_sim_wayland::Refused::interface: &'static str
+pub cleantest_sim_wayland::Refused::why: alloc::string::String
+pub struct cleantest_sim_wayland::Release
+pub cleantest_sim_wayland::Release::hold: cleantest_sim_wayland::Span
+pub cleantest_sim_wayland::Release::order: cleantest_sim_wayland::Order
+impl core::default::Default for cleantest_sim_wayland::Release
+pub fn cleantest_sim_wayland::Release::default() -> Self
+pub struct cleantest_sim_wayland::Repeat
+pub cleantest_sim_wayland::Repeat::delay: core::time::Duration
+pub cleantest_sim_wayland::Repeat::rate: u16
+impl core::default::Default for cleantest_sim_wayland::Repeat
+pub fn cleantest_sim_wayland::Repeat::default() -> Self
+pub struct cleantest_sim_wayland::Resize
+pub cleantest_sim_wayland::Resize::on: core::option::Option<alloc::string::String>
+pub cleantest_sim_wayland::Resize::states: alloc::vec::Vec<cleantest_sim_wayland::State>
+pub cleantest_sim_wayland::Resize::to: [u32; 2]
+pub struct cleantest_sim_wayland::Scene
+pub cleantest_sim_wayland::Scene::compositor: cleantest_sim_wayland::Desktop
+pub cleantest_sim_wayland::Scene::faults: cleantest_sim_wayland::Faults
+pub cleantest_sim_wayland::Scene::script: alloc::vec::Vec<cleantest_sim_wayland::Step>
+impl cleantest_sim_wayland::Scene
+pub fn cleantest_sim_wayland::Scene::from_yaml(&str) -> core::result::Result<Self, cleantest_sim_wayland::SceneError>
+pub struct cleantest_sim_wayland::SceneError
+pub struct cleantest_sim_wayland::Seat
+pub cleantest_sim_wayland::Seat::keymap: alloc::string::String
+pub cleantest_sim_wayland::Seat::repeat: cleantest_sim_wayland::Repeat
+impl core::default::Default for cleantest_sim_wayland::Seat
+pub fn cleantest_sim_wayland::Seat::default() -> Self
+pub struct cleantest_sim_wayland::SeatHas
+pub cleantest_sim_wayland::SeatHas::keyboard: bool
+pub cleantest_sim_wayland::SeatHas::pointer: bool
+#[non_exhaustive] pub struct cleantest_sim_wayland::Seen
+pub cleantest_sim_wayland::Seen::connections: u32
+pub cleantest_sim_wayland::Seen::cursors: alloc::vec::Vec<u32>
+pub cleantest_sim_wayland::Seen::findings: alloc::vec::Vec<alloc::string::String>
+pub cleantest_sim_wayland::Seen::frames: alloc::vec::Vec<cleantest_sim_wayland::FrameSeen>
+pub cleantest_sim_wayland::Seen::refused: alloc::vec::Vec<cleantest_sim_wayland::Refused>
+pub cleantest_sim_wayland::Seen::requests: alloc::collections::btree::map::BTreeMap<alloc::string::String, u32>
+impl cleantest_sim_wayland::Seen
+pub fn cleantest_sim_wayland::Seen::assert_clean(&self)
+pub fn cleantest_sim_wayland::Seen::count(&self, &str) -> u32
+impl core::fmt::Display for cleantest_sim_wayland::Seen
+pub fn cleantest_sim_wayland::Seen::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct cleantest_sim_wayland::SimCompositor
+impl cleantest_sim_wayland::SimCompositor
+pub fn cleantest_sim_wayland::SimCompositor::act(&self, cleantest_sim_wayland::Act)
+pub fn cleantest_sim_wayland::SimCompositor::seen(&self) -> cleantest_sim_wayland::Seen
+pub fn cleantest_sim_wayland::SimCompositor::start(&cleantest_sim::world::SimWorld, cleantest_sim_wayland::Scene) -> Self
+pub fn cleantest_sim_wayland::SimCompositor::stop(self) -> cleantest_sim_wayland::Seen
+impl core::ops::drop::Drop for cleantest_sim_wayland::SimCompositor
+pub fn cleantest_sim_wayland::SimCompositor::drop(&mut self)
+pub struct cleantest_sim_wayland::Span
+pub cleantest_sim_wayland::Span::least: u32
+pub cleantest_sim_wayland::Span::most: u32
+impl cleantest_sim_wayland::Span
+pub const fn cleantest_sim_wayland::Span::range(self) -> core::ops::range::RangeInclusive<u32>
+impl core::fmt::Display for cleantest_sim_wayland::Span
+pub fn cleantest_sim_wayland::Span::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::str::traits::FromStr for cleantest_sim_wayland::Span
+pub type cleantest_sim_wayland::Span::Err = alloc::string::String
+pub fn cleantest_sim_wayland::Span::from_str(&str) -> core::result::Result<Self, alloc::string::String>
+impl<'de> serde_core::de::Deserialize<'de> for cleantest_sim_wayland::Span
+pub fn cleantest_sim_wayland::Span::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub struct cleantest_sim_wayland::Step
+pub cleantest_sim_wayland::Step::act: cleantest_sim_wayland::Act
+pub cleantest_sim_wayland::Step::at: core::time::Duration
+impl<'de> serde_core::de::Deserialize<'de> for cleantest_sim_wayland::Step
+pub fn cleantest_sim_wayland::Step::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+pub type cleantest_sim_wayland::At = [f32; 2]

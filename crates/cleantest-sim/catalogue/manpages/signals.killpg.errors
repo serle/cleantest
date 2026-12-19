@@ -1,0 +1,10 @@
+# manpages-dev 6.17-1; sources: killpg.3 kill.2
+# calls: killpg.3: killpg; kill.2: kill
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EINVAL/1	killpg.3	sig is not a valid signal number.
+EPERM/1	killpg.3	The process does not have permission to send the signal to any of the target processes. For the required permissions, see kill (2).
+ESRCH/1	killpg.3	No process can be found in the process group specified by pgrp .
+ESRCH/2	killpg.3	The process group was given as 0 but the sending process does not have a process group.
+EINVAL/2	kill.2	An invalid signal was specified.
+EPERM/2	kill.2	The calling process does not have permission to send the signal to any of the target processes.
+ESRCH/3	kill.2	The target process or process group does not exist. Note that an existing process might be a zombie, a process that has terminated execution, but has not yet been wait (2)ed for.

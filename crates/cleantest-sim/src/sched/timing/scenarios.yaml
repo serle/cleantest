@@ -1,0 +1,361 @@
+# The timing rule's stated properties, one scenario each. A scenario is the calls a scheduler
+# makes on the rule and the decision the rule gives at each `expect`. The counts are small
+# (idle_after 2, force_after 6, stuck_after 10, first_step 1 us) unless a scenario says otherwise.
+
+- name: with no clock reader, a waiting thread that has looked twice lets time go to the earliest event
+  threads: 1
+  steps:
+    - next: 2000000000
+    - spin: [0, 2]
+    - expect: stay            # waiting, but one look
+    - spin: [0, 2]
+    - expect: { quiet: 2000000000 }
+
+- name: a change by another thread starts a thread's count again, and the second look with it
+  threads: 2
+  steps:
+    - next: 5000
+    - spin: [0, 4]
+    - spin: [1, 3]
+    - change: 1               # thread 1 stores: thread 0's count and its own start again
+    - spin: [1, 4]
+    - expect: stay            # thread 0 has not polled since the change
+    - spin: [0, 4]
+    - expect: { quiet: 5000 }
+
+- name: a thread that blocks starts the second look again
+  threads: 2
+  steps:
+    - next: 9000
+    - spin: [0, 4]
+    - block: [1, unnamed]
+    - expect: stay
+    - spin: [0, 2]
+    - expect: { quiet: 9000 }
+
+- name: with a clock reader time goes in steps, the first of first_step
+  threads: 1
+  steps:
+    - next: 1000000
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - spin: [0, 2]
+    - expect: stay            # it has not looked at the clock since the move
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 2000 }
+
+- name: a step stops one tick short of the next event, and the move after it reaches it
+  threads: 1
+  steps:
+    - next: 1500
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 1499 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 1500 }
+
+- name: the steps grow with the wait so far, and start again when the clock reader does something new
+  rule: { step_growth: half }
+  threads: 1
+  steps:
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 2000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 3000 }
+    - read: 0
+    - spin: [0, 3]
+    - expect: { quiet: 4500 }   # half of the 3000 waited
+    - read: 0
+    - call: [0, 7, 3]           # a send on descriptor 3, not made in the stretch before: it left its loop
+    - spin: [0, 4]
+    - expect: { quiet: 5500 }   # the first step again
+
+- name: a call made in the stretch before is not new, so the steps keep growing over it
+  rule: { step_growth: half }
+  threads: 1
+  steps:
+    - read: 0
+    - call: [0, 1, 9]
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - read: 0
+    - call: [0, 1, 9]
+    - spin: [0, 3]
+    - expect: { quiet: 2000 }
+    - read: 0
+    - call: [0, 1, 9]
+    - spin: [0, 3]
+    - expect: { quiet: 3000 }
+    - read: 0
+    - call: [0, 1, 9]
+    - spin: [0, 3]
+    - expect: { quiet: 4500 }
+
+- name: a clock reader's own change does not start its count again
+  threads: 1
+  steps:
+    - next: 1000000
+    - read: 0
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 2]
+    - expect: { quiet: 1000 }
+
+- name: a thread that never read the clock is working while it changes something on every pass
+  threads: 1
+  steps:
+    - next: 1000000
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 1]
+    - change: 0
+    - expect: stay
+
+- name: the mark lapses after force_after spin points with no read, and time goes straight to the event
+  threads: 1
+  steps:
+    - next: 7000000
+    - read: 0
+    - spin: [0, 4]
+    - expect: { quiet: 1000 }
+    - spin: [0, 5]
+    - expect: stay              # still a clock reader that has not looked
+    - spin: [0, 1]
+    - expect: { forced: [1001000, 0] }   # the count that ends the mark is the forced move's own
+    - spin: [0, 2]
+    - expect: { quiet: 7000000 }         # no clock reader any more: straight to the event
+
+- name: a forced move comes when every runnable thread has passed force_after spin points, whatever changed
+  threads: 1
+  steps:
+    - next: 5000000
+    - work: [0, 5]               # a spin point and a change of its own, five times
+    - expect: stay
+    - work: [0, 1]
+    - expect: { forced: [1000000, 0] }
+    - work: [0, 5]
+    - expect: stay
+    - work: [0, 1]
+    - expect: { forced: [2000000, 0] }
+
+- name: with nothing pending and no clock reader a forced move has nowhere to go
+  threads: 1
+  steps:
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 1]
+    - change: 0
+    - spin: [0, 6]
+    - change: 0
+    - expect: stay
+
+- name: a forced move starts the steps again
+  rule: { step_growth: half }
+  threads: 2
+  steps:
+    - next: 900000000
+    - read: 0
+    - change: 1
+    - spin: [0, 6]
+    - change: 1
+    - spin: [1, 6]
+    - change: 1
+    - expect: { forced: [1000000, 0] }
+    - read: 0
+    - spin: [0, 4]
+    - spin: [1, 4]
+    - expect: { quiet: 1001000 }   # the first step, not half of the millisecond
+
+- name: a forced move an event cuts is continued once the woken thread has blocked again
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 10000
+    - change: 0
+    - spin: [0, 6]
+    - change: 0
+    - expect: { forced: [10000, 990000] }
+    - wake: [1, event]
+    - next: 20000
+    - expect: stay                 # the woken thread is waited for
+    - block: [1, unnamed]
+    - expect: { forced: [20000, 980000] }
+
+- name: a thread woken during a kept remainder is waited for until it has passed force_after spin points
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 10000
+    - change: 0
+    - spin: [0, 6]
+    - change: 0
+    - expect: { forced: [10000, 990000] }
+    - wake: [1, event]
+    - next: ~
+    - spin: [1, 5]
+    - change: 1
+    - expect: stay
+    - spin: [1, 1]
+    - change: 1
+    - expect: { forced: [1000000, 0] }
+
+- name: a thread a lock was handed to during a kept remainder is waited for, also while it blocks on a lock
+  threads: 3
+  steps:
+    - block: [1, unnamed]
+    - block: [2, named]
+    - next: 10000
+    - change: 0
+    - spin: [0, 6]
+    - change: 0
+    - expect: { forced: [10000, 990000] }
+    - wake: [1, event]
+    - wake: [2, lock]
+    - block: [1, unnamed]          # the woken thread sleeps again: no longer waited for
+    - next: ~
+    - expect: stay                 # the lock's taker is
+    - block: [2, named]
+    - expect: stay                 # blocked on a lock: still waited for
+    - spin: [0, 6]
+    - change: 0
+    - expect: { forced: [1000000, 0] }   # the others passed force_after between them
+
+- name: beside a clock reader a forced move stops one tick short, and each reader owes a look
+  threads: 2
+  steps:
+    - read: 0
+    - next: 10000
+    - change: 1
+    - spin: [0, 3]
+    - read: 0                    # it keeps looking, so its mark does not lapse
+    - spin: [0, 3]
+    - spin: [1, 6]
+    - change: 1
+    - expect: { forced_short: [9999, 990001] }
+    - spin: [0, 2]
+    - expect: stay                 # the reader has not looked
+    - read: 0
+    - spin: [0, 1]
+    - expect: { forced: [10000, 990000] }
+
+- name: a quiet move drops what was left of a cut forced move
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - next: 10000
+    - change: 0
+    - spin: [0, 6]
+    - change: 0
+    - expect: { forced: [10000, 990000] }
+    - wake: [1, event]
+    - block: [1, unnamed]
+    - next: 50000
+    - spin: [0, 1]
+    - block: [0, unnamed]
+    - expect: { quiet: 50000 }     # nobody runnable: event to event
+    - wake: [0, event]
+    - next: 5000000
+    - change: 0
+    - spin: [0, 5]
+    - change: 0
+    - expect: stay                 # the count of force_after started again
+    - spin: [0, 1]
+    - expect: { forced: [1050000, 0] }
+
+- name: a move of no length resets no count
+  threads: 2
+  steps:
+    - block: [1, unnamed]
+    - change: 0
+    - spin: [0, 5]
+    - change: 0
+    - next: 0
+    - spin: [0, 0]
+    - block: [0, unnamed]
+    - expect: { quiet: 0 }         # delivers what is due now
+    - wake: [0, event]
+    - next: 3000000
+    - change: 0
+    - spin: [0, 1]
+    - expect: { forced: [1000000, 0] }   # five before the move and one after it
+
+- name: a blocked clock reader holds no time back, whatever it waits for
+  threads: 2
+  steps:
+    - read: 1
+    - block: [1, named]
+    - next: 4000
+    - spin: [0, 4]
+    - expect: { quiet: 4000 }
+
+- name: a clock reader in a wait that names no thread is not counted
+  threads: 2
+  steps:
+    - read: 1
+    - block: [1, unnamed]
+    - next: 4000000
+    - spin: [0, 4]
+    - expect: { quiet: 4000000 }
+
+- name: with no runnable thread time goes from event to event, and with nothing pending the run is dead
+  threads: 1
+  steps:
+    - block: [0, unnamed]
+    - next: 8000
+    - expect: { quiet: 8000 }
+    - next: ~
+    - expect: dead
+
+- name: with no runnable thread an event past the horizon ends the run
+  rule: { horizon: 5000 }
+  threads: 1
+  steps:
+    - block: [0, unnamed]
+    - next: 6000
+    - expect: past_horizon
+
+- name: with a runnable thread time stops at the horizon, and the livelock report follows
+  rule: { horizon: 5000 }
+  threads: 1
+  steps:
+    - next: 6000
+    - spin: [0, 4]
+    - expect: { quiet: 5000 }
+    - spin_until: [0, livelock]
+
+- name: a livelock is reported after stuck_after quiet spin points with nothing able to move time
+  threads: 1
+  steps:
+    - spin: [0, 4]
+    - expect: stay
+    - spin: [0, 9]
+    - expect: stay
+    - spin: [0, 1]
+    - expect: livelock
+
+- name: a change starts the count towards a livelock again
+  threads: 2
+  steps:
+    - spin: [0, 4]
+    - spin: [1, 12]
+    - expect: stay
+    - change: part
+    - spin: [0, 4]
+    - spin: [1, 4]
+    - expect: stay
+    - spin_until: [1, livelock]

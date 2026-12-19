@@ -1,0 +1,22 @@
+[package]
+name = "tickcard"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "A small simulated card for the runner's tests: what a scenario document that declares cards and arms faults on them is run with."
+
+[package.metadata.cleantest]
+tier = "runner"
+role = "fixture"
+
+[lib]
+doctest = false
+
+[dependencies]
+cleantest-sim = { path = "../../../../crates/cleantest-sim" }
+serde = { workspace = true, features = ["derive", "std"] }
+
+[lints]
+workspace = true

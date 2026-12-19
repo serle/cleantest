@@ -1,0 +1,30 @@
+# Found by `generate:` in tests/scenarios/ring/generated.yaml: shrunk to 8 steps, the model's outcomes written as checks.
+# The planted wrap bug (`against::models::planted::Ring`, seed above); the real ring passes it.
+type: Ring
+meta:
+  found_by: generate
+  seed: 1029740086209862967
+  signature: 'Mismatch: steps[].out @pop'
+sut:
+  capacity: 3
+invariants:
+- len_le_capacity
+steps:
+- push: 0
+- push: 0
+- pop: null
+  out: 0
+- push: 0
+- push: 1
+- pop: null
+  out: 0
+- pop: null
+  out: 0
+- pop: null
+  out: 1
+- expect:
+    capacity: 3
+    len: 0
+expect:
+  capacity: 3
+  len: 0

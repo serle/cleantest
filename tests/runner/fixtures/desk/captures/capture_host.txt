@@ -1,0 +1,19 @@
+$ cargo cleantest capture-host
+world:
+  host:
+    kernel:
+      version: "7.0.0-48-generic"
+      version_signature: "Ubuntu 7.0.0-48.48-generic 7.0.14"
+      options: { io_uring_disabled: 0 }
+    numa:
+      - cpus: "0-63"
+        memory: 131958747136
+        distances: [10]
+        hugepages: { 1GiB: { nr: 12 }, 2MiB: { nr: 0 } }
+    cpus:
+      online: "0-63"
+      isolated: "4-19,36-51"
+    thp:
+      enabled: madvise
+      defrag: madvise
+      shmem_enabled: never

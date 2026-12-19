@@ -1,0 +1,14 @@
+error: cannot construct `cleantest_sim::provider::rows::DataRow` with struct literal syntax due to private fields
+ --> tests/compile_fail/fakes_row_by_hand.rs:8:54
+  |
+8 | const ROW: cleantest_sim::__private::rows::DataRow = cleantest_sim::__private::rows::DataRow { symbol: "t_word", node: None };
+  |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   ----------------  ---------- private field
+  |                                                                                                |
+  |                                                                                                private field
+  |
+  = note: ...and other private fields `layout`, `type_id`, `type_name` and `first` that were not provided
+help: you might have meant to use the `__of` associated function
+  |
+8 - const ROW: cleantest_sim::__private::rows::DataRow = cleantest_sim::__private::rows::DataRow { symbol: "t_word", node: None };
+8 + const ROW: cleantest_sim::__private::rows::DataRow = cleantest_sim::__private::rows::DataRow::__of(_, _, _);
+  |

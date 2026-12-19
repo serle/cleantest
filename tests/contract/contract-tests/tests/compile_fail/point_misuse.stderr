@@ -1,0 +1,44 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/point_misuse.rs:19:45
+   |
+19 |     let _: fn(At<'_, W, Point>, &mut u64) = At::<'_, W, Point>::reach_with; //~ mismatched types
+   |            ------------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ one type is more general than the other
+   |            |
+   |            expected due to this
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(At<'a, W, Point>, &'b mut u64)`
+                 found fn item `for<'a> fn(At<'_, W, Point>, &'a mut ()) {worldports::At::<'_, W, Point>::reach_with}`
+
+error[E0599]: no method named `sync_all` found for struct `worldports::At<'_, W, Point>` in the current scope
+  --> tests/compile_fail/point_misuse.rs:20:39
+   |
+20 |     let _ = w.at(desk::AFTER_PUBLISH).sync_all(f); //~ no method named `sync_all`
+   |                                       ^^^^^^^^
+   |
+help: there is a method `call` with a similar name
+   |
+20 -     let _ = w.at(desk::AFTER_PUBLISH).sync_all(f); //~ no method named `sync_all`
+20 +     let _ = w.at(desk::AFTER_PUBLISH).call(f); //~ no method named `sync_all`
+   |
+
+error[E0599]: no method named `reach` found for struct `worldports::At<'_, W, Point<u64>>` in the current scope
+  --> tests/compile_fail/point_misuse.rs:25:30
+   |
+25 |     w.at(desk::BEFORE_QUOTE).reach(&mut price); //~ no method named `reach`
+   |                              ^^^^^
+   |
+help: there is a method `reach_with` with a similar name
+   |
+25 |     w.at(desk::BEFORE_QUOTE).reach_with(&mut price); //~ no method named `reach`
+   |                                   +++++
+
+error[E0308]: mismatched types
+  --> tests/compile_fail/point_misuse.rs:26:50
+   |
+26 |     let _: fn(At<'_, W, Point<u64>>, &mut i32) = At::<'_, W, Point<u64>>::reach_with; //~ mismatched types
+   |            -----------------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ one type is more general than the other
+   |            |
+   |            expected due to this
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(At<'a, W, Point<u64>>, &'b mut i32)`
+                 found fn item `for<'a> fn(At<'_, W, Point<u64>>, &'a mut u64) {worldports::At::<'_, W, Point<u64>>::reach_with}`

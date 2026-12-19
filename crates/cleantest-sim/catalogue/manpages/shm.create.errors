@@ -1,0 +1,96 @@
+# manpages-dev 6.17-1; sources: open.2 memfd_create.2 truncate.2 mmap.2
+# calls: open.2: open openat creat; memfd_create.2: memfd_create; truncate.2: truncate ftruncate; mmap.2: mmap munmap
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EACCES/1	open.2	The requested access to the file is not allowed, or search permission is denied for one of the directories in the path prefix of path , or the file did not exist yet and write access to the parent directory is not allowed. (See also path_resolution (7).)
+EACCES/2	open.2	Where O_CREAT is specified, the protected_fifos or protected_regular sysctl is enabled, the file already exists and is a FIFO or regular file, the owner of the file is neither the current user nor the owner of the containing directory, and the containing directory is both world- or group-writable and sticky. For details, see the descriptions of /proc/sys/fs/protected_fifos and /proc/sys/fs/protected_regular in proc_sys_fs (5).
+EBADF/1	open.2	( openat ()) path is relative but dirfd is neither AT_FDCWD nor a valid file descriptor.
+EBUSY/1	open.2	O_EXCL was specified in flags and path refers to a block device that is in use by the system (e.g., it is mounted).
+EDQUOT/1	open.2	Where O_CREAT is specified, the file does not exist, and the user's quota of disk blocks or inodes on the filesystem has been exhausted.
+EEXIST/1	open.2	path already exists and O_CREAT and O_EXCL were used.
+EFAULT/1	open.2	path points outside your accessible address space.
+EFBIG/1	open.2	See EOVERFLOW .
+EINTR/1	open.2	While blocked waiting to complete an open of a slow device (e.g., a FIFO; see fifo (7)), the call was interrupted by a signal handler; see signal (7).
+EINVAL/1	open.2	The filesystem does not support the O_DIRECT flag. See NOTES for more information.
+EINVAL/2	open.2	Invalid value in flags .
+EINVAL/3	open.2	O_TMPFILE was specified in flags , but neither O_WRONLY nor O_RDWR was specified.
+EINVAL/4	open.2	O_CREAT and O_DIRECTORY were both specified in flags , and the Linux kernel version is 6.4 or later. (Earlier kernels were inconsistent in this area, and POSIX does not specify the behavior.)
+EINVAL/5	open.2	O_CREAT was specified in flags and the final component ("basename") of the new file's path is invalid (e.g., it contains characters not permitted by the underlying filesystem).
+EINVAL/6	open.2	The final component ("basename") of path is invalid (e.g., it contains characters not permitted by the underlying filesystem).
+EISDIR/1	open.2	path refers to a directory and the access requested involved writing (that is, O_WRONLY or O_RDWR is set).
+EISDIR/2	open.2	path refers to an existing directory, O_TMPFILE and one of O_WRONLY or O_RDWR were specified in flags , but this kernel version does not provide the O_TMPFILE functionality.
+ELOOP/1	open.2	Too many symbolic links were encountered in resolving path .
+ELOOP/2	open.2	path was a symbolic link, and flags specified O_NOFOLLOW but not O_PATH .
+EMFILE/1	open.2	The per-process limit on the number of open file descriptors has been reached (see the description of RLIMIT_NOFILE in getrlimit (2)).
+ENAMETOOLONG/1	open.2	path was too long.
+ENFILE/1	open.2	The system-wide limit on the total number of open files has been reached.
+ENODEV/1	open.2	path refers to a device special file and no corresponding device exists. (This is a Linux kernel bug; in this situation ENXIO must be returned.)
+ENOENT/1	open.2	O_CREAT is not set and the named file does not exist.
+ENOENT/2	open.2	A directory component in path does not exist or is a dangling symbolic link.
+ENOENT/3	open.2	path refers to a nonexistent directory, O_TMPFILE and one of O_WRONLY or O_RDWR were specified in flags , but this kernel version does not provide the O_TMPFILE functionality.
+ENOMEM/1	open.2	The named file is a FIFO, but memory for the FIFO buffer can't be allocated because the per-user hard limit on memory allocation for pipes has been reached and the caller is not privileged; see pipe (7).
+ENOMEM/2	open.2	Insufficient kernel memory was available.
+ENOSPC/1	open.2	path was to be created but the device containing path has no room for the new file.
+ENOTDIR/1	open.2	A component used as a directory in path is not, in fact, a directory, or O_DIRECTORY was specified and path was not a directory.
+ENOTDIR/2	open.2	( openat ()) path is a relative pathname and dirfd is a file descriptor referring to a file other than a directory.
+ENXIO/1	open.2	O_NONBLOCK | O_WRONLY is set, the named file is a FIFO, and no process has the FIFO open for reading.
+ENXIO/2	open.2	The file is a device special file and no corresponding device exists.
+ENXIO/3	open.2	The file is a UNIX domain socket.
+EOPNOTSUPP/1	open.2	The filesystem containing path does not support O_TMPFILE .
+EOVERFLOW/1	open.2	path refers to a regular file that is too large to be opened. The usual scenario here is that an application compiled on a 32-bit platform without -D_FILE_OFFSET_BITS=64 tried to open a file whose size exceeds (1<<31)-1 bytes; see also O_LARGEFILE above. This is the error specified by POSIX.1; before Linux 2.6.24, Linux gave the error EFBIG for this case.
+EPERM/1	open.2	The O_NOATIME flag was specified, but the effective user ID of the caller did not match the owner of the file and the caller was not privileged.
+EPERM/2	open.2	The operation was prevented by a file seal; see fcntl (2).
+EROFS/1	open.2	path refers to a file on a read-only filesystem and write access was requested.
+ETXTBSY/1	open.2	path refers to an executable image which is currently being executed and write access was requested.
+ETXTBSY/2	open.2	path refers to a file that is currently in use as a swap file, and the O_TRUNC flag was specified.
+ETXTBSY/3	open.2	path refers to a file that is currently being read by the kernel (e.g., for module/firmware loading), and write access was requested.
+EWOULDBLOCK/1	open.2	The O_NONBLOCK flag was specified, and an incompatible lease was held on the file (see fcntl (2)).
+EFAULT/2	memfd_create.2	The address in name points to invalid memory.
+EINVAL/7	memfd_create.2	flags included unknown bits.
+EINVAL/8	memfd_create.2	name was too long. (The limit is 249 bytes, excluding the terminating null byte.)
+EINVAL/9	memfd_create.2	Both MFD_HUGETLB and MFD_ALLOW_SEALING were specified in flags .
+EMFILE/2	memfd_create.2	The per-process limit on the number of open file descriptors has been reached.
+ENFILE/2	memfd_create.2	The system-wide limit on the total number of open files has been reached.
+ENOMEM/3	memfd_create.2	There was insufficient memory to create a new anonymous file.
+EPERM/3	memfd_create.2	The MFD_HUGETLB flag was specified, but the caller was not privileged (did not have the CAP_IPC_LOCK capability) and is not a member of the hugetlb_shm_group group; see the description of /proc/sys/vm/hugetlb_shm_group in proc_sys_vm (5).
+EACCES/3	truncate.2	Search permission is denied for a component of the path prefix, or the named file is not writable by the user. (See also path_resolution (7).)
+EFAULT/3	truncate.2	The argument path points outside the process's allocated address space.
+EFBIG/2	truncate.2	The argument length is larger than the maximum file size. (XSI)
+EINTR/2	truncate.2	While blocked waiting to complete, the call was interrupted by a signal handler; see fcntl (2) and signal (7).
+EINVAL/10	truncate.2	The argument length is negative or larger than the maximum file size.
+EIO/1	truncate.2	An I/O error occurred updating the inode.
+EISDIR/3	truncate.2	The named file is a directory.
+ELOOP/3	truncate.2	Too many symbolic links were encountered in translating the pathname.
+ENAMETOOLONG/2	truncate.2	A component of a pathname exceeded 255 characters, or an entire pathname exceeded 1023 characters.
+ENOENT/4	truncate.2	The named file does not exist.
+ENOTDIR/3	truncate.2	A component of the path prefix is not a directory.
+EPERM/4	truncate.2	The underlying filesystem does not support extending a file beyond its current size.
+EPERM/5	truncate.2	The operation was prevented by a file seal; see fcntl (2).
+EROFS/2	truncate.2	The named file resides on a read-only filesystem.
+ETXTBSY/4	truncate.2	The file is an executable file that is being executed.
+EBADF/2	truncate.2	fd is not a valid file descriptor.
+EBADF/3	truncate.2	fd is not open for writing.
+EINVAL/11	truncate.2	fd is not open for writing.
+EINVAL/12	truncate.2	fd does not reference a regular file or a POSIX shared memory object.
+EINVAL/13	truncate.2	The file descriptor fd is not open for writing. POSIX permits, and portable applications should handle, either error for this case. (Linux produces EINVAL .)
+EBADF/4	truncate.2	The file descriptor fd is not open for writing. POSIX permits, and portable applications should handle, either error for this case. (Linux produces EINVAL .)
+EACCES/4	mmap.2	A file descriptor refers to a non-regular file.
+EACCES/5	mmap.2	a file mapping was requested, but fd is not open for reading.
+EACCES/6	mmap.2	MAP_SHARED was requested and PROT_WRITE is set, but fd is not open in read/write ( O_RDWR ) mode.
+EACCES/7	mmap.2	PROT_WRITE is set, but the file is append-only.
+EAGAIN/1	mmap.2	The file has been locked, or too much memory has been locked (see setrlimit (2)).
+EBADF/5	mmap.2	fd is not a valid file descriptor (and MAP_ANONYMOUS was not set).
+EEXIST/2	mmap.2	MAP_FIXED_NOREPLACE was specified in flags , and the range covered by addr and length clashes with an existing mapping.
+EINVAL/14	mmap.2	We don't like addr , length , or offset (e.g., they are too large, or not aligned on a page boundary).
+EINVAL/15	mmap.2	(since Linux 2.6.12) length was 0.
+EINVAL/16	mmap.2	flags contained none of MAP_PRIVATE , MAP_SHARED , or MAP_SHARED_VALIDATE .
+ENFILE/3	mmap.2	The system-wide limit on the total number of open files has been reached.
+ENODEV/2	mmap.2	The underlying filesystem of the specified file does not support memory mapping.
+ENOMEM/4	mmap.2	No memory is available.
+ENOMEM/5	mmap.2	The process's maximum number of mappings would have been exceeded. This error can also occur for munmap (), when unmapping a region in the middle of an existing mapping, since this results in two smaller mappings on either side of the region being unmapped.
+ENOMEM/6	mmap.2	(since Linux 4.7) The process's RLIMIT_DATA limit, described in getrlimit (2), would have been exceeded.
+ENOMEM/7	mmap.2	We don't like addr , because it exceeds the virtual address space of the CPU.
+EOVERFLOW/2	mmap.2	On 32-bit architecture together with the large file extension (i.e., using 64-bit off_t ): the number of pages used for length plus number of pages used for offset would overflow unsigned long (32 bits).
+EPERM/6	mmap.2	The prot argument asks for PROT_EXEC but the mapped area belongs to a file on a filesystem that was mounted no-exec.
+EPERM/7	mmap.2	The operation was prevented by a file seal; see fcntl (2).
+EPERM/8	mmap.2	The MAP_HUGETLB flag was specified, but the caller was not privileged (did not have the CAP_IPC_LOCK capability) and is not a member of the hugetlb_shm_group group; see the description of /proc/sys/vm/hugetlb_shm_group in proc_sys_vm (5).
+ETXTBSY/5	mmap.2	MAP_DENYWRITE was set but the object specified by fd is open for writing.

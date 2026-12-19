@@ -1,0 +1,5 @@
+error[E0308]: mismatched types
+  --> tests/compile_fail/fakes_calls_not_a_table.rs:15:64
+   |
+15 | library_fakes! { name: P, "libt.so.1": { fakes: [a] }, calls: [NOT_A_TABLE], }
+   |                                                                ^^^^^^^^^^^ expected `LibraryCalls`, found `usize`

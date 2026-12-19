@@ -1,0 +1,6 @@
+# manpages-dev 6.17-1; sources: msync.2
+# calls: msync.2: msync
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EBUSY/1	msync.2	MS_INVALIDATE was specified in flags , and a memory lock exists for the specified address range.
+EINVAL/1	msync.2	addr is not a multiple of PAGESIZE; or any bit other than MS_ASYNC | MS_INVALIDATE | MS_SYNC is set in flags ; or both MS_SYNC and MS_ASYNC are set in flags .
+ENOMEM/1	msync.2	The indicated memory (or part of it) was not mapped.

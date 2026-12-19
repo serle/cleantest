@@ -1,0 +1,16 @@
+[package]
+name = "world-lint-plant-direct"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+tokio = { version = "1", default-features = false, features = ["rt", "time"] }
+
+[[bin]]
+name = "clean"
+path = "src/clean.rs"
+
+[[bin]]
+name = "sleeps"
+path = "src/sleeps.rs"

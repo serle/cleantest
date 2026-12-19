@@ -1,0 +1,4 @@
+# manpages-dev 6.17-1; sources: pthread_getattr_np.3
+# calls: pthread_getattr_np.3: pthread_getattr_np
+# errno/condition<TAB>page<TAB>the page's text for that condition
+ENOMEM/1	pthread_getattr_np.3	Insufficient memory.

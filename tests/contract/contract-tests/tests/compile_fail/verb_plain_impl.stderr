@@ -1,0 +1,5 @@
+error: `#[verb]` belongs on a method of a `#[sut]` or `#[sut(state)]` impl block, written `verb` (or a path ending in `verb`): `#[sut]` reads the mark by that name, so a renamed import is not read. Put `#[sut]` on the impl block, write the mark `#[verb]`, or remove it (a free function is never a step)
+  --> tests/compile_fail/verb_plain_impl.rs:11:12
+   |
+11 |     pub fn bump(&mut self) { //~ `#[verb]` belongs on a method of a `#[sut]` or `#[sut(state)]` impl block
+   |            ^^^^

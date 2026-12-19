@@ -1,0 +1,3 @@
+# manpages-dev 6.17-1; sources: pthread_self.3
+# calls: pthread_self.3: pthread_self
+# errno/condition<TAB>page<TAB>the page's text for that condition

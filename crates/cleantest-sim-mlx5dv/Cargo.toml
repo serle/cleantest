@@ -1,0 +1,33 @@
+[package]
+name = "cleantest-sim-mlx5dv"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "A simulated libmlx5 over cleantest's simulated RDMA cards: send and completion queues the program drives itself, with the conformance cases the simulated and the real cards both pass"
+
+[package.metadata.cleantest]
+tier = "families"
+role = "surface"
+
+[features]
+# `conformance`: the cases, written once against any world, and the suite that runs them.
+conformance = ["dep:cleantest-conformance", "dep:devlib", "cleantest-sim-ibverbs/conformance"]
+
+[dependencies]
+cleantest-sim = { path = "../cleantest-sim", version = "=0.1.0" }
+# The cards, which it hands the queues of.
+cleantest-sim-ibverbs = { path = "../cleantest-sim-ibverbs", version = "=0.1.0" }
+cleantest-conformance = { path = "../cleantest-conformance", version = "=0.1.0", features = ["sim"], optional = true }
+# The C types, the entries and the measured facts of each provider: the simulated library answers
+# the same declarations the real one is bound by.
+devlib-ibverbs = { workspace = true }
+devlib-mlx5dv = { workspace = true }
+devlib = { workspace = true, optional = true }
+worldports = { workspace = true, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+
+[lints]
+workspace = true

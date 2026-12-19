@@ -1,0 +1,23 @@
+error[E0428]: the name `RingU64_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+  --> tests/compile_fail/two_blocks_one_instance.rs:21:1
+   |
+13 | #[sut]
+   | ------ previous definition of the type `RingU64_has_one_sut_block__put_every_verb_in_it` here
+...
+21 | #[sut] //~ the name `RingU64_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+   | ^^^^^^ `RingU64_has_one_sut_block__put_every_verb_in_it` redefined here
+   |
+   = note: `RingU64_has_one_sut_block__put_every_verb_in_it` must be defined only once in the type namespace of this module
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0428]: the name `RingU64Step` is defined multiple times
+  --> tests/compile_fail/two_blocks_one_instance.rs:21:1
+   |
+13 | #[sut]
+   | ------ previous definition of the type `RingU64Step` here
+...
+21 | #[sut] //~ the name `RingU64_has_one_sut_block__put_every_verb_in_it` is defined multiple times
+   | ^^^^^^ `RingU64Step` redefined here
+   |
+   = note: `RingU64Step` must be defined only once in the type namespace of this module
+   = note: this error originates in the attribute macro `sut` (in Nightly builds, run with -Z macro-backtrace for more info)

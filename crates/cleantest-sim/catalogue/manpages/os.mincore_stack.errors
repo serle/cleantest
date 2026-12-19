@@ -1,0 +1,7 @@
+# manpages-dev 6.17-1; sources: mincore.2
+# calls: mincore.2: mincore
+# errno/condition<TAB>page<TAB>the page's text for that condition
+EFAULT/1	mincore.2	vec points to an invalid address.
+EINVAL/1	mincore.2	addr is not a multiple of the page size.
+ENOMEM/1	mincore.2	length is greater than ( TASK_SIZE - addr ). (This could occur if a negative value is specified for length , since that value will be interpreted as a large unsigned integer.) In Linux 2.6.11 and earlier, the error EINVAL was returned for this condition.
+ENOMEM/2	mincore.2	addr to addr + length contained unmapped memory.

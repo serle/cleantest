@@ -1,0 +1,39 @@
+[package]
+name = "cleantest-report"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "How a value reports itself for comparison, and what a system under test implements to be scripted: the part of cleantest a production build compiles."
+
+[package.metadata.cleantest]
+tier = "contract"
+role = "surface"
+
+[features]
+default = ["std", "serde", "zerocopy"]
+# `String`, `Vec`, `Box`, `BTreeMap` and the other alloc types report; `Matcher` and `Tree`.
+alloc = []
+# `HashMap` and `HashSet` report, and the probe world. Linux only.
+std = ["alloc", "worldports/std"]
+# `Sut` and `Scripted`, whose steps read through serde, and `Sink::serde`.
+serde = ["dep:serde", "alloc", "worldports/serde"]
+# `Sink::pod`: a Pod value read through its `PodFields` layout.
+zerocopy = ["dep:zerocopy"]
+
+[dependencies]
+# Every error type's `Display` and `Error`; `no_std` without its default `std` feature.
+thiserror = { workspace = true, default-features = false }
+serde = { workspace = true, optional = true }
+zerocopy = { workspace = true, optional = true }
+# The world contract: `Timestamp` reports, and the probe world implements `World`. `no_std` here;
+# `std` turns its `std` on.
+worldports = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde = { workspace = true, features = ["derive", "std"] }
+zerocopy = { workspace = true, features = ["derive"] }
+
+[lints]
+workspace = true
