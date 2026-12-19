@@ -1,7 +1,77 @@
 # Overview
 
-This page has the ideas of cleantest in one place. Each has a page of its own, which you can read
-when you need it.
+This page says what cleantest is for, why it is possible, and which parts it has. Each part has a page
+of its own, which you can read when you need it.
+
+## The problem
+
+Picture a computation that reads from an NVMe drive, works on a GPU, and writes its result straight
+into another machine's memory over RDMA. Its worst bugs are matters of timing: a completion comes
+late, a machine dies halfway through a write, a memory key is used after a restart. The hardware does
+not help to find them. A rack full of cards cannot be asked for a crash between two given writes.
+
+cleantest was born out of programs like that one, and they explain why it has simulated cards, links
+and machines. The method is not special to them. A program that saves a file and must not say "saved"
+when the disk is full has the same problem, and the same answer.
+
+## The idea
+
+A program meets the outside world only through calls. If a test answers the calls, it decides
+everything that the program sees.
+
+<!-- diagram -->
+```text
+                        ┌──────────── what a test decides ─────────────┐
+   your program ──────► │ the call        "write these 4 KiB"          │
+                        │ its answer       done, or ENOSPC, or never   │  a limited set: try each
+                        ├──────────────────────────────────────────────┤
+                        │ when it comes    before or after the others  │  too many to try all:
+                        └──────────────────────────────────────────────┘  try many, each from a seed
+```
+
+- **What can go wrong in a call** is known. Each call has a list of the errors it can give, so a test
+  can fail each call in turn ([Faults](09-faults.md)).
+- **The order of events** has no such list. cleantest draws many orders, each from a number, the
+  *seed*, and brings back the one that failed ([Finding races](10-finding-races.md)).
+
+This is not mocking. You do not write down which calls you expect. The simulated disk, network or card
+keeps its state and answers as the real one would, and your test looks at the outcome.
+
+## Who does what
+
+Three repositories share the work:
+
+<!-- diagram -->
+```text
+   your program ───────► devlib            how to talk to a device: typed calls to CUDA, ibverbs, …
+        │                   │
+        ▼                   ▼
+      worldports                           what may be asked of a machine: the `World` trait
+        ▲                   ▲
+        │ answers           │ answers
+      Host               SimWorld          cleantest: a machine that the test declares
+      the real machine   in tests only
+```
+
+- **[worldports](https://github.com/serle/worldports)** is the line between a program and its machine.
+  It has the `World` trait, whose parts are the clock, files, threads, sockets and the rest, and
+  `Host`, which passes each call to the real machine. It knows nothing of tests.
+- **[devlib](https://github.com/serle/devlib)** stands on that line for devices. Each vendor's library
+  gets typed calls, which go through the world like every other call. It knows nothing of simulation.
+- **cleantest** answers from the other side of the line. `SimWorld` is a world, and its simulated cards
+  answer the same library functions that devlib calls. Only tests depend on it.
+
+So your program, and devlib, run the same code in a test as in production.
+
+## How far to trust it
+
+- **The simulated cards are checked against real ones.** One suite of cases runs on both. Where they
+  disagree, the simulation is corrected.
+- **It shows whether a program is correct, not how fast it is.** Simulated time is not real time.
+- **It finds bugs, and does not prove that there are none.** It tries many orders, not all.
+- **It sees only what goes through the world.** A library that calls the system by itself goes past it:
+  give it its bytes, its socket or its clock from the world if it lets you, or put it behind a trait of
+  your own and test the real one separately.
 
 ## Two halves
 
@@ -21,7 +91,7 @@ when you need it.
           └──────────────► your program ◄───────────┘
 ```
 
-You can use the first half alone. Most tests do.
+You can use the first half alone.
 
 ## Checks
 
